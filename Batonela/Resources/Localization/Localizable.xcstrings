@@ -1,6 +1,18 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "about_description" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Batonela is a quiet botanical puzzle gallery. Each plant is presented as a watercolor study accompanied by live string harmonies." } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Batonela sakin bir botanik bulmaca galerisidir. Her bitki, yaylı akor eşliğinde bir suluboya etüdü olarak sunulur." } }
+      }
+    },
+    "about_row" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "About" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Hakkında" } }
+      }
+    },
     "app_subtitle" : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Botanical Watercolor Puzzles" } },
@@ -25,16 +37,16 @@
         "tr" : { "stringUnit" : { "state" : "translated", "value" : "Tamamlandı" } }
       }
     },
-    "flip_card" : {
+    "completed_period" : {
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Flip Card" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Kartı Çevir" } }
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Completed." } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Tamamlandı." } }
       }
     },
-    "flip_locked_hint" : {
+    "flip_card" : {
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Unlocks on Level 4" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "4. Bölümde Açılır" } }
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Read Notes" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Kartı Çevir" } }
       }
     },
     "game_center" : {
@@ -43,28 +55,22 @@
         "tr" : { "stringUnit" : { "state" : "translated", "value" : "Game Center" } }
       }
     },
-    "group_locked_description" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Complete the previous collection for free, or unlock this collection immediately." } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Önceki koleksiyonu ücretsiz tamamlayarak açabilir ya da hemen kilidi kaldırabilirsiniz." } }
-      }
-    },
     "language_toggle" : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Language" } },
         "tr" : { "stringUnit" : { "state" : "translated", "value" : "Dil" } }
       }
     },
-    "moves_count" : {
+    "locked_badge" : {
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "%lld moves" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "%lld hamle" } }
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Locked" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Kilitli" } }
       }
     },
     "next_level" : {
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Next Flower" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Sonraki Çiçek" } }
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Next Artwork" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Sonraki Eser" } }
       }
     },
     "pieces_format" : {
@@ -73,34 +79,34 @@
         "tr" : { "stringUnit" : { "state" : "translated", "value" : "%lld parça" } }
       }
     },
-    "play_again" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Replay" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Tekrar Oyna" } }
-      }
-    },
     "restore_purchases" : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Restore Purchases" } },
         "tr" : { "stringUnit" : { "state" : "translated", "value" : "Satın Alımları Geri Yükle" } }
       }
     },
-    "sound_off" : {
+    "settings_title" : {
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sound Off" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Ses Kapalı" } }
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Settings" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Ayarlar" } }
       }
     },
-    "sound_on" : {
+    "show_painting" : {
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sound On" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Ses Açık" } }
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Show Painting" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Tabloyu Gör" } }
+      }
+    },
+    "sound_row" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sound" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Ses" } }
       }
     },
     "unlock_now" : {
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Unlock Now" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Hemen Aç" } }
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Unlock" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Kilidi Aç" } }
       }
     }
   },

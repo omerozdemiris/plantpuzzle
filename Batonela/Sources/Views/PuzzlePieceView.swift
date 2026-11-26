@@ -1,35 +1,32 @@
 import SwiftUI
 
+/// Renders a single puzzle tile adhering to `design.md` §4 & §8:
+/// - Zero drop shadows
+/// - Thin `hairline` (`#DCD5C9`) separation lines that vanish along merged edges
+/// - Back side: `paper` (`#FBF8F1`) background with `18pt` Cormorant Garamond / Serif text in `ink`
 struct PuzzlePieceView: View {
     let sliceImage: UIImage?
     let backTextChunk: String
     let size: CGSize
     let isFlipped: Bool
-    let isMergedWithAll: Bool
+    let mergedEdges: Edge.Set
     let totalPieces: Int
 
     var body: some View {
         ZStack {
-            // Front Face: Watercolor Artwork Slice
             frontFace
                 .opacity(isFlipped ? 0 : 1)
 
-            // Back Face: Pure Text Chunk (no artwork)
             backFace
                 .rotation3DEffect(.degrees(180), axis: (x: 0, y: 1, z: 0))
                 .opacity(isFlipped ? 1 : 0)
         }
         .frame(width: size.width, height: size.height)
+        .overlay(unmergedHairlineOverlay)
         .rotation3DEffect(
             .degrees(isFlipped ? 180 : 0),
             axis: (x: 0, y: 1, z: 0),
-            perspective: 0.42
-        )
-        .shadow(
-            color: isMergedWithAll ? .clear : Color.black.opacity(0.10),
-            radius: isMergedWithAll ? 0 : 3,
-            x: 0,
-            y: isMergedWithAll ? 0 : 2
+            perspective: 0.35
         )
     }
 
@@ -39,38 +36,52 @@ struct PuzzlePieceView: View {
             Image(uiImage: sliceImage)
                 .resizable()
                 .frame(width: size.width, height: size.height)
-                .overlay(
-                    Rectangle()
-                        .strokeBorder(
-                            isMergedWithAll ? Color.clear : Color.white.opacity(0.55),
-                            lineWidth: isMergedWithAll ? 0 : 1
-                        )
-                )
         } else {
             Rectangle()
-                .fill(BatonelaTheme.cardPaper)
+                .fill(BatonelaTheme.paperDeep)
         }
     }
 
     private var backFace: some View {
-        let fontSize: CGFloat = totalPieces >= 20 ? 11 : (totalPieces >= 12 ? 13 : 16)
+        let baseFontSize: CGFloat = totalPieces >= 20 ? 13 : (totalPieces >= 12 ? 15 : 18)
         return ZStack {
             Rectangle()
-                .fill(BatonelaTheme.cardPaper)
+                .fill(BatonelaTheme.paper)
             Text(backTextChunk)
-                .font(.system(size: fontSize, weight: .regular, design: .serif))
-                .foregroundStyle(BatonelaTheme.forestInk)
+                .font(BatonelaTypography.botanicalCardText(size: baseFontSize))
+                .foregroundStyle(BatonelaTheme.ink)
                 .multilineTextAlignment(.center)
                 .minimumScaleFactor(0.55)
                 .padding(.horizontal, 6)
                 .padding(.vertical, 4)
         }
-        .overlay(
-            Rectangle()
-                .strokeBorder(
-                    isMergedWithAll ? Color.clear : BatonelaTheme.softBorder.opacity(0.8),
-                    lineWidth: isMergedWithAll ? 0 : 1
-                )
-        )
+    }
+
+    private var unmergedHairlineOverlay: some View {
+        Canvas { context, canvasSize in
+            let w = canvasSize.width
+            let h = canvasSize.height
+            var path = Path()
+
+            if !mergedEdges.contains(.top) {
+                path.move(to: CGPoint(x: 0, y: 0.5))
+                path.addLine(to: CGPoint(x: w, y: 0.5))
+            }
+            if !mergedEdges.contains(.bottom) {
+                path.move(to: CGPoint(x: 0, y: h - 0.5))
+                path.addLine(to: CGPoint(x: w, y: h - 0.5))
+            }
+            if !mergedEdges.contains(.leading) {
+                path.move(to: CGPoint(x: 0.5, y: 0))
+                path.addLine(to: CGPoint(x: 0.5, y: h))
+            }
+            if !mergedEdges.contains(.trailing) {
+                path.move(to: CGPoint(x: w - 0.5, y: 0))
+                path.addLine(to: CGPoint(x: w - 0.5, y: h))
+            }
+
+            context.stroke(path, with: .color(BatonelaTheme.hairline), lineWidth: 1)
+        }
+        .allowsHitTesting(false)
     }
 }

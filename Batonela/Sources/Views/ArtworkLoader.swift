@@ -69,12 +69,3 @@ enum ArtworkLoader {
         return slices
     }
 }
-
-enum BatonelaTheme {
-    static let paperBackground = Color(red: 0.984, green: 0.969, blue: 0.933) // #FBF7EE
-    static let cardPaper = Color(red: 0.992, green: 0.980, blue: 0.953)       // #FDFAF3
-    static let forestInk = Color(red: 0.141, green: 0.204, blue: 0.157)       // #243428
-    static let mutedSage = Color(red: 0.408, green: 0.525, blue: 0.388)       // #688663
-    static let antiqueGold = Color(red: 0.788, green: 0.643, blue: 0.361)     // #C9A45C
-    static let softBorder = Color(red: 0.855, green: 0.820, blue: 0.753)      // #DAD1C0
-}

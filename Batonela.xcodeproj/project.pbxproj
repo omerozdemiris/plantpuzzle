@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		149794E852D8D243E990D3D1 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD844A491066D201009B0CE8 /* SettingsView.swift */; };
 		19343883780D835B24FF5E6B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E019B9BD447645713D6EE0C0 /* Assets.xcassets */; };
 		1C3E44D816D145C0983E641A /* Batonela.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 50CEB0DC0786DFEE507F820F /* Batonela.storekit */; };
 		1ED9AB5D26B80BA52B6697C3 /* PuzzleViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5AE1D637E767104C7ED6100 /* PuzzleViewModel.swift */; };
@@ -14,6 +15,7 @@
 		3A35ECF0D4F818FD190FC1F4 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 079404AC31AFE9BDCE652083 /* Localizable.xcstrings */; };
 		46BA23870AC932D1E20F64F0 /* PuzzlePieceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47BB885B01EE24E02825883C /* PuzzlePieceView.swift */; };
 		5704A00D5FA06F01672C9BC0 /* BatonelaStrings.sf2 in Resources */ = {isa = PBXBuildFile; fileRef = D487DC6D2A6E85F4024732D8 /* BatonelaStrings.sf2 */; };
+		5878649F5B0711480FC8D51F /* BatonelaDesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7588B36F0F0283CFD437012 /* BatonelaDesignSystem.swift */; };
 		62199A985AD323E9C388E51E /* Artworks in Resources */ = {isa = PBXBuildFile; fileRef = 2F52866972A843AC04584F22 /* Artworks */; };
 		6B0E1ED3C518823AF0F74523 /* StoreKitManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D198D99EC89D17C839A84B0 /* StoreKitManager.swift */; };
 		6E9CEA14D54DF5D63DEC9F8C /* StringChordEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A72AD2F040906DFDD53A6F4 /* StringChordEngine.swift */; };
@@ -21,9 +23,9 @@
 		B330F78974ABDB931254FBE1 /* GameCenterService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 172A721B19F015C5D79F2781 /* GameCenterService.swift */; };
 		CE8BE0802B214A6EF9EC331A /* FlowerCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B5D2E2C9E9E641A4BB1B679 /* FlowerCatalog.swift */; };
 		D39BD455C88E5D068DB6ED9F /* CollectionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9D87C755E8F2D4322F4534D /* CollectionsView.swift */; };
-		DA16ADA5695FEE6F95AA3685 /* ShimmerOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1438858F2604860B358F179 /* ShimmerOverlayView.swift */; };
 		DE6A556884D7197143076F93 /* PuzzleGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C9C2A6C5E144E5C15F185CA /* PuzzleGameView.swift */; };
 		E60224C58651F9BCCE89231C /* ProgressStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 242EA1338870A698A7947E66 /* ProgressStore.swift */; };
+		F89FAA42F5D630AF0394803E /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8345904186E386C149883E0C /* SplashView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -37,10 +39,12 @@
 		50CEB0DC0786DFEE507F820F /* Batonela.storekit */ = {isa = PBXFileReference; path = Batonela.storekit; sourceTree = "<group>"; };
 		5B5D2E2C9E9E641A4BB1B679 /* FlowerCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowerCatalog.swift; sourceTree = "<group>"; };
 		6D198D99EC89D17C839A84B0 /* StoreKitManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreKitManager.swift; sourceTree = "<group>"; };
+		8345904186E386C149883E0C /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
 		8A72AD2F040906DFDD53A6F4 /* StringChordEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StringChordEngine.swift; sourceTree = "<group>"; };
 		8C9C2A6C5E144E5C15F185CA /* PuzzleGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzleGameView.swift; sourceTree = "<group>"; };
+		A7588B36F0F0283CFD437012 /* BatonelaDesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatonelaDesignSystem.swift; sourceTree = "<group>"; };
+		AD844A491066D201009B0CE8 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		BDFBD84322202242650365F2 /* ArtworkLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkLoader.swift; sourceTree = "<group>"; };
-		C1438858F2604860B358F179 /* ShimmerOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShimmerOverlayView.swift; sourceTree = "<group>"; };
 		C9D87C755E8F2D4322F4534D /* CollectionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionsView.swift; sourceTree = "<group>"; };
 		D487DC6D2A6E85F4024732D8 /* BatonelaStrings.sf2 */ = {isa = PBXFileReference; path = BatonelaStrings.sf2; sourceTree = "<group>"; };
 		D5AE1D637E767104C7ED6100 /* PuzzleViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzleViewModel.swift; sourceTree = "<group>"; };
@@ -156,10 +160,12 @@
 			isa = PBXGroup;
 			children = (
 				BDFBD84322202242650365F2 /* ArtworkLoader.swift */,
+				A7588B36F0F0283CFD437012 /* BatonelaDesignSystem.swift */,
 				C9D87C755E8F2D4322F4534D /* CollectionsView.swift */,
 				8C9C2A6C5E144E5C15F185CA /* PuzzleGameView.swift */,
 				47BB885B01EE24E02825883C /* PuzzlePieceView.swift */,
-				C1438858F2604860B358F179 /* ShimmerOverlayView.swift */,
+				AD844A491066D201009B0CE8 /* SettingsView.swift */,
+				8345904186E386C149883E0C /* SplashView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -238,6 +244,7 @@
 			files = (
 				A4E983501E383371A9A2DFEA /* ArtworkLoader.swift in Sources */,
 				2174095428D2FD0EF541126F /* BatonelaApp.swift in Sources */,
+				5878649F5B0711480FC8D51F /* BatonelaDesignSystem.swift in Sources */,
 				D39BD455C88E5D068DB6ED9F /* CollectionsView.swift in Sources */,
 				CE8BE0802B214A6EF9EC331A /* FlowerCatalog.swift in Sources */,
 				B330F78974ABDB931254FBE1 /* GameCenterService.swift in Sources */,
@@ -245,7 +252,8 @@
 				DE6A556884D7197143076F93 /* PuzzleGameView.swift in Sources */,
 				46BA23870AC932D1E20F64F0 /* PuzzlePieceView.swift in Sources */,
 				1ED9AB5D26B80BA52B6697C3 /* PuzzleViewModel.swift in Sources */,
-				DA16ADA5695FEE6F95AA3685 /* ShimmerOverlayView.swift in Sources */,
+				149794E852D8D243E990D3D1 /* SettingsView.swift in Sources */,
+				F89FAA42F5D630AF0394803E /* SplashView.swift in Sources */,
 				6B0E1ED3C518823AF0F74523 /* StoreKitManager.swift in Sources */,
 				6E9CEA14D54DF5D63DEC9F8C /* StringChordEngine.swift in Sources */,
 			);
@@ -382,9 +390,9 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_LANGUAGE = en;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Batonela/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Batonela;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UIRequiresFullScreen = NO;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -411,9 +419,9 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_LANGUAGE = en;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Batonela/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Batonela;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UIRequiresFullScreen = NO;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";

@@ -1,242 +1,329 @@
 import SwiftUI
 
+/// Main museum gallery screen (`design.md` §4, §5, §6, §7, §11):
+/// - `paper` (`#FBF8F1`) background, 24pt edge margins, 32pt between sections
+/// - Museum-label cards: 4:5 preview on `paper-deep` (2pt corners, 0.35 opacity when locked),
+///   uppercase tracking label (`BAHAR ÇİÇEKLERİ · 03`), 22pt Serif Italic title,
+///   thin `sage` line + "Tamamlandı" or lock icon
+/// - 450ms smooth expansion into Exhibition Hall gameplay (or 350ms crossfade with Reduce Motion)
 struct CollectionsView: View {
     @EnvironmentObject private var progressStore: ProgressStore
     @EnvironmentObject private var audioEngine: StringChordEngine
     @EnvironmentObject private var storeKit: StoreKitManager
     @EnvironmentObject private var gameCenter: GameCenterService
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    @State private var selectedLevel: FlowerLevel?
+    @State private var activeLevel: FlowerLevel?
+    @State private var showSettings = false
+    @Namespace private var galleryNamespace
 
     var body: some View {
-        NavigationStack {
-            GeometryReader { geo in
-                let isWide = geo.size.width > 650
-                let columns = Array(
-                    repeating: GridItem(.flexible(), spacing: 16),
-                    count: isWide ? (geo.size.width > 950 ? 4 : 3) : 2
-                )
-
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 28) {
-                        headerBar
-
-                        ForEach(FlowerCatalog.groups) { group in
-                            groupSection(group: group, columns: columns)
-                        }
-
-                        footerActions
-                    }
-                    .padding(.horizontal, isWide ? 32 : 18)
-                    .padding(.vertical, 20)
-                }
-                .background(BatonelaTheme.paperBackground.ignoresSafeArea())
-            }
-            .navigationDestination(item: $selectedLevel) { level in
+        ZStack {
+            if let level = activeLevel {
                 PuzzleGameView(
                     level: level,
                     audioEngine: audioEngine,
                     onSelectNextLevel: { next in
-                        selectedLevel = next
+                        transition(duration: 0.35) {
+                            activeLevel = next
+                        }
                     },
                     onDismiss: {
-                        selectedLevel = nil
+                        transition(duration: 0.35) {
+                            activeLevel = nil
+                        }
                     }
                 )
                 .id(level.id)
+                .matchedGeometryEffect(
+                    id: reduceMotion ? "static" : level.id,
+                    in: galleryNamespace,
+                    isSource: false
+                )
+                .transition(.opacity)
+            } else if showSettings {
+                SettingsView {
+                    transition(duration: 0.35) {
+                        showSettings = false
+                    }
+                }
+                .transition(.opacity)
+            } else {
+                galleryContent
+                    .transition(.opacity)
             }
         }
+        .background(BatonelaTheme.paper.ignoresSafeArea())
     }
+
+    private var galleryContent: some View {
+        GeometryReader { geo in
+            let isWide = geo.size.width > 680
+            let columnCount = geo.size.width > 1000 ? 4 : (isWide ? 3 : 2)
+            let columns = Array(
+                repeating: GridItem(.flexible(), spacing: 24, alignment: .top),
+                count: columnCount
+            )
+
+            ScrollView {
+                VStack(alignment: .leading, spacing: 32) {
+                    headerBar
+
+                    ForEach(FlowerCatalog.groups) { group in
+                        groupExhibitionSection(group: group, columns: columns)
+                    }
+
+                    footerLinks
+                }
+                .padding(.horizontal, 24)
+                .padding(.vertical, 24)
+            }
+            .background(BatonelaTheme.paper)
+        }
+    }
+
+    // MARK: - Header
 
     private var headerBar: some View {
-        HStack(alignment: .center, spacing: 12) {
-            VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: 16) {
+            HStack(alignment: .firstTextBaseline) {
                 Text(progressStore.localized("app_title"))
-                    .font(.system(size: 32, weight: .regular, design: .serif))
-                    .foregroundStyle(BatonelaTheme.forestInk)
-                Text(progressStore.localized("app_subtitle"))
-                    .font(.subheadline)
-                    .foregroundStyle(BatonelaTheme.mutedSage)
+                    .font(BatonelaTypography.screenTitle)
+                    .foregroundStyle(BatonelaTheme.ink)
+
+                Spacer()
+
+                Button {
+                    transition(duration: 0.35) {
+                        showSettings = true
+                    }
+                } label: {
+                    Text(progressStore.localized("settings_title"))
+                }
+                .buttonStyle(BatonelaTextButtonStyle())
             }
 
-            Spacer()
-
-            Button {
-                progressStore.language = (progressStore.language == .tr) ? .en : .tr
-            } label: {
-                Text(progressStore.language.displayName)
-                    .font(.caption.weight(.bold))
-                    .foregroundStyle(BatonelaTheme.forestInk)
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 7)
-                    .background(BatonelaTheme.cardPaper, in: Capsule())
-                    .overlay(Capsule().stroke(BatonelaTheme.softBorder, lineWidth: 1))
-            }
-
-            Button {
-                audioEngine.isSoundEnabled.toggle()
-            } label: {
-                Image(systemName: audioEngine.isSoundEnabled ? "speaker.wave.2.fill" : "speaker.slash.fill")
-                    .font(.subheadline)
-                    .foregroundStyle(BatonelaTheme.forestInk)
-                    .frame(width: 36, height: 36)
-                    .background(BatonelaTheme.cardPaper, in: Circle())
-                    .overlay(Circle().stroke(BatonelaTheme.softBorder, lineWidth: 1))
-            }
-
-            Button {
-                gameCenter.showDashboard()
-            } label: {
-                Image(systemName: "trophy.fill")
-                    .font(.subheadline)
-                    .foregroundStyle(BatonelaTheme.antiqueGold)
-                    .frame(width: 36, height: 36)
-                    .background(BatonelaTheme.cardPaper, in: Circle())
-                    .overlay(Circle().stroke(BatonelaTheme.softBorder, lineWidth: 1))
-            }
+            BatonelaHairline(thickness: 1)
         }
     }
 
-    private func groupSection(group: FlowerGroup, columns: [GridItem]) -> some View {
-        let unlocked = progressStore.isGroupUnlocked(group, purchasedProductIDs: storeKit.purchasedProductIDs)
+    // MARK: - Group Section & Locked Group Button (`design.md` §5 & §7)
 
-        return VStack(alignment: .leading, spacing: 14) {
-            HStack(alignment: .center) {
-                VStack(alignment: .leading, spacing: 2) {
+    private func groupExhibitionSection(group: FlowerGroup, columns: [GridItem]) -> some View {
+        let groupUnlocked = progressStore.isGroupUnlocked(group, purchasedProductIDs: storeKit.purchasedProductIDs)
+
+        return VStack(alignment: .leading, spacing: 20) {
+            HStack(alignment: .bottom, spacing: 16) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(String(format: "%02d", group.order + 1))
+                        .font(BatonelaTypography.label)
+                        .tracking(0.8)
+                        .foregroundStyle(BatonelaTheme.inkSoft)
+
                     Text(group.title(for: progressStore.language))
-                        .font(.system(.title3, design: .serif).weight(.semibold))
-                        .foregroundStyle(BatonelaTheme.forestInk)
+                        .font(BatonelaTypography.screenTitle)
+                        .foregroundStyle(BatonelaTheme.ink)
+
                     Text(group.subtitle(for: progressStore.language))
-                        .font(.caption)
-                        .foregroundStyle(BatonelaTheme.mutedSage)
+                        .font(BatonelaTypography.body)
+                        .foregroundStyle(BatonelaTheme.inkSoft)
                 }
 
                 Spacer()
 
-                if !unlocked, let productID = group.iapProductID {
+                if !groupUnlocked, let productID = group.iapProductID {
                     Button {
                         Task {
                             await storeKit.purchase(productID: productID)
                         }
                     } label: {
-                        HStack(spacing: 6) {
-                            Image(systemName: "lock.open.fill")
-                            Text("\(progressStore.localized("unlock_now")) • \(storeKit.displayPrice(for: productID, language: progressStore.language))")
+                        HStack(spacing: 10) {
+                            Text("\(progressStore.localized("unlock_now")) · \(storeKit.displayPrice(for: productID, language: progressStore.language))")
+                            Image(systemName: "lock")
+                                .font(.system(size: 13, weight: .regular))
                         }
-                        .font(.caption.weight(.semibold))
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 8)
                     }
-                    .buttonStyle(.borderedProminent)
-                    .tint(BatonelaTheme.antiqueGold)
+                    .buttonStyle(BatonelaSecondaryButtonStyle(height: 44))
                     .disabled(storeKit.isPurchasing)
                 }
             }
 
-            if !unlocked {
-                Text(progressStore.localized("group_locked_description"))
-                    .font(.caption)
-                    .foregroundStyle(BatonelaTheme.forestInk.opacity(0.72))
-            }
-
-            LazyVGrid(columns: columns, spacing: 16) {
-                ForEach(group.levels) { level in
-                    levelCard(level: level, groupUnlocked: unlocked)
+            LazyVGrid(columns: columns, spacing: 28) {
+                ForEach(Array(group.levels.enumerated()), id: \.element.id) { index, level in
+                    museumPlacard(
+                        group: group,
+                        level: level,
+                        numberInGroup: index + 1,
+                        groupUnlocked: groupUnlocked
+                    )
                 }
             }
+
+            BatonelaHairline(thickness: 1)
+                .padding(.top, 12)
         }
-        .padding(16)
-        .background(BatonelaTheme.cardPaper.opacity(0.75), in: RoundedRectangle(cornerRadius: 16))
-        .overlay(
-            RoundedRectangle(cornerRadius: 16)
-                .stroke(BatonelaTheme.softBorder, lineWidth: 1)
-        )
     }
 
-    private func levelCard(level: FlowerLevel, groupUnlocked: Bool) -> some View {
+    // MARK: - Museum Label Card (`design.md` §7 & §11)
+
+    private func museumPlacard(
+        group: FlowerGroup,
+        level: FlowerLevel,
+        numberInGroup: Int,
+        groupUnlocked: Bool
+    ) -> some View {
         let isCompleted = progressStore.completedLevelIDs.contains(level.id)
         let isUnlocked = groupUnlocked && progressStore.isLevelUnlocked(
             level,
             purchasedProductIDs: storeKit.purchasedProductIDs
         )
+        let groupUpper = group.title(for: progressStore.language).uppercased(
+            with: Locale(identifier: progressStore.language.rawValue)
+        )
+        let labelLine = String(format: "%@ · %02d", groupUpper, numberInGroup)
+        let flowerTitle = level.title(for: progressStore.language)
+
+        let voiceOverStatus: String = {
+            if isCompleted {
+                return progressStore.localized("completed_badge")
+            } else if !isUnlocked {
+                return progressStore.localized("locked_badge")
+            } else {
+                return String(format: progressStore.localized("pieces_format"), level.totalPieces)
+            }
+        }()
 
         return Button {
-            if isUnlocked {
-                selectedLevel = level
+            guard isUnlocked else { return }
+            transition(duration: 0.45) {
+                activeLevel = level
             }
         } label: {
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: 10) {
+                // 1. 4:5 Flower preview on `paper-deep` with 2pt corners, 0.35 opacity when locked
                 ZStack {
+                    RoundedRectangle(cornerRadius: BatonelaTheme.cornerRadius)
+                        .fill(BatonelaTheme.paperDeep)
+
                     if let uiImage = ArtworkLoader.image(named: level.artworkName) {
                         Image(uiImage: uiImage)
                             .resizable()
                             .scaledToFill()
                             .aspectRatio(4.0 / 5.0, contentMode: .fit)
                             .clipped()
-                            .saturation(isUnlocked ? 1.0 : 0.25)
-                            .opacity(isUnlocked ? 1.0 : 0.55)
-                            .blur(radius: isUnlocked ? 0 : 2)
+                            .opacity(isUnlocked ? 1.0 : 0.35)
                     } else {
-                        Rectangle()
-                            .fill(BatonelaTheme.paperBackground)
-                            .aspectRatio(4.0 / 5.0, contentMode: .fit)
-                    }
-
-                    if !isUnlocked {
-                        Image(systemName: "lock.fill")
-                            .font(.title2)
-                            .foregroundStyle(BatonelaTheme.forestInk.opacity(0.75))
-                            .padding(12)
-                            .background(.ultraThinMaterial, in: Circle())
-                    } else if isCompleted {
-                        VStack {
-                            HStack {
-                                Spacer()
-                                Image(systemName: "checkmark.seal.fill")
-                                    .font(.title3)
-                                    .foregroundStyle(BatonelaTheme.antiqueGold)
-                                    .background(Circle().fill(.white).padding(2))
-                            }
-                            Spacer()
-                        }
-                        .padding(8)
+                        SpecimenPlaceholderPlate(isUnlocked: isUnlocked)
                     }
                 }
-                .clipShape(RoundedRectangle(cornerRadius: 10))
+                .aspectRatio(4.0 / 5.0, contentMode: .fit)
+                .clipShape(RoundedRectangle(cornerRadius: BatonelaTheme.cornerRadius))
                 .overlay(
-                    RoundedRectangle(cornerRadius: 10)
-                        .stroke(BatonelaTheme.softBorder, lineWidth: 1)
+                    RoundedRectangle(cornerRadius: BatonelaTheme.cornerRadius)
+                        .strokeBorder(BatonelaTheme.hairline, lineWidth: 0.5)
+                )
+                .matchedGeometryEffect(
+                    id: reduceMotion ? "static-\(level.id)" : level.id,
+                    in: galleryNamespace,
+                    isSource: true
                 )
 
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(level.title(for: progressStore.language))
-                        .font(.system(.subheadline, design: .serif).weight(.medium))
-                        .foregroundStyle(BatonelaTheme.forestInk)
-                        .lineLimit(1)
-                    Text("\(level.rows)×\(level.cols) • \(String(format: progressStore.localized("pieces_format"), level.totalPieces))")
-                        .font(.caption2)
-                        .foregroundStyle(BatonelaTheme.mutedSage)
-                }
+                // 2. Museum label line: `BAHAR ÇİÇEKLERİ · 03`
+                Text(labelLine)
+                    .font(BatonelaTypography.label)
+                    .tracking(0.8)
+                    .foregroundStyle(BatonelaTheme.inkSoft)
+                    .lineLimit(1)
+
+                // 3. Level name: 22pt Cormorant Garamond / Serif Italic
+                Text(flowerTitle)
+                    .font(BatonelaTypography.levelTitle)
+                    .foregroundStyle(BatonelaTheme.ink)
+                    .lineLimit(1)
+
+                // 4. Status indicator (line + text for Completed; lock icon + text for Locked)
+                statusRow(isCompleted: isCompleted, isUnlocked: isUnlocked, level: level)
             }
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .disabled(!isUnlocked)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(level.globalIndex), \(flowerTitle), \(voiceOverStatus)")
     }
 
-    private var footerActions: some View {
-        HStack {
-            Spacer()
+    @ViewBuilder
+    private func statusRow(isCompleted: Bool, isUnlocked: Bool, level: FlowerLevel) -> some View {
+        if isCompleted {
+            HStack(spacing: 8) {
+                Rectangle()
+                    .fill(BatonelaTheme.sage)
+                    .frame(width: 20, height: 1.5)
+                Text(progressStore.localized("completed_badge"))
+                    .font(BatonelaTypography.label)
+                    .foregroundStyle(BatonelaTheme.sageDeep)
+            }
+        } else if !isUnlocked {
+            HStack(spacing: 6) {
+                Image(systemName: "lock")
+                    .font(.system(size: 11, weight: .regular))
+                    .foregroundStyle(BatonelaTheme.inkSoft)
+                Text(progressStore.localized("locked_badge"))
+                    .font(BatonelaTypography.label)
+                    .foregroundStyle(BatonelaTheme.inkSoft)
+            }
+        } else {
+            Text("\(level.rows) × \(level.cols)")
+                .font(BatonelaTypography.label)
+                .foregroundStyle(BatonelaTheme.inkSoft)
+        }
+    }
+
+    // MARK: - Footer Text Links (`design.md` §5)
+
+    private var footerLinks: some View {
+        HStack(spacing: 24) {
             Button {
                 Task {
                     await storeKit.restorePurchases()
                 }
             } label: {
                 Text(progressStore.localized("restore_purchases"))
-                    .font(.caption.weight(.medium))
-                    .foregroundStyle(BatonelaTheme.mutedSage)
             }
-            Spacer()
+            .buttonStyle(BatonelaTextButtonStyle())
+
+            Button {
+                transition(duration: 0.35) {
+                    showSettings = true
+                }
+            } label: {
+                Text(progressStore.localized("settings_title"))
+            }
+            .buttonStyle(BatonelaTextButtonStyle())
         }
-        .padding(.top, 8)
+        .padding(.bottom, 16)
+    }
+
+    private func transition(duration: Double, _ changes: @escaping () -> Void) {
+        let effectiveDuration = reduceMotion ? 0.35 : duration
+        withAnimation(.easeInOut(duration: effectiveDuration)) {
+            changes()
+        }
+    }
+}
+
+/// Minimal botanical herbarium plate shown only if an artwork PNG is still pending generation
+private struct SpecimenPlaceholderPlate: View {
+    let isUnlocked: Bool
+
+    var body: some View {
+        ZStack {
+            BatonelaTheme.paperDeep
+            Image("SplashFlower")
+                .resizable()
+                .scaledToFit()
+                .padding(28)
+                .opacity(isUnlocked ? 0.45 : 0.20)
+        }
     }
 }

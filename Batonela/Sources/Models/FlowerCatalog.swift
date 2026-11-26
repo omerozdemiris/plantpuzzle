@@ -225,6 +225,20 @@ enum FlowerCatalog {
                     latinName: "Rosa canina",
                     backTextEN: "Blush pink blooms crown thorny hedgerows in June, turning into bright autumn rosehips as seasons shift.",
                     backTextTR: "Soluk pembe çiçekler haziranda dikenli çalıları taçlandırır, mevsim dönerken parlak sonbahar meyvelerine dönüşür."
+                ),
+                FlowerLevel(
+                    id: "mint",
+                    groupID: "wildflowers",
+                    globalIndex: 9,
+                    artworkName: "mint",
+                    rows: 4,
+                    cols: 4,
+                    allowsFlip: true,
+                    titleEN: "Garden Peppermint",
+                    titleTR: "Bahçe Nanesi",
+                    latinName: "Mentha piperita",
+                    backTextEN: "Crisp serrated leaves carry cool essential oils, awakening quiet garden paths after summer rain.",
+                    backTextTR: "Tırtıklı taze yapraklar serin uçucu yağlar taşır, yaz yağmurundan sonra bahçe patikalarını ferahlatır."
                 )
             ]
         ),
@@ -240,7 +254,7 @@ enum FlowerCatalog {
                 FlowerLevel(
                     id: "orchid",
                     groupID: "tropical",
-                    globalIndex: 9,
+                    globalIndex: 10,
                     artworkName: "orchid",
                     rows: 4,
                     cols: 3,
@@ -254,7 +268,7 @@ enum FlowerCatalog {
                 FlowerLevel(
                     id: "bird_of_paradise",
                     groupID: "tropical",
-                    globalIndex: 10,
+                    globalIndex: 11,
                     artworkName: "bird_of_paradise",
                     rows: 4,
                     cols: 4,
@@ -268,7 +282,7 @@ enum FlowerCatalog {
                 FlowerLevel(
                     id: "lotus",
                     groupID: "tropical",
-                    globalIndex: 11,
+                    globalIndex: 12,
                     artworkName: "lotus",
                     rows: 4,
                     cols: 4,
@@ -282,7 +296,7 @@ enum FlowerCatalog {
                 FlowerLevel(
                     id: "hibiscus",
                     groupID: "tropical",
-                    globalIndex: 12,
+                    globalIndex: 13,
                     artworkName: "hibiscus",
                     rows: 5,
                     cols: 4,
@@ -296,7 +310,7 @@ enum FlowerCatalog {
                 FlowerLevel(
                     id: "magnolia",
                     groupID: "tropical",
-                    globalIndex: 13,
+                    globalIndex: 14,
                     artworkName: "magnolia",
                     rows: 5,
                     cols: 5,

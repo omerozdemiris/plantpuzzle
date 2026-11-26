@@ -1,9 +1,16 @@
 import SwiftUI
 
+/// Gameplay screen ("Sergi Salonu" — `design.md` §8):
+/// - Flat `ivory` (`#FFFEFA`) background
+/// - Top strip: left back arrow, center level name (`20pt` Serif Italic), right progress (`"4 / 9"`)
+/// - Canvas: pieces at least `16pt` from edges, `hairline` edges vanish when merged
+/// - Card flip: bottom-right small secondary button (`1pt` `ink` border, `2pt` corners)
+/// - Completion: quiet museum plaque below canvas (level name + "Tamamlandı.") + single primary button
 struct PuzzleGameView: View {
     @EnvironmentObject private var progressStore: ProgressStore
     @EnvironmentObject private var audioEngine: StringChordEngine
     @EnvironmentObject private var gameCenter: GameCenterService
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     let level: FlowerLevel
     let onSelectNextLevel: (FlowerLevel) -> Void
@@ -29,26 +36,38 @@ struct PuzzleGameView: View {
     var body: some View {
         GeometryReader { geo in
             let isLandscape = geo.size.width > geo.size.height
-            ZStack {
-                BatonelaTheme.paperBackground.ignoresSafeArea()
+
+            VStack(spacing: 0) {
+                topStrip
+
+                BatonelaHairline(thickness: 0.5)
 
                 if isLandscape {
                     HStack(spacing: 0) {
-                        landscapeSidebar
-                            .frame(width: geo.size.width > 800 ? 250 : 195)
                         puzzleCanvas
+                        if viewModel.isCompleted || level.allowsFlip {
+                            landscapeRightRail
+                                .frame(width: geo.size.width > 900 ? 240 : 196)
+                        }
                     }
                 } else {
-                    VStack(spacing: 0) {
-                        portraitHeader
+                    ZStack(alignment: .bottomTrailing) {
                         puzzleCanvas
-                        if viewModel.isCompleted {
-                            completionFooter
-                                .transition(.move(edge: .bottom).combined(with: .opacity))
+
+                        if level.allowsFlip && !viewModel.isCompleted {
+                            flipSecondaryButton
+                                .padding(.trailing, 24)
+                                .padding(.bottom, 20)
                         }
+                    }
+
+                    if viewModel.isCompleted {
+                        completionPlaque
+                            .transition(.opacity)
                     }
                 }
             }
+            .background(BatonelaTheme.ivory.ignoresSafeArea())
         }
         .navigationBarBackButtonHidden(true)
         .onAppear {
@@ -82,103 +101,51 @@ struct PuzzleGameView: View {
         }
     }
 
-    private var portraitHeader: some View {
-        HStack(spacing: 12) {
-            Button(action: onDismiss) {
-                Image(systemName: "chevron.left")
-                    .font(.headline)
-                    .foregroundStyle(BatonelaTheme.forestInk)
-                    .frame(width: 38, height: 38)
-                    .background(BatonelaTheme.cardPaper, in: Circle())
-                    .overlay(Circle().stroke(BatonelaTheme.softBorder, lineWidth: 1))
-            }
+    // MARK: - Top Strip (`design.md` §8)
 
-            VStack(alignment: .leading, spacing: 2) {
-                Text(level.title(for: progressStore.language))
-                    .font(.system(.headline, design: .serif))
-                    .foregroundStyle(BatonelaTheme.forestInk)
-                    .lineLimit(1)
-                Text(level.latinName)
-                    .font(.caption.italic())
-                    .foregroundStyle(BatonelaTheme.mutedSage)
-                    .lineLimit(1)
+    private var topStrip: some View {
+        HStack {
+            Button(action: onDismiss) {
+                Image(systemName: "arrow.left")
+                    .font(.system(size: 17, weight: .regular))
+                    .foregroundStyle(BatonelaTheme.ink)
+                    .frame(width: 44, height: 44, alignment: .leading)
+                    .contentShape(Rectangle())
             }
+            .buttonStyle(.plain)
+            .accessibilityLabel(progressStore.localized("back_to_collections"))
 
             Spacer()
 
-            flipButton
-            soundButton
-            resetButton
-        }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 10)
-    }
-
-    private var landscapeSidebar: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Button(action: onDismiss) {
-                HStack(spacing: 6) {
-                    Image(systemName: "chevron.left")
-                    Text(progressStore.localized("back_to_collections"))
-                }
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(BatonelaTheme.forestInk)
-            }
-
-            VStack(alignment: .leading, spacing: 4) {
-                Text(level.title(for: progressStore.language))
-                    .font(.system(.title3, design: .serif).bold())
-                    .foregroundStyle(BatonelaTheme.forestInk)
-                Text(level.latinName)
-                    .font(.caption.italic())
-                    .foregroundStyle(BatonelaTheme.mutedSage)
-            }
-
-            Divider()
-
-            VStack(alignment: .leading, spacing: 10) {
-                flipButtonLabeled
-                soundButtonLabeled
-                resetButtonLabeled
-            }
+            Text(level.title(for: progressStore.language))
+                .font(BatonelaTypography.gameplayTitle)
+                .foregroundStyle(BatonelaTheme.ink)
+                .lineLimit(1)
 
             Spacer()
 
-            if viewModel.isCompleted {
-                VStack(alignment: .leading, spacing: 10) {
-                    Text(progressStore.localized("completed_badge"))
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(BatonelaTheme.mutedSage)
-
-                    if let next = FlowerCatalog.nextLevel(after: level) {
-                        Button {
-                            onSelectNextLevel(next)
-                        } label: {
-                            Label(progressStore.localized("next_level"), systemImage: "arrow.right")
-                                .frame(maxWidth: .infinity)
-                        }
-                        .buttonStyle(.borderedProminent)
-                        .tint(BatonelaTheme.mutedSage)
-                    }
-                }
-            }
+            Text("\(viewModel.settledPiecesCount) / \(level.totalPieces)")
+                .font(BatonelaTypography.label)
+                .tracking(0.8)
+                .foregroundStyle(BatonelaTheme.inkSoft)
+                .monospacedDigit()
+                .frame(minWidth: 44, minHeight: 44, alignment: .trailing)
         }
-        .padding(18)
-        .frame(maxHeight: .infinity)
-        .background(BatonelaTheme.cardPaper.opacity(0.85))
-        .overlay(alignment: .trailing) {
-            Rectangle().fill(BatonelaTheme.softBorder).frame(width: 1)
-        }
+        .padding(.horizontal, 24)
+        .frame(height: 52)
+        .background(BatonelaTheme.ivory)
     }
+
+    // MARK: - Canvas
 
     private var puzzleCanvas: some View {
         GeometryReader { canvasGeo in
             ZStack {
-                // Subtle framed guide on the paper
-                RoundedRectangle(cornerRadius: 8)
+                // Subtle museum mounting frame
+                RoundedRectangle(cornerRadius: BatonelaTheme.cornerRadius)
                     .strokeBorder(
-                        BatonelaTheme.softBorder.opacity(viewModel.isCompleted ? 0 : 0.55),
-                        style: StrokeStyle(lineWidth: 1, dash: [6, 6])
+                        BatonelaTheme.hairline.opacity(viewModel.isCompleted ? 0.85 : 0.55),
+                        lineWidth: 0.5
                     )
                     .frame(width: viewModel.boardSize.width, height: viewModel.boardSize.height)
                     .position(x: canvasGeo.size.width / 2, y: canvasGeo.size.height / 2)
@@ -192,7 +159,7 @@ struct PuzzleGameView: View {
                         backTextChunk: chunk,
                         size: viewModel.pieceSize,
                         isFlipped: viewModel.isFlipped,
-                        isMergedWithAll: viewModel.isCompleted,
+                        mergedEdges: viewModel.mergedEdges(for: piece),
                         totalPieces: level.totalPieces
                     )
                     .position(piece.position)
@@ -203,14 +170,9 @@ struct PuzzleGameView: View {
                                 viewModel.updateDrag(pieceID: piece.id, translation: value.translation)
                             }
                             .onEnded { _ in
-                                viewModel.endDrag(pieceID: piece.id)
+                                viewModel.endDrag(pieceID: piece.id, reduceMotion: reduceMotion)
                             }
                     )
-                }
-
-                if viewModel.showShimmer {
-                    ShimmerOverlayView(size: viewModel.boardSize)
-                        .position(x: canvasGeo.size.width / 2, y: canvasGeo.size.height / 2)
                 }
             }
             .onAppear {
@@ -222,125 +184,106 @@ struct PuzzleGameView: View {
         }
     }
 
-    private var completionFooter: some View {
-        HStack(spacing: 12) {
-            Button {
-                didReportCompletion = false
-                viewModel.resetPuzzle()
-            } label: {
-                Label(progressStore.localized("play_again"), systemImage: "arrow.counterclockwise")
-                    .font(.subheadline.weight(.medium))
+    // MARK: - Card Flip Secondary Button
+
+    private var flipSecondaryButton: some View {
+        Button {
+            viewModel.toggleFlip(reduceMotion: reduceMotion)
+        } label: {
+            Text(progressStore.localized(viewModel.isFlipped ? "show_painting" : "flip_card"))
+        }
+        .buttonStyle(BatonelaSecondaryButtonStyle(height: 44))
+    }
+
+    // MARK: - Portrait Completion Plaque (`design.md` §8)
+
+    private var completionPlaque: some View {
+        VStack(spacing: 16) {
+            BatonelaHairline(thickness: 0.5)
+
+            VStack(spacing: 6) {
+                Rectangle()
+                    .fill(BatonelaTheme.sage)
+                    .frame(width: 28, height: 1.5)
+
+                Text(level.title(for: progressStore.language))
+                    .font(BatonelaTypography.levelTitle)
+                    .foregroundStyle(BatonelaTheme.ink)
+
+                Text(progressStore.localized("completed_period"))
+                    .font(BatonelaTypography.body)
+                    .foregroundStyle(BatonelaTheme.inkSoft)
             }
-            .buttonStyle(.bordered)
-            .tint(BatonelaTheme.forestInk)
 
             if let next = FlowerCatalog.nextLevel(after: level) {
                 Button {
                     onSelectNextLevel(next)
                 } label: {
-                    Label(progressStore.localized("next_level"), systemImage: "arrow.right")
-                        .font(.subheadline.weight(.semibold))
+                    Text(progressStore.localized("next_level"))
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(BatonelaTheme.mutedSage)
+                .buttonStyle(BatonelaPrimaryButtonStyle(fullWidth: false))
+            } else {
+                Button(action: onDismiss) {
+                    Text(progressStore.localized("back_to_collections"))
+                }
+                .buttonStyle(BatonelaPrimaryButtonStyle(fullWidth: false))
             }
         }
-        .padding(.horizontal, 16)
-        .padding(.bottom, 14)
+        .padding(.horizontal, 24)
+        .padding(.bottom, 24)
+        .frame(maxWidth: .infinity)
+        .background(BatonelaTheme.ivory)
+        .animation(.easeInOut(duration: 0.35), value: viewModel.isCompleted)
     }
 
-    // MARK: - Controls
+    // MARK: - Landscape Side Rail
 
-    @ViewBuilder
-    private var flipButton: some View {
-        if level.allowsFlip {
-            Button {
-                viewModel.toggleFlip()
-            } label: {
-                Image(systemName: viewModel.isFlipped ? "photo" : "text.aligncenter")
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(BatonelaTheme.forestInk)
-                    .frame(width: 38, height: 38)
-                    .background(BatonelaTheme.cardPaper, in: Circle())
-                    .overlay(Circle().stroke(BatonelaTheme.softBorder, lineWidth: 1))
+    private var landscapeRightRail: some View {
+        VStack(alignment: .leading, spacing: 20) {
+            if level.allowsFlip {
+                Button {
+                    viewModel.toggleFlip(reduceMotion: reduceMotion)
+                } label: {
+                    Text(progressStore.localized(viewModel.isFlipped ? "show_painting" : "flip_card"))
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(BatonelaSecondaryButtonStyle(height: 44))
             }
-            .accessibilityLabel(progressStore.localized("flip_card"))
-        } else {
-            Image(systemName: "lock")
-                .font(.caption)
-                .foregroundStyle(BatonelaTheme.mutedSage.opacity(0.6))
-                .frame(width: 32, height: 32)
-        }
-    }
 
-    private var soundButton: some View {
-        Button {
-            audioEngine.isSoundEnabled.toggle()
-        } label: {
-            Image(systemName: audioEngine.isSoundEnabled ? "speaker.wave.2.fill" : "speaker.slash.fill")
-                .font(.subheadline)
-                .foregroundStyle(BatonelaTheme.forestInk)
-                .frame(width: 38, height: 38)
-                .background(BatonelaTheme.cardPaper, in: Circle())
-                .overlay(Circle().stroke(BatonelaTheme.softBorder, lineWidth: 1))
-        }
-    }
+            Spacer()
 
-    private var resetButton: some View {
-        Button {
-            didReportCompletion = false
-            viewModel.resetPuzzle()
-        } label: {
-            Image(systemName: "arrow.counterclockwise")
-                .font(.subheadline)
-                .foregroundStyle(BatonelaTheme.forestInk)
-                .frame(width: 38, height: 38)
-                .background(BatonelaTheme.cardPaper, in: Circle())
-                .overlay(Circle().stroke(BatonelaTheme.softBorder, lineWidth: 1))
-        }
-    }
+            if viewModel.isCompleted {
+                VStack(alignment: .leading, spacing: 10) {
+                    Rectangle()
+                        .fill(BatonelaTheme.sage)
+                        .frame(width: 28, height: 1.5)
 
-    @ViewBuilder
-    private var flipButtonLabeled: some View {
-        if level.allowsFlip {
-            Button {
-                viewModel.toggleFlip()
-            } label: {
-                Label(
-                    progressStore.localized("flip_card"),
-                    systemImage: viewModel.isFlipped ? "photo" : "text.aligncenter"
-                )
-                .font(.subheadline)
-                .foregroundStyle(BatonelaTheme.forestInk)
+                    Text(level.title(for: progressStore.language))
+                        .font(BatonelaTypography.levelTitle)
+                        .foregroundStyle(BatonelaTheme.ink)
+
+                    Text(progressStore.localized("completed_period"))
+                        .font(BatonelaTypography.body)
+                        .foregroundStyle(BatonelaTheme.inkSoft)
+
+                    if let next = FlowerCatalog.nextLevel(after: level) {
+                        Button {
+                            onSelectNextLevel(next)
+                        } label: {
+                            Text(progressStore.localized("next_level"))
+                                .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(BatonelaPrimaryButtonStyle(fullWidth: true))
+                        .padding(.top, 6)
+                    }
+                }
             }
-        } else {
-            Label(progressStore.localized("flip_locked_hint"), systemImage: "lock")
-                .font(.caption)
-                .foregroundStyle(BatonelaTheme.mutedSage.opacity(0.75))
         }
-    }
-
-    private var soundButtonLabeled: some View {
-        Button {
-            audioEngine.isSoundEnabled.toggle()
-        } label: {
-            Label(
-                progressStore.localized(audioEngine.isSoundEnabled ? "sound_on" : "sound_off"),
-                systemImage: audioEngine.isSoundEnabled ? "speaker.wave.2.fill" : "speaker.slash.fill"
-            )
-            .font(.subheadline)
-            .foregroundStyle(BatonelaTheme.forestInk)
-        }
-    }
-
-    private var resetButtonLabeled: some View {
-        Button {
-            didReportCompletion = false
-            viewModel.resetPuzzle()
-        } label: {
-            Label(progressStore.localized("play_again"), systemImage: "arrow.counterclockwise")
-                .font(.subheadline)
-                .foregroundStyle(BatonelaTheme.forestInk)
+        .padding(24)
+        .frame(maxHeight: .infinity)
+        .background(BatonelaTheme.paper)
+        .overlay(alignment: .leading) {
+            Rectangle().fill(BatonelaTheme.hairline).frame(width: 0.5)
         }
     }
 }
