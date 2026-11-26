@@ -1,0 +1,105 @@
+# PlantPuzzle — Oyun Tasarım & Teknik Dokümanı (GDD)
+
+## 1. Genel Konsept
+**PlantPuzzle**, suluboya tablo estetiğinde hazırlanmış botanik çiçek illüstrasyonlarını hem görsel hem de metinsel olarak birleştirmeye dayalı, sakin ama tatmin edici bir **iOS / iPadOS (iOS 17+)** puzzle oyunudur.
+
+Oyunda toast bildirimi, "doğru/yanlış" pop-up'ı veya haptic uyarı **yer almaz**. Oyuncu hamlelerinin doğruluğunu yalnızca **gerçek zamanlı yaylı enstrüman akorları (arpej)** ile hisseder.
+
+---
+
+## 2. Görsel Stil ve Varlıklar (Assets)
+- **Tarz:** Dokulu suluboya kağıdı üzerinde botanik suluboya tablosu (*Botanical Watercolor Painting*).
+- **En-Boy Oranı:** Tüm bölüm görselleri **4:5 dikey oranda** üretilir (ör. `1024x1280` veya `800x1000` piksel).
+- **Kompozisyon Kuralı:** Çiçek, yaprak ve suluboya yıkamaları kadrajın her bölgesine dengeli dağılır; böylece parçalara bölündüğünde hiçbir parça tamamen boş kalmaz ve görsel ipucu taşır.
+- **Tamamlanma Efekti:** Bölüm tamamlandığında kart bütünleşir, üzerinde zarif bir **parıldama / ışık geçişi (shimmer & sparkle)** efekti oynar ve 3–5 saniyelik final yaylı akor geçişi çalar.
+
+---
+
+## 3. Oynanış ve Kart Mekaniği
+### 3.1. Parçalanma Matematiği (Satır + Sütun İlerlemesi)
+Bölümler ilerledikçe parça sayısı deterministik bir matris (`rows × cols`) düzeninde artar:
+- **Başlangıç (Bölüm 1–3, Alıştırma):** Yalnızca satırlar halinde bölünmüş **3×1 (3 parça)** veya **4×1 (4 parça)** şeritler.
+- **Orta Seviye:** **2×2 (4 parça)**, **3×2 (6 parça)**, **3×3 (9 parça)**.
+- **İleri Seviye:** **4×3 (12 parça)**, **4×4 (16 parça)**, **5×4 (20 parça)** ve **5×5 (25 parça)**.
+
+### 3.2. Sürükle-Bırak ve Bütünleşme
+- Parçalar başlangıçta canvas üzerinde dağınık halde gelir.
+- Kullanıcı bir parçayı sürükleyip doğru komşusunun (üst, alt, sol, sağ) yanına getirdiğinde iki parça **mıknatıslanarak birleşir (snap & merge)** ve aradaki kesim çizgisi kaybolur.
+- Birleşen parçalar artık **tek bir bütün grup** olarak canvas üzerinde birlikte sürüklenebilir ve diğer uyumlu parçalarla/gruplarla birleştirilebilir.
+- Sürükle-bırak ve sıralama mekaniği hem **satır** hem **sütun** komşuluğunu kontrol eder.
+
+### 3.3. Ön Yüz ve Arka Yüz (Çift Taraflı Kart)
+- **Ön Yüz (Varsayılan):** Suluboya çiçek tablosunun parçaları.
+- **Arka Yüz:** Çiçeği anlatan kısa botanik/şiirsel bilgi metni. Metin, kartın `rows × cols` düzenine bağlı olarak kelime/cümle bloklarına bölünmüştür.
+- **Senkron Bağlantı:** Ön yüz ve arka yüz aynı fiziksel kart parçalarının iki yüzüdür. Arka yüzde kelimeleri/cümleleri doğru sıraya koyan oyuncu, kartı çevirdiğinde ön yüzdeki çiçeği de tamamlamış olur (ve tam tersi).
+- **Alıştırma Kuralı:** İlk **3–4 bölümde** kartı çevirme özelliği kilitlidir/gizlidir; oyuncu önce sürükle-bırak ve birleştirme mantığına alışır. 4. veya 5. bölümden itibaren kart çevirme (3D flip animasyonu) aktif olur.
+
+---
+
+## 4. Müzik ve Ses Sistemi Algoritması (`AVAudioUnitSampler`)
+- **Motor:** `AVAudioEngine` + `AVAudioUnitSampler` (SoundFont `.sf2` / gerçekçi yaylı enstrüman bankası: keman, viyola, çello ensemble tınısı). Eğer harici `.sf2` yoksa paket içinde yüksek kaliteli sentezlenmiş/örneklenmiş yaylı SoundFont veya çok katmanlı yaylı örnekleri kullanılır.
+- **Sıfır Gecikme, Sıfır UI Uyarısı:** Ekranda uyarı/toast/haptic yoktur; tüm geri bildirim kırık akorlar (arpeggio) üzerinden verilir.
+- **Akor Haritası:**
+  - **Pozitif / Doğru Komşuluk (Hype & Uyum):** İki parça doğru komşu olarak birleştiğinde **Major** veya **Maj7** kırık akor çalınır. Birleşen grup büyüdükçe akor kök notası/dizilimi harmonik olarak yükselir.
+  - **Negatif / Yanlış Deneme (Dark & Pesimist):** Parça uyumsuz bir komşunun yanına bırakıldığında veya yanlış kenara yaklaştırıldığında **Minor** veya **Maj7b5 (half-diminished / dark gerilimli)** kırık akor çalınır.
+  - **Bölüm Finali:** Tüm parçalar tek bütün haline geldiğinde **3–5 saniyelik** zengin bir yaylı akor geçişi (kadans) çalar.
+
+---
+
+## 5. Bölüm Grupları ve İçerik Yapısı
+Her çiçek grubu (koleksiyon) birden fazla bölümden oluşur:
+1. **Grup 1: Bahar Çiçekleri (Spring Blossoms)** *(Ücretsiz Başlangıç Paketi)*
+   - Bölüm 1: Lale / Tulip (`3×1`)
+   - Bölüm 2: Papatya / Daisy (`4×1`)
+   - Bölüm 3: Nergis / Daffodil (`2×2`)
+   - Bölüm 4: Kiraz Çiçeği / Cherry Blossom (`3×2`) *(Çevirme açılır)*
+   - Bölüm 5: Sümbül / Hyacinth (`3×3`)
+2. **Grup 2: Kır Çiçekleri (Wildflowers)** *(Kilitli / IAP veya Sıralı İlerleme)*
+   - Gelincik, Lavanta, Peygamber Çiçeği, Zambak, Gül (`3×3` → `4×4`)
+3. **Grup 3: Tropikal & Egzotik (Tropical Flora)** *(Kilitli / IAP veya Sıralı İlerleme)*
+   - Orkide, Cennet Kuşu, Lotus, Hibiskus, Manolya (`4×3` → `5×5`)
+
+*(Not: Her bölümün Türkçe ve İngilizce başlığı ile arka yüz botanik metni bulunur.)*
+
+---
+
+## 6. Çoklu Dil Desteği (Localization)
+- **Desteklenen Diller:** Türkçe (`tr`) ve İngilizce (`en`).
+- **Kapsam:** Tüm arayüz metinleri (`Localizable.xcstrings`), bölüm adları, çiçek grupları, Game Center metinleri ve **kartların arka yüzündeki botanik yazılar** cihaz diline (veya uygulama içi dil seçimine) göre tam iki dilli çalışır.
+
+---
+
+## 7. Cihaz, Arayüz ve Yönelim (iPhone & iPad)
+- **Hedef:** Minimum **iOS 17.0+** (iPhone ve iPad Universal App).
+- **Yönelim Desteği:**
+  - **Portrait (Dikey):** Üstte minimal başlık/ilerleme/flip butonu, ortada geniş 4:5 uyumlu puzzle canvas'ı.
+  - **Landscape (Yatay):** Sol veya üst kenarda ince kontrol şeridi, kalan tüm alanda ferah puzzle çalışma alanı (iPad'de split/geniş canvas optimizasyonu).
+- **Teknoloji:** SwiftUI + SpriteKit (`SKView` / `SpriteView` veya akıcı 60/120fps Gesture + CoreAnimation katmanı) + SwiftData / UserDefaults ilerleme kaydı.
+
+---
+
+## 8. Uygulama İçi Satın Alma (StoreKit 2 — IAP)
+- Kullanıcı bölümleri oynayarak sırayla ilerleyebilir; ancak **sırayla ilerlemek istemezse** kilitli çiçek gruplarını/bölüm paketlerini tek seferlik satın almayla açabilir.
+- **Fiyatlandırma (Non-Consumable):**
+  - Türkiye (`TRY`): **100 TL** (her kilitli grup/paket için 100 TL).
+  - Diğer Ülkeler (`USD` bazlı): **$9.99 (~10$)** (App Store fiyat kademesi üzerinden).
+- **StoreKit 2:** Yerel `.storekit` yapılandırma dosyası ile Xcode simülatörde test edilebilir tam entegrasyon + "Satın Alımları Geri Yükle (Restore Purchases)".
+
+---
+
+## 9. Game Center Entegrasyonu
+- **Otomatik Karşılama & Kimlik Doğrulama:** `GKLocalPlayer.local.authenticateHandler` ile açılışta nazik karşılama.
+- **Liderlik Tabloları (Leaderboards):**
+  - Toplam Tamamlanan Çiçek Sayısı
+  - En Az Hamleyle Tamamlanan Bölümler
+- **Başarımlar (Achievements):**
+  - *İlk Filiz (First Sprout):* İlk bölümü tamamla.
+  - *Satır Arası (Between the Lines):* İlk kez arka yüzü çevirerek bir bölümü tamamla.
+  - *Müzikal Kulak (Harmonic Ear):* Hiç yanlış (minor/maj7b5) hamle yapmadan bir bölümü bitir.
+  - *Bahar Koleksiyoneri (Spring Collector):* İlk çiçek grubunu tamamen bitir.
+  - *Botanik Ustası (Master Botanist):* Tüm gruplardaki tüm çiçekleri tamamla.
+
+---
+
+## 10. Yapılanlar & İlerleme Notları
+- **[2026-11-26]** `brief.md` kapsamlı Oyun Tasarım Dokümanı (GDD) olarak güncellendi; GitHub reposu (`plantpuzzle.git`) bağlandı.
