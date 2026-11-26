@@ -109,4 +109,7 @@ Her çiçek grubu (koleksiyon) birden fazla bölümden oluşur:
 
 ## 10. Yapılanlar & İlerleme Notları
 - **[2026-11-26]** `brief.md` kapsamlı Oyun Tasarım Dokümanı (GDD) olarak güncellendi; GitHub reposu (`plantpuzzle.git`) bağlandı.
-- **[2026-11-26]** Bundle ID (`com.omerozdemiris.batonela` -> `com.omerozdemir.batonela`), canvas içi karışık başlangıç yerleşimi, arka yüzün yalnızca metinden oluşması, ses ayarları ve ücretsiz sıralı ilerleme + erken kilit açma IAP kuralları netleştirildi.
+- **[2026-11-26]** Bundle ID (`com.omerozdemir.batonela`), canvas içi karışık başlangıç yerleşimi, arka yüzün yalnızca metinden oluşması, ses ayarları ve ücretsiz sıralı ilerleme + erken kilit açma IAP kuralları netleştirildi.
+- **[2026-11-26]** 13 benzersiz 4:5 (`800x1000`) suluboya çiçek tablosu (`Batonela/Resources/Artworks/`) ve `1024x1024` suluboya `AppIcon` üretildi.
+- **[2026-11-26]** `BatonelaStrings.sf2` yaylı enstrüman SoundFont'u ve `StringChordEngine` (`AVAudioEngine` + `AVAudioUnitSampler` + Reverb; Major/Maj7 pozitif, Minor/Maj7b5 negatif kırık akorlar ve ~4 sn final kadansı) oluşturuldu.
+- **[2026-11-26]** `PuzzleViewModel` (canvas içi karışık grid, serbest 2D sürükle-bırak, grup birleştirme, 3D ön/arka yüz çevirme, ilk 3 bölümde çevirme kilidi, parıldama efekti), `CollectionsView`, `Localizable.xcstrings` (`tr`/`en`), StoreKit 2 (`Batonela.storekit` + `StoreKitManager`) ve Game Center (`GameCenterService`) tamamlandı; `iPhone 17 Pro` ve `iPad Pro 13` simülatörlerinde hatasız derlendi.
