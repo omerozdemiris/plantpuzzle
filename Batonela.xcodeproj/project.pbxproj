@@ -1,0 +1,458 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		19343883780D835B24FF5E6B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E019B9BD447645713D6EE0C0 /* Assets.xcassets */; };
+		1C3E44D816D145C0983E641A /* Batonela.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 50CEB0DC0786DFEE507F820F /* Batonela.storekit */; };
+		1ED9AB5D26B80BA52B6697C3 /* PuzzleViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5AE1D637E767104C7ED6100 /* PuzzleViewModel.swift */; };
+		2174095428D2FD0EF541126F /* BatonelaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3977FE86A6EEE7443D479965 /* BatonelaApp.swift */; };
+		3A35ECF0D4F818FD190FC1F4 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 079404AC31AFE9BDCE652083 /* Localizable.xcstrings */; };
+		46BA23870AC932D1E20F64F0 /* PuzzlePieceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47BB885B01EE24E02825883C /* PuzzlePieceView.swift */; };
+		5704A00D5FA06F01672C9BC0 /* BatonelaStrings.sf2 in Resources */ = {isa = PBXBuildFile; fileRef = D487DC6D2A6E85F4024732D8 /* BatonelaStrings.sf2 */; };
+		62199A985AD323E9C388E51E /* Artworks in Resources */ = {isa = PBXBuildFile; fileRef = 2F52866972A843AC04584F22 /* Artworks */; };
+		6B0E1ED3C518823AF0F74523 /* StoreKitManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D198D99EC89D17C839A84B0 /* StoreKitManager.swift */; };
+		6E9CEA14D54DF5D63DEC9F8C /* StringChordEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A72AD2F040906DFDD53A6F4 /* StringChordEngine.swift */; };
+		A4E983501E383371A9A2DFEA /* ArtworkLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDFBD84322202242650365F2 /* ArtworkLoader.swift */; };
+		B330F78974ABDB931254FBE1 /* GameCenterService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 172A721B19F015C5D79F2781 /* GameCenterService.swift */; };
+		CE8BE0802B214A6EF9EC331A /* FlowerCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B5D2E2C9E9E641A4BB1B679 /* FlowerCatalog.swift */; };
+		D39BD455C88E5D068DB6ED9F /* CollectionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9D87C755E8F2D4322F4534D /* CollectionsView.swift */; };
+		DA16ADA5695FEE6F95AA3685 /* ShimmerOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1438858F2604860B358F179 /* ShimmerOverlayView.swift */; };
+		DE6A556884D7197143076F93 /* PuzzleGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C9C2A6C5E144E5C15F185CA /* PuzzleGameView.swift */; };
+		E60224C58651F9BCCE89231C /* ProgressStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 242EA1338870A698A7947E66 /* ProgressStore.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		079404AC31AFE9BDCE652083 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		172A721B19F015C5D79F2781 /* GameCenterService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameCenterService.swift; sourceTree = "<group>"; };
+		242EA1338870A698A7947E66 /* ProgressStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressStore.swift; sourceTree = "<group>"; };
+		2F52866972A843AC04584F22 /* Artworks */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Artworks; path = Batonela/Resources/Artworks; sourceTree = SOURCE_ROOT; };
+		3977FE86A6EEE7443D479965 /* BatonelaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatonelaApp.swift; sourceTree = "<group>"; };
+		46B4F4D3AEDBC859F9CE9E1E /* Batonela.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Batonela.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		47BB885B01EE24E02825883C /* PuzzlePieceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzlePieceView.swift; sourceTree = "<group>"; };
+		50CEB0DC0786DFEE507F820F /* Batonela.storekit */ = {isa = PBXFileReference; path = Batonela.storekit; sourceTree = "<group>"; };
+		5B5D2E2C9E9E641A4BB1B679 /* FlowerCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowerCatalog.swift; sourceTree = "<group>"; };
+		6D198D99EC89D17C839A84B0 /* StoreKitManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreKitManager.swift; sourceTree = "<group>"; };
+		8A72AD2F040906DFDD53A6F4 /* StringChordEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StringChordEngine.swift; sourceTree = "<group>"; };
+		8C9C2A6C5E144E5C15F185CA /* PuzzleGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzleGameView.swift; sourceTree = "<group>"; };
+		BDFBD84322202242650365F2 /* ArtworkLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkLoader.swift; sourceTree = "<group>"; };
+		C1438858F2604860B358F179 /* ShimmerOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShimmerOverlayView.swift; sourceTree = "<group>"; };
+		C9D87C755E8F2D4322F4534D /* CollectionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionsView.swift; sourceTree = "<group>"; };
+		D487DC6D2A6E85F4024732D8 /* BatonelaStrings.sf2 */ = {isa = PBXFileReference; path = BatonelaStrings.sf2; sourceTree = "<group>"; };
+		D5AE1D637E767104C7ED6100 /* PuzzleViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzleViewModel.swift; sourceTree = "<group>"; };
+		E019B9BD447645713D6EE0C0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1FF89153680DCBE4B1E540E0 = {
+			isa = PBXGroup;
+			children = (
+				2F52866972A843AC04584F22 /* Artworks */,
+				A653BA4763DF9A312C251223 /* Audio */,
+				8425361FAACECEC04A83B2FC /* Localization */,
+				6CB919FC7EEC72528601D7FD /* Resources */,
+				B271CCC4073029B122E02966 /* Sources */,
+				2BDDED59E7DD05E71EA7C7C5 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		2BDDED59E7DD05E71EA7C7C5 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				46B4F4D3AEDBC859F9CE9E1E /* Batonela.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		2EB5C1D43823AF7FF12007D0 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				3977FE86A6EEE7443D479965 /* BatonelaApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		30C4BF4AC794DA860B7611E9 /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				8A72AD2F040906DFDD53A6F4 /* StringChordEngine.swift */,
+			);
+			path = Audio;
+			sourceTree = "<group>";
+		};
+		37055643D8146636850E31BB /* Game */ = {
+			isa = PBXGroup;
+			children = (
+				D5AE1D637E767104C7ED6100 /* PuzzleViewModel.swift */,
+			);
+			path = Game;
+			sourceTree = "<group>";
+		};
+		3F0DBB3F4F94B10C0FA21B98 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				172A721B19F015C5D79F2781 /* GameCenterService.swift */,
+				242EA1338870A698A7947E66 /* ProgressStore.swift */,
+				6D198D99EC89D17C839A84B0 /* StoreKitManager.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		6CB919FC7EEC72528601D7FD /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				E019B9BD447645713D6EE0C0 /* Assets.xcassets */,
+				50CEB0DC0786DFEE507F820F /* Batonela.storekit */,
+			);
+			name = Resources;
+			path = Batonela/Resources;
+			sourceTree = "<group>";
+		};
+		8425361FAACECEC04A83B2FC /* Localization */ = {
+			isa = PBXGroup;
+			children = (
+				079404AC31AFE9BDCE652083 /* Localizable.xcstrings */,
+			);
+			name = Localization;
+			path = Batonela/Resources/Localization;
+			sourceTree = "<group>";
+		};
+		A653BA4763DF9A312C251223 /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				D487DC6D2A6E85F4024732D8 /* BatonelaStrings.sf2 */,
+			);
+			name = Audio;
+			path = Batonela/Resources/Audio;
+			sourceTree = "<group>";
+		};
+		ADBCEA1A712A3E5321442360 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				5B5D2E2C9E9E641A4BB1B679 /* FlowerCatalog.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		B271CCC4073029B122E02966 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				2EB5C1D43823AF7FF12007D0 /* App */,
+				30C4BF4AC794DA860B7611E9 /* Audio */,
+				37055643D8146636850E31BB /* Game */,
+				ADBCEA1A712A3E5321442360 /* Models */,
+				3F0DBB3F4F94B10C0FA21B98 /* Services */,
+				D7FEF2A91CF0E6D2A885749F /* Views */,
+			);
+			name = Sources;
+			path = Batonela/Sources;
+			sourceTree = "<group>";
+		};
+		D7FEF2A91CF0E6D2A885749F /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				BDFBD84322202242650365F2 /* ArtworkLoader.swift */,
+				C9D87C755E8F2D4322F4534D /* CollectionsView.swift */,
+				8C9C2A6C5E144E5C15F185CA /* PuzzleGameView.swift */,
+				47BB885B01EE24E02825883C /* PuzzlePieceView.swift */,
+				C1438858F2604860B358F179 /* ShimmerOverlayView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		EAFF37781DDD30805A3A1C19 /* Batonela */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6121EB15B7C89C7DA22D0EEA /* Build configuration list for PBXNativeTarget "Batonela" */;
+			buildPhases = (
+				36B215489E2F7F09F0D0D5F4 /* Sources */,
+				B393A7FBB257FE4B0AE1E2A2 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Batonela;
+			packageProductDependencies = (
+			);
+			productName = Batonela;
+			productReference = 46B4F4D3AEDBC859F9CE9E1E /* Batonela.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		08018DEE118896ED00BEE506 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = C6DD2BF68D19360AAC640B2C /* Build configuration list for PBXProject "Batonela" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				tr,
+			);
+			mainGroup = 1FF89153680DCBE4B1E540E0;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 2BDDED59E7DD05E71EA7C7C5 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				EAFF37781DDD30805A3A1C19 /* Batonela */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B393A7FBB257FE4B0AE1E2A2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				62199A985AD323E9C388E51E /* Artworks in Resources */,
+				19343883780D835B24FF5E6B /* Assets.xcassets in Resources */,
+				1C3E44D816D145C0983E641A /* Batonela.storekit in Resources */,
+				5704A00D5FA06F01672C9BC0 /* BatonelaStrings.sf2 in Resources */,
+				3A35ECF0D4F818FD190FC1F4 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		36B215489E2F7F09F0D0D5F4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A4E983501E383371A9A2DFEA /* ArtworkLoader.swift in Sources */,
+				2174095428D2FD0EF541126F /* BatonelaApp.swift in Sources */,
+				D39BD455C88E5D068DB6ED9F /* CollectionsView.swift in Sources */,
+				CE8BE0802B214A6EF9EC331A /* FlowerCatalog.swift in Sources */,
+				B330F78974ABDB931254FBE1 /* GameCenterService.swift in Sources */,
+				E60224C58651F9BCCE89231C /* ProgressStore.swift in Sources */,
+				DE6A556884D7197143076F93 /* PuzzleGameView.swift in Sources */,
+				46BA23870AC932D1E20F64F0 /* PuzzlePieceView.swift in Sources */,
+				1ED9AB5D26B80BA52B6697C3 /* PuzzleViewModel.swift in Sources */,
+				DA16ADA5695FEE6F95AA3685 /* ShimmerOverlayView.swift in Sources */,
+				6B0E1ED3C518823AF0F74523 /* StoreKitManager.swift in Sources */,
+				6E9CEA14D54DF5D63DEC9F8C /* StringChordEngine.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		1E07D4AD38346BDC522D59B2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		3987DAF59ACDC34724756992 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		4DE9B71EBB6192455F28861D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Batonela/Batonela.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_LANGUAGE = en;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Batonela;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIRequiresFullScreen = NO;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.omerozdemir.batonela;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		D874C1CAA84F99800BA170B3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Batonela/Batonela.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_LANGUAGE = en;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Batonela;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIRequiresFullScreen = NO;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.omerozdemir.batonela;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		6121EB15B7C89C7DA22D0EEA /* Build configuration list for PBXNativeTarget "Batonela" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D874C1CAA84F99800BA170B3 /* Debug */,
+				4DE9B71EBB6192455F28861D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C6DD2BF68D19360AAC640B2C /* Build configuration list for PBXProject "Batonela" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1E07D4AD38346BDC522D59B2 /* Debug */,
+				3987DAF59ACDC34724756992 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 08018DEE118896ED00BEE506 /* Project object */;
+}

@@ -1,0 +1,108 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "app_subtitle" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Botanical Watercolor Puzzles" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Suluboya Botanik Bulmacalar" } }
+      }
+    },
+    "app_title" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Batonela" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Batonela" } }
+      }
+    },
+    "back_to_collections" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Collections" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Koleksiyonlar" } }
+      }
+    },
+    "completed_badge" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Completed" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Tamamlandı" } }
+      }
+    },
+    "flip_card" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Flip Card" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Kartı Çevir" } }
+      }
+    },
+    "flip_locked_hint" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Unlocks on Level 4" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "4. Bölümde Açılır" } }
+      }
+    },
+    "game_center" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Game Center" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Game Center" } }
+      }
+    },
+    "group_locked_description" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Complete the previous collection for free, or unlock this collection immediately." } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Önceki koleksiyonu ücretsiz tamamlayarak açabilir ya da hemen kilidi kaldırabilirsiniz." } }
+      }
+    },
+    "language_toggle" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Language" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Dil" } }
+      }
+    },
+    "moves_count" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%lld moves" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "%lld hamle" } }
+      }
+    },
+    "next_level" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Next Flower" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Sonraki Çiçek" } }
+      }
+    },
+    "pieces_format" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%lld pieces" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "%lld parça" } }
+      }
+    },
+    "play_again" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Replay" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Tekrar Oyna" } }
+      }
+    },
+    "restore_purchases" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Restore Purchases" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Satın Alımları Geri Yükle" } }
+      }
+    },
+    "sound_off" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sound Off" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Ses Kapalı" } }
+      }
+    },
+    "sound_on" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sound On" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Ses Açık" } }
+      }
+    },
+    "unlock_now" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Unlock Now" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Hemen Aç" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

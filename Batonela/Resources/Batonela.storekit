@@ -1,0 +1,66 @@
+{
+  "identifier" : "A1B2C3D4-E5F6-4789-ABCD-000000000001",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "9.99",
+      "familyShareable" : true,
+      "internalID" : "6700000001",
+      "localizations" : [
+        {
+          "description" : "Unlock all Wildflowers levels immediately without waiting.",
+          "displayName" : "Wildflowers Collection",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Kır Çiçekleri grubundaki tüm bölümleri beklemeden hemen açın.",
+          "displayName" : "Kır Çiçekleri Koleksiyonu",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "com.omerozdemir.batonela.pack.wildflowers",
+      "referenceName" : "Wildflowers Collection",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "9.99",
+      "familyShareable" : true,
+      "internalID" : "6700000002",
+      "localizations" : [
+        {
+          "description" : "Unlock all Tropical Flora levels immediately without waiting.",
+          "displayName" : "Tropical Flora Collection",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Tropikal ve Egzotik grubundaki tüm bölümleri beklemeden hemen açın.",
+          "displayName" : "Tropikal Flora Koleksiyonu",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "com.omerozdemir.batonela.pack.tropical",
+      "referenceName" : "Tropical Flora Collection",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_applicationInternalID" : "6700000000",
+    "_developerTeamID" : "XXXXXXXXXX",
+    "_failTransactionsEnabled" : false,
+    "_lastSynchronizedDate" : 754320000.0,
+    "_locale" : "tr_TR",
+    "_storefront" : "TUR",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

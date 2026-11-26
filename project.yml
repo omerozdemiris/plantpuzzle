@@ -1,0 +1,51 @@
+name: Batonela
+options:
+  bundleIdPrefix: com.omerozdemir
+  deploymentTarget:
+    iOS: "17.0"
+  defaultConfig: Debug
+
+targets:
+  Batonela:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Batonela/Sources
+      - path: Batonela/Resources/Assets.xcassets
+      - path: Batonela/Resources/Audio
+      - path: Batonela/Resources/Artworks
+        type: folder
+      - path: Batonela/Resources/Localization
+      - path: Batonela/Resources/Batonela.storekit
+    entitlements:
+      path: Batonela/Batonela.entitlements
+      properties:
+        com.apple.developer.game-center: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.omerozdemir.batonela
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.9"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_CFBundleDisplayName: Batonela
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIRequiresFullScreen: NO
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        DEVELOPMENT_LANGUAGE: en
+        LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+schemes:
+  Batonela:
+    build:
+      targets:
+        Batonela: all
+    run:
+      config: Debug
+      storeKitConfiguration: Batonela/Resources/Batonela.storekit
+    test:
+      config: Debug
