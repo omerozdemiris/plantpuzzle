@@ -1,9 +1,13 @@
-# PlantPuzzle — Oyun Tasarım & Teknik Dokümanı (GDD)
+# Batonela (PlantPuzzle) — Oyun Tasarım & Teknik Dokümanı (GDD)
+
+- **Uygulama Adı:** Batonela
+- **Bundle ID:** `com.omerozdemir.batonela`
+- **Hedef Platform:** iOS 17.0+ / iPadOS 17.0+ (Universal, Portrait & Landscape)
 
 ## 1. Genel Konsept
-**PlantPuzzle**, suluboya tablo estetiğinde hazırlanmış botanik çiçek illüstrasyonlarını hem görsel hem de metinsel olarak birleştirmeye dayalı, sakin ama tatmin edici bir **iOS / iPadOS (iOS 17+)** puzzle oyunudur.
+**Batonela**, suluboya tablo estetiğinde hazırlanmış birbirinden benzersiz botanik çiçek/bitki illüstrasyonlarını hem görsel hem de metinsel olarak birleştirmeye dayalı, sakin ama tatmin edici bir **iOS / iPadOS (iOS 17+)** puzzle oyunudur.
 
-Oyunda toast bildirimi, "doğru/yanlış" pop-up'ı veya haptic uyarı **yer almaz**. Oyuncu hamlelerinin doğruluğunu yalnızca **gerçek zamanlı yaylı enstrüman akorları (arpej)** ile hisseder.
+Oyunda toast bildirimi, "doğru/yanlış" pop-up'ı veya haptic uyarı **yer almaz**. Oyuncu hamlelerinin doğruluğunu yalnızca **gerçek zamanlı yaylı enstrüman akorları (arpej)** ile hisseder. Arka plan müziği yoktur; üst barda yalnızca **Ses Aç/Kapa** kontrolü bulunur.
 
 ---
 
@@ -23,15 +27,16 @@ Bölümler ilerledikçe parça sayısı deterministik bir matris (`rows × cols`
 - **İleri Seviye:** **4×3 (12 parça)**, **4×4 (16 parça)**, **5×4 (20 parça)** ve **5×5 (25 parça)**.
 
 ### 3.2. Sürükle-Bırak ve Bütünleşme
-- Parçalar başlangıçta canvas üzerinde dağınık halde gelir.
+- Parçalar başlangıçta ekranın tamamına dağılmaz; **canvas içerisinde parçalanmış halde ve sırası karışık** olarak gelir.
+- Kullanıcı parçaları **yatay ve dikey düzlemde serbest taşıma (sürükle-bırak)** ile yerleştirip sıralayarak puzzle'ı tamamlamaya çalışır.
 - Kullanıcı bir parçayı sürükleyip doğru komşusunun (üst, alt, sol, sağ) yanına getirdiğinde iki parça **mıknatıslanarak birleşir (snap & merge)** ve aradaki kesim çizgisi kaybolur.
 - Birleşen parçalar artık **tek bir bütün grup** olarak canvas üzerinde birlikte sürüklenebilir ve diğer uyumlu parçalarla/gruplarla birleştirilebilir.
 - Sürükle-bırak ve sıralama mekaniği hem **satır** hem **sütun** komşuluğunu kontrol eder.
 
 ### 3.3. Ön Yüz ve Arka Yüz (Çift Taraflı Kart)
 - **Ön Yüz (Varsayılan):** Suluboya çiçek tablosunun parçaları.
-- **Arka Yüz:** Çiçeği anlatan kısa botanik/şiirsel bilgi metni. Metin, kartın `rows × cols` düzenine bağlı olarak kelime/cümle bloklarına bölünmüştür.
-- **Senkron Bağlantı:** Ön yüz ve arka yüz aynı fiziksel kart parçalarının iki yüzüdür. Arka yüzde kelimeleri/cümleleri doğru sıraya koyan oyuncu, kartı çevirdiğinde ön yüzdeki çiçeği de tamamlamış olur (ve tam tersi).
+- **Arka Yüz:** **Yalnızca metinlerden** oluşan (görsel içermeyen) parçalar. Çiçeği anlatan kısa botanik/şiirsel bilgi metni, kartın `rows × cols` düzenine bağlı olarak kelime/cümle bloklarına bölünmüştür. Oyuncu kelimeleri **anlam bütünlüğüne göre** sıralar.
+- **Senkron Bağlantı:** Ön yüz ve arka yüz aynı fiziksel kart parçalarının iki yüzüdür. Arka yüzde kelimeleri/cümleleri anlam bütünlüğüne göre doğru sıraya koyan oyuncu, kartı çevirdiğinde ön yüzdeki çiçeği de tamamlamış olur (ve tam tersi).
 - **Alıştırma Kuralı:** İlk **3–4 bölümde** kartı çevirme özelliği kilitlidir/gizlidir; oyuncu önce sürükle-bırak ve birleştirme mantığına alışır. 4. veya 5. bölümden itibaren kart çevirme (3D flip animasyonu) aktif olur.
 
 ---
@@ -79,7 +84,8 @@ Her çiçek grubu (koleksiyon) birden fazla bölümden oluşur:
 ---
 
 ## 8. Uygulama İçi Satın Alma (StoreKit 2 — IAP)
-- Kullanıcı bölümleri oynayarak sırayla ilerleyebilir; ancak **sırayla ilerlemek istemezse** kilitli çiçek gruplarını/bölüm paketlerini tek seferlik satın almayla açabilir.
+- Oyuncu bölümleri oynayarak **ücretsiz şekilde sırayla** ilerleyip sonraki grupların kilidini açabilir.
+- Sırayla ilerlemek istemeyen kullanıcı, kilitli çiçek gruplarını beklemeden açmak için grup başına **tek seferlik satın alma (Non-Consumable)** yapabilir.
 - **Fiyatlandırma (Non-Consumable):**
   - Türkiye (`TRY`): **100 TL** (her kilitli grup/paket için 100 TL).
   - Diğer Ülkeler (`USD` bazlı): **$9.99 (~10$)** (App Store fiyat kademesi üzerinden).
@@ -103,3 +109,4 @@ Her çiçek grubu (koleksiyon) birden fazla bölümden oluşur:
 
 ## 10. Yapılanlar & İlerleme Notları
 - **[2026-11-26]** `brief.md` kapsamlı Oyun Tasarım Dokümanı (GDD) olarak güncellendi; GitHub reposu (`plantpuzzle.git`) bağlandı.
+- **[2026-11-26]** Bundle ID (`com.omerozdemiris.batonela` -> `com.omerozdemir.batonela`), canvas içi karışık başlangıç yerleşimi, arka yüzün yalnızca metinden oluşması, ses ayarları ve ücretsiz sıralı ilerleme + erken kilit açma IAP kuralları netleştirildi.
