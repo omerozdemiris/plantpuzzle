@@ -3,6 +3,7 @@
 - **Uygulama Adı:** Batonela
 - **Bundle ID:** `com.omerozdemir.batonela`
 - **Hedef Platform:** iOS 17.0+ / iPadOS 17.0+ (Universal, Portrait & Landscape)
+- **Repo & Çalışma Kuralı:** Yapılan **her güncelleme ve geliştirme sonrasında** yapılanlar bu dosyaya (`brief.md` Bölüm 10) not alınmalı ve değişiklikler vakit kaybetmeden `https://github.com/omerozdemiris/plantpuzzle.git` (`main`) reposuna commit + push edilmelidir.
 
 ## 1. Genel Konsept
 **Batonela**, suluboya tablo estetiğinde hazırlanmış birbirinden benzersiz botanik çiçek/bitki illüstrasyonlarını hem görsel hem de metinsel olarak birleştirmeye dayalı, sakin ama tatmin edici bir **iOS / iPadOS (iOS 17+)** puzzle oyunudur.
@@ -115,3 +116,4 @@ Her çiçek grubu (koleksiyon) birden fazla bölümden oluşur:
 - **[2026-11-26]** `PuzzleViewModel` (canvas içi karışık grid, serbest 2D sürükle-bırak, grup birleştirme, 3D ön/arka yüz çevirme, ilk 3 bölümde çevirme kilidi, parıldama efekti), `CollectionsView`, `Localizable.xcstrings` (`tr`/`en`), StoreKit 2 (`Batonela.storekit` + `StoreKitManager`) ve Game Center (`GameCenterService`) tamamlandı; `iPhone 17 Pro` ve `iPad Pro 13` simülatörlerinde hatasız derlendi.
 - **[2026-11-26]** `Artworks/` klasörü basit çiçeklerden karmaşık bitkilere doğru **20 kategori** (`01_simple_petals` → `20_rare_botanicals`, her kategoride 10 benzersiz bölüm = 200 bölüm hedefi) şeklinde yapılandırıldı; `ArtworkLoader` alt klasörleri indeksleyecek şekilde güncellendi ve `05_culinary_herbs/mint.png` (nane yaprağı) eklendi (toplam 14/200 suluboya görsel hazır; kalanlar görsel üretim kotası `429` sıfırlanmasını bekliyor).
 - **[2026-11-26]** `design.md` müze salonu tasarım sistemi uygulandı: `icon.jpeg` tam kapsamlı iOS/iPadOS `AppIcon.appiconset` olarak işlendi; `splash.jpeg` oranı bozulmadan `@1x/@2x/@3x` iPhone çözünürlüğüne (`SplashArtwork` & `SplashFlower`) uyarlandı ve `SplashView` (800ms çiçek belirmesi + 40pt serif başlık + 350ms crossfade) eklendi; tüm kart gölgeleri ve yuvarlak butonlar kaldırılarak `2pt` köşe, `hairline` çizgiler, müze etiketi (`CollectionsView`), sergi salonu oynanış ekranı (`PuzzleGameView`) ve 52pt satırlı `SettingsView` hayata geçirildi.
+- **[2026-11-26]** Her güncelleme sonrası `brief.md` kaydı + GitHub push zorunluluğu dokümana eklendi; uygulama ikonu (`AppIcon.appiconset`) doğrudan `splash.jpeg` ortasındaki çiçeğin `1:1` kare kırpılmasıyla (görüntü hiç bozulmadan) yeniden üretildi ve eski `icon.jpeg` silindi.
