@@ -3,10 +3,32 @@ import UIKit
 
 enum ArtworkLoader {
     private static let cache = NSCache<NSString, UIImage>()
+    private static let pathIndex: [String: URL] = buildPathIndex()
+
+    private static func buildPathIndex() -> [String: URL] {
+        var index: [String: URL] = [:]
+        guard let root = Bundle.main.resourceURL?.appendingPathComponent("Artworks"),
+              let enumerator = FileManager.default.enumerator(
+                  at: root,
+                  includingPropertiesForKeys: nil,
+                  options: [.skipsHiddenFiles]
+              ) else {
+            return index
+        }
+        for case let fileURL as URL in enumerator where fileURL.pathExtension.lowercased() == "png" {
+            let key = fileURL.deletingPathExtension().lastPathComponent
+            index[key] = fileURL
+        }
+        return index
+    }
 
     static func image(named name: String) -> UIImage? {
         if let cached = cache.object(forKey: name as NSString) {
             return cached
+        }
+        if let url = pathIndex[name], let img = UIImage(contentsOfFile: url.path) {
+            cache.setObject(img, forKey: name as NSString)
+            return img
         }
         if let url = Bundle.main.url(forResource: name, withExtension: "png", subdirectory: "Artworks"),
            let img = UIImage(contentsOfFile: url.path) {
