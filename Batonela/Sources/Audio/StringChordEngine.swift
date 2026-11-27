@@ -2,7 +2,7 @@ import AVFoundation
 import Foundation
 
 /// Real-time acoustic chamber string ensemble chord engine (`AVAudioEngine` + `AVAudioUnitSampler` + `AVAudioUnitEQ` + `AVAudioUnitReverb`).
-/// Plays warm, natural broken chords (arpeggios) without bright synthetic harshness.
+/// Plays warm, natural broken chords (arpeggios) for positive/negative/completion feedback.
 @MainActor
 final class StringChordEngine: ObservableObject {
     @Published var isSoundEnabled: Bool = true {
@@ -19,6 +19,7 @@ final class StringChordEngine: ObservableObject {
     private let warmthEQ = AVAudioUnitEQ(numberOfBands: 2)
     private let reverb = AVAudioUnitReverb()
     private var isConfigured = false
+    private var isInstrumentLoaded = false
     private var activeTasks: [Task<Void, Never>] = []
     private var positiveStepIndex = 0
 
@@ -49,26 +50,43 @@ final class StringChordEngine: ObservableObject {
         lowWarmth.filterType = .parametric
         lowWarmth.frequency = 240
         lowWarmth.bandwidth = 1.1
-        lowWarmth.gain = 2.5
+        lowWarmth.gain = 3.0
         lowWarmth.bypass = false
 
-        // Band 1: Smooth acoustic air rolloff above 2100 Hz so strings never sound harsh/synth-like
+        // Band 1: Smooth acoustic air rolloff above 2400 Hz so strings stay warm & organic
         let highDamp = warmthEQ.bands[1]
         highDamp.filterType = .lowPass
-        highDamp.frequency = 2100
+        highDamp.frequency = 2400
         highDamp.bypass = false
 
         reverb.loadFactoryPreset(.mediumHall)
-        reverb.wetDryMix = 34
+        reverb.wetDryMix = 30
+
+        sampler.overallGain = 7.5
 
         engine.attach(sampler)
         engine.attach(warmthEQ)
         engine.attach(reverb)
 
-        engine.connect(sampler, to: warmthEQ, format: nil)
-        engine.connect(warmthEQ, to: reverb, format: nil)
-        engine.connect(reverb, to: engine.mainMixerNode, format: nil)
+        let stereoFormat = AVAudioFormat(standardFormatWithSampleRate: 44100, channels: 2)
+        engine.connect(sampler, to: warmthEQ, format: stereoFormat)
+        engine.connect(warmthEQ, to: reverb, format: stereoFormat)
+        engine.connect(reverb, to: engine.mainMixerNode, format: stereoFormat)
 
+        engine.prepare()
+
+        do {
+            try engine.start()
+            isConfigured = true
+        } catch {
+            print("Failed to start AVAudioEngine: \(error)")
+        }
+
+        loadSoundFontIfNeeded()
+    }
+
+    private func loadSoundFontIfNeeded() {
+        guard !isInstrumentLoaded else { return }
         if let sf2URL = Bundle.main.url(forResource: "BatonelaStrings", withExtension: "sf2") {
             do {
                 try sampler.loadSoundBankInstrument(
@@ -77,16 +95,10 @@ final class StringChordEngine: ObservableObject {
                     bankMSB: UInt8(kAUSampler_DefaultMelodicBankMSB),
                     bankLSB: 0
                 )
+                isInstrumentLoaded = true
             } catch {
                 print("Failed to load BatonelaStrings.sf2: \(error)")
             }
-        }
-
-        do {
-            try engine.start()
-            isConfigured = true
-        } catch {
-            print("Failed to start AVAudioEngine: \(error)")
         }
     }
 
@@ -104,7 +116,7 @@ final class StringChordEngine: ObservableObject {
 
         let intervals: [UInt8] = useMaj7 ? [0, 4, 7, 11, 12] : [0, 4, 7, 12]
         let notes = intervals.map { root + $0 }
-        scheduleArpeggio(notes: notes, staggerMs: 80, holdMs: 980, velocity: 68)
+        scheduleArpeggio(notes: notes, staggerMs: 75, holdMs: 980, velocity: 108)
     }
 
     /// Plays a dark, gentle Minor / Maj7b5 broken chord on wrong placement.
@@ -116,7 +128,7 @@ final class StringChordEngine: ObservableObject {
         let useMaj7b5 = Bool.random()
         let intervals: [UInt8] = useMaj7b5 ? [0, 4, 6, 11] : [0, 3, 7, 10]
         let notes = intervals.map { root + $0 }
-        scheduleArpeggio(notes: notes, staggerMs: 95, holdMs: 860, velocity: 58)
+        scheduleArpeggio(notes: notes, staggerMs: 90, holdMs: 880, velocity: 98)
     }
 
     /// Plays a 4-second warm acoustic string cadence upon completion.
@@ -126,9 +138,9 @@ final class StringChordEngine: ObservableObject {
         cancelScheduledTasks()
 
         let chords: [(notes: [UInt8], delayMs: UInt64, holdMs: UInt64, staggerMs: UInt64)] = [
-            ([48, 57, 60, 64, 69], 0, 1400, 85),          // Fmaj7/C
-            ([50, 59, 62, 67, 71], 1250, 1400, 85),       // G6/D
-            ([48, 55, 60, 64, 67, 71], 2500, 2100, 90)    // Cmaj7 resolution
+            ([48, 57, 60, 64, 69], 0, 1400, 80),          // Fmaj7/C
+            ([50, 59, 62, 67, 71], 1250, 1400, 80),       // G6/D
+            ([48, 55, 60, 64, 67, 71], 2500, 2100, 85)    // Cmaj7 resolution
         ]
 
         for chord in chords {
@@ -141,7 +153,7 @@ final class StringChordEngine: ObservableObject {
                     notes: chord.notes,
                     staggerMs: chord.staggerMs,
                     holdMs: chord.holdMs,
-                    velocity: 74,
+                    velocity: 112,
                     clearExisting: false
                 )
             }
@@ -179,8 +191,14 @@ final class StringChordEngine: ObservableObject {
     private func ensureRunning() {
         if !isConfigured {
             configureEngine()
-        } else if !engine.isRunning {
-            try? engine.start()
+        } else {
+            do {
+                try AVAudioSession.sharedInstance().setActive(true)
+            } catch {}
+            if !engine.isRunning {
+                try? engine.start()
+            }
+            loadSoundFontIfNeeded()
         }
     }
 

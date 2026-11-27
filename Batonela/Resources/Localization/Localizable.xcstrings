@@ -451,13 +451,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Piece Sounds"
+            "value" : "Audio Feedback"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Parça Akor Sesleri"
+            "value" : "Sesli geri bildirim"
           }
         }
       }
