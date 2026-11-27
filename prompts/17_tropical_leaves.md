@@ -15,7 +15,7 @@ Classical botanical watercolor painting of Peacock Calathea (Goeppertia makoyana
 - **Latince:** *Alocasia × amazonica*
 
 ```text
-Classical botanical watercolor painting of Polly Alocasia (Alocasia × amazonica) — Shield-like deep hunter-green blades gleam with boldivory ribs and scalloped edges, painted in rich expressive watercolor brushwork on a clean, uniform warm textured cream watercolor paper background (#FBF8F1). Balanced vertical 4:5 composition with stems, leaves, and botanical details extending gracefully toward all edges of the frame so puzzle slices have clear visual cues. No text, no signature, no frames, no borders, no deckled paper edges.
+Classical botanical watercolor painting of Polly Alocasia (Alocasia × amazonica) — Shield-like deep hunter-green blades gleam with bold ivory ribs and scalloped edges, painted in rich expressive watercolor brushwork on a clean, uniform warm textured cream watercolor paper background (#FBF8F1). Balanced vertical 4:5 composition with stems, leaves, and botanical details extending gracefully toward all edges of the frame so puzzle slices have clear visual cues. No text, no signature, no frames, no borders, no deckled paper edges.
 ```
 
 ## 164. Kaladyum / Heart of Jesus Caladium (`caladium.png`)
@@ -47,7 +47,7 @@ Classical botanical watercolor painting of Parlor Fan Palm (Licuala grandis) —
 - **Latince:** *Philodendron erubescens*
 
 ```text
-Classical botanical watercolor painting of Pink Princess Philodendron (Philodendron erubescens) — Darkburgundy stems carry glossy forest leaves splashed with asymmetric coral-pink marbling, painted in rich expressive watercolor brushwork on a clean, uniform warm textured cream watercolor paper background (#FBF8F1). Balanced vertical 4:5 composition with stems, leaves, and botanical details extending gracefully toward all edges of the frame so puzzle slices have clear visual cues. No text, no signature, no frames, no borders, no deckled paper edges.
+Classical botanical watercolor painting of Pink Princess Philodendron (Philodendron erubescens) — Dark burgundy stems carry glossy forest leaves splashed with asymmetric coral-pink marbling, painted in rich expressive watercolor brushwork on a clean, uniform warm textured cream watercolor paper background (#FBF8F1). Balanced vertical 4:5 composition with stems, leaves, and botanical details extending gracefully toward all edges of the frame so puzzle slices have clear visual cues. No text, no signature, no frames, no borders, no deckled paper edges.
 ```
 
 ## 168. Yaprak Begonyası / Painted-Leaf Begonia (`begonia_rex.png`)

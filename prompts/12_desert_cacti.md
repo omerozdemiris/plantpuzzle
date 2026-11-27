@@ -7,7 +7,7 @@ Hedef klasör: `Batonela/Resources/Artworks/12_desert_cacti/`
 - **Latince:** *Kroenleinia grusonii*
 
 ```text
-Classical botanical watercolor painting of Golden Barrel Cactus (Kroenleinia grusonii) — Ribbed globes Lattice-wrapped in translucent amber spines wear a woolly yellow crown, painted in rich expressive watercolor brushwork on a clean, uniform warm textured cream watercolor paper background (#FBF8F1). Balanced vertical 4:5 composition with stems, leaves, and botanical details extending gracefully toward all edges of the frame so puzzle slices have clear visual cues. No text, no signature, no frames, no borders, no deckled paper edges.
+Classical botanical watercolor painting of Golden Barrel Cactus (Kroenleinia grusonii) — Ribbed globes lattice-wrapped in translucent amber spines wear a woolly yellow crown, painted in rich expressive watercolor brushwork on a clean, uniform warm textured cream watercolor paper background (#FBF8F1). Balanced vertical 4:5 composition with stems, leaves, and botanical details extending gracefully toward all edges of the frame so puzzle slices have clear visual cues. No text, no signature, no frames, no borders, no deckled paper edges.
 ```
 
 ## 114. Tavşan Kulağı Kaktüsü / Angel-Wing Opuntia (`bunny_ears.png`)
@@ -39,7 +39,7 @@ Classical botanical watercolor painting of Bishop's Cap (Astrophytum ornatum) �
 - **Latince:** *Cylindropuntia versicolor*
 
 ```text
-Classical botanical watercolor painting of Staghorn Cholla (Cylindropuntia versicolor) — Slenderjointed stems flush violet in winter cold and bloom in bronze, rose, and ochre, painted in rich expressive watercolor brushwork on a clean, uniform warm textured cream watercolor paper background (#FBF8F1). Balanced vertical 4:5 composition with stems, leaves, and botanical details extending gracefully toward all edges of the frame so puzzle slices have clear visual cues. No text, no signature, no frames, no borders, no deckled paper edges.
+Classical botanical watercolor painting of Staghorn Cholla (Cylindropuntia versicolor) — Slender jointed stems flush violet in winter cold and bloom in bronze, rose, and ochre, painted in rich expressive watercolor brushwork on a clean, uniform warm textured cream watercolor paper background (#FBF8F1). Balanced vertical 4:5 composition with stems, leaves, and botanical details extending gracefully toward all edges of the frame so puzzle slices have clear visual cues. No text, no signature, no frames, no borders, no deckled paper edges.
 ```
 
 ## 118. Gece Kraliçesi / Night-Blooming Cereus (`queen_of_night.png`)
@@ -58,10 +58,10 @@ Classical botanical watercolor painting of Night-Blooming Cereus (Epiphyllum oxy
 Classical botanical watercolor painting of Claret Cup Cactus (Echinocereus triglochidiatus) — Low spiny mounds ignite with glowing vermilion goblets across rocky canyon rims, painted in rich expressive watercolor brushwork on a clean, uniform warm textured cream watercolor paper background (#FBF8F1). Balanced vertical 4:5 composition with stems, leaves, and botanical details extending gracefully toward all edges of the frame so puzzle slices have clear visual cues. No text, no signature, no frames, no borders, no deckled paper edges.
 ```
 
-## 120. Çöl Çanı Kaktüsü / ball Gymnocalycium (`moon_cactus.png`)
+## 120. Çöl Çanı Kaktüsü / Ball Gymnocalycium (`moon_cactus.png`)
 - **Hedef Dosya:** `Batonela/Resources/Artworks/12_desert_cacti/moon_cactus.png`
 - **Latince:** *Gymnocalycium baldianum*
 
 ```text
-Classical botanical watercolor painting of ball Gymnocalycium (Gymnocalycium baldianum) — Rounded slate-green tubercles cradle disproportionately large blush-rose silk blossoms, painted in rich expressive watercolor brushwork on a clean, uniform warm textured cream watercolor paper background (#FBF8F1). Balanced vertical 4:5 composition with stems, leaves, and botanical details extending gracefully toward all edges of the frame so puzzle slices have clear visual cues. No text, no signature, no frames, no borders, no deckled paper edges.
+Classical botanical watercolor painting of Ball Gymnocalycium (Gymnocalycium baldianum) — Rounded slate-green tubercles cradle disproportionately large blush-rose silk blossoms, painted in rich expressive watercolor brushwork on a clean, uniform warm textured cream watercolor paper background (#FBF8F1). Balanced vertical 4:5 composition with stems, leaves, and botanical details extending gracefully toward all edges of the frame so puzzle slices have clear visual cues. No text, no signature, no frames, no borders, no deckled paper edges.
 ```

@@ -47,7 +47,7 @@ Classical botanical watercolor painting of Starflower Borage (Borago officinalis
 - **Latince:** *Zingiber officinale*
 
 ```text
-Classical botanical watercolor painting of Zingiber Rhizome & Bloom (Zingiber officinale) — Knotted amber rhizomes send up reedlike shoots and pine-cone bracts ofjade and coral, painted in rich expressive watercolor brushwork on a clean, uniform warm textured cream watercolor paper background (#FBF8F1). Balanced vertical 4:5 composition with stems, leaves, and botanical details extending gracefully toward all edges of the frame so puzzle slices have clear visual cues. No text, no signature, no frames, no borders, no deckled paper edges.
+Classical botanical watercolor painting of Zingiber Rhizome & Bloom (Zingiber officinale) — Knotted amber rhizomes send up reedlike shoots and pine-cone bracts of jade and coral, painted in rich expressive watercolor brushwork on a clean, uniform warm textured cream watercolor paper background (#FBF8F1). Balanced vertical 4:5 composition with stems, leaves, and botanical details extending gracefully toward all edges of the frame so puzzle slices have clear visual cues. No text, no signature, no frames, no borders, no deckled paper edges.
 ```
 
 ## 157. Zerdeçal Çiçeği / Curcuma Blossom (`turmeric_flower.png`)

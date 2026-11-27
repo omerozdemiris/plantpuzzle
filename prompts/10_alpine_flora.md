@@ -2,7 +2,7 @@
 
 Hedef klasör: `Batonela/Resources/Artworks/10_alpine_flora/`
 
-## 091. uludağ Yıldızı / Alpine Edelweiss (`edelweiss.png`)
+## 091. Uludağ Yıldızı / Alpine Edelweiss (`edelweiss.png`)
 - **Hedef Dosya:** `Batonela/Resources/Artworks/10_alpine_flora/edelweiss.png`
 - **Latince:** *Leontopodium nivale*
 

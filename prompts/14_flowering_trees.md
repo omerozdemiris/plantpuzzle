@@ -23,7 +23,7 @@ Classical botanical watercolor painting of Blue Jacaranda (Jacaranda mimosifolia
 - **Latince:** *Acacia dealbata*
 
 ```text
-Classical botanical watercolor painting of Silver Wattle Mimosa (Acacia dealbata) — Feathery blue-sage foliage bursts into fragrantpom-poms of warm canary gold in late winter, painted in rich expressive watercolor brushwork on a clean, uniform warm textured cream watercolor paper background (#FBF8F1). Balanced vertical 4:5 composition with stems, leaves, and botanical details extending gracefully toward all edges of the frame so puzzle slices have clear visual cues. No text, no signature, no frames, no borders, no deckled paper edges.
+Classical botanical watercolor painting of Silver Wattle Mimosa (Acacia dealbata) — Feathery blue-sage foliage bursts into fragrant pom-poms of warm canary gold in late winter, painted in rich expressive watercolor brushwork on a clean, uniform warm textured cream watercolor paper background (#FBF8F1). Balanced vertical 4:5 composition with stems, leaves, and botanical details extending gracefully toward all edges of the frame so puzzle slices have clear visual cues. No text, no signature, no frames, no borders, no deckled paper edges.
 ```
 
 ## 136. Kızılcık Çiçeği / Flowering Dogwood (`dogwood.png`)
