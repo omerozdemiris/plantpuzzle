@@ -24,17 +24,17 @@ CRITICAL OUTPUT DIMENSIONS & ASPECT RATIO (DO NOT IGNORE):
 DEVICE MOCKUP SPECIFICATION (iPHONE WITH DYNAMIC ISLAND):
 - Place the attached screenshot inside a sleek, modern, photorealistic iPhone 16 Pro / 17 Pro mockup featuring a thin titanium/champagne-silver bezel and the signature pill-shaped **Dynamic Island** cleanly centered at the top of the display.
 - CRITICAL SCREEN FIDELITY: Render the uploaded screenshot inside the iPhone screen 100% faithfully, pixel-for-pixel in layout, colors, artwork, and UI text. Do NOT redraw, invent, translate, crop awkwardly, or hallucinate any UI elements inside the phone screen.
-- Position the iPhone centered horizontally in the lower ~72% of the canvas (standing upright or with a very subtle, ultra-clean 2–3° editorial perspective tilt), casting a soft, realistic ambient paper shadow underneath.
+- CLOSER FRAMING & BOTTOM BLEED (75% VISIBLE): Make the iPhone mockup large and close-up so the in-game UI is super crisp and readable. Anchor it to the bottom edge of the canvas so that approximately the **top 75% of the iPhone mockup is visible** and the bottom ~25% of the phone extends cleanly past the bottom edge of the frame (bottom bleed). Keep the iPhone centered horizontally (upright or with a subtle 2° editorial tilt) with a soft natural paper shadow behind it.
 
-DESIGN SYSTEM & BOTANICAL AESTHETIC (BATONELA):
+DESIGN SYSTEM & UNIQUE BOTANICAL SCENE PER SLIDE (BATONELA):
 - Overall mood: Floral, minimalist, modern, refined, calm, and museum-grade editorial elegance.
 - Background: Warm cotton-watercolor paper texture (#F6EFE0 to #FAF4E8) with a gentle warm parchment vignette (#EDE3CE) and ultra-subtle organic paper grain—never sterile pure white, never dark or neon.
-- Botanical accents: Tasteful, airy, hand-painted watercolor botanical elements (delicate sage-green leaves #A9B89B / #6F8064, subtle coral-blossom accents #E0605A, fine pressed-flower stems, and thin #D6CCB8 hairline accents) softly framing the outer edges and corners around the phone. Keep the center and behind the typography clean and breathable—never clutter or cover the phone screen or text.
+- UNIQUE BACKGROUND COMPOSITION: Generate a **fresh, distinct, one-of-a-kind botanical background scene** for this specific slide so no two App Store screenshots share the same background layout. Harmonize the subtle hand-painted watercolor botanical accents (e.g., delicate sage-green leaves #A9B89B / #6F8064, soft coral-blossom accents #E0605A, pressed wildflowers, citrus/herb sprigs, or fine botanical stems and #D6CCB8 hairline rules) with the mood and flora of the uploaded screenshot, softly framing the outer edges and corners. Keep the center and behind the typography airy and breathable—never clutter or cover the phone screen or text.
 
-TYPOGRAPHY (TOP HEADER AREA):
+TYPOGRAPHY (TOP HEADER AREA — ITALIC CALLIGRAPHIC SERIF):
 - Place a clean, centered editorial text block in the top ~20% of the canvas with generous breathing room above the iPhone:
-  - Headline (refined modern editorial serif, deep botanical ink #2E2A27, medium-semibold, crisp legibility): "[HEADLINE]"
-  - Subtitle (clean modern sans-serif, soft ink #6B645D, lighter weight, 1–2 short lines): "[SUBTITLE]"
+  - Headline: Elegant **italic calligraphic / handwriting-inspired editorial serif** (matching Batonela's in-game *Cormorant Garamond Italic* typography—graceful slanted strokes, refined literary bookplate character), deep botanical ink #2E2A27, crisp legibility: "[HEADLINE]"
+  - Subtitle: Matching lighter-weight **italic calligraphic editorial serif** (same graceful slanted serif family as the in-game subtitle/botanical notes), soft ink #6B645D, 1–2 short lines: "[SUBTITLE]"
 - Do NOT add badges, starbursts, fake App Store stars, price tags, or extra clutter.
 ```
 

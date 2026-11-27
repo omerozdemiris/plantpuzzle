@@ -25,17 +25,17 @@ DEVICE MOCKUP SPECIFICATION (MODERN iPAD PRO — NO DYNAMIC ISLAND):
 - Place the attached screenshot inside a sleek, modern, photorealistic **iPad Pro 13-inch** mockup with ultra-thin uniform aluminum/silver bezels and softly rounded display corners.
 - STRICT HARDWARE WARNING: An iPad does NOT have a Dynamic Island or a notch! Keep the iPad bezel completely clean and uniform on all four sides. Never draw an iPhone body or Dynamic Island.
 - CRITICAL SCREEN FIDELITY: Render the uploaded screenshot inside the iPad display 100% faithfully, preserving its exact 3:4 tablet layout, proportions, artwork, colors, and UI text. Do NOT redraw, stretch into an iPhone aspect ratio, invent, or hallucinate any UI elements inside the screen.
-- Position the iPad centered horizontally in the lower ~75% of the canvas (standing cleanly upright with generous horizontal breathing room on the wider 3:4 canvas), casting a soft, realistic ambient shadow onto the paper surface beneath.
+- CLOSER FRAMING & BOTTOM BLEED (75% VISIBLE): Make the iPad mockup large and close-up so the in-game artwork and UI are super crisp and immersive. Anchor it to the bottom edge of the 3:4 canvas so that approximately the **top 75% of the iPad mockup is visible** and the bottom ~25% extends cleanly past the bottom edge of the frame (bottom bleed). Keep the iPad centered horizontally, standing upright with generous side margins and a soft natural paper shadow beneath.
 
-DESIGN SYSTEM & BOTANICAL AESTHETIC (BATONELA):
+DESIGN SYSTEM & UNIQUE BOTANICAL SCENE PER SLIDE (BATONELA):
 - Overall mood: Floral, minimalist, modern, refined, calm, and museum-grade editorial elegance.
 - Background: Warm cotton-watercolor paper texture (#F6EFE0 to #FAF4E8) with a gentle warm parchment vignette (#EDE3CE) and ultra-subtle organic paper grain—never sterile pure white, never dark or neon.
-- Botanical accents: Tasteful, airy, hand-painted watercolor botanical elements (delicate sage-green leaves #A9B89B / #6F8064, subtle coral-blossom accents #E0605A, fine pressed-flower stems, and thin #D6CCB8 hairline rules) softly framing the outer corners and margins around the iPad. Keep the background behind the text and around the device airy and uncluttered—never overlap the iPad screen or headline.
+- UNIQUE BACKGROUND COMPOSITION: Generate a **fresh, distinct, one-of-a-kind botanical background scene** for this specific slide so no two App Store screenshots share the same background layout. Harmonize the subtle hand-painted watercolor botanical accents (e.g., delicate sage-green leaves #A9B89B / #6F8064, soft coral-blossom accents #E0605A, pressed wildflowers, fern fronds, or fine botanical stems and #D6CCB8 hairline rules) with the mood and flora of the uploaded screenshot, softly framing the outer edges and corners. Keep the background behind the text and around the device airy and uncluttered—never overlap the iPad screen or headline.
 
-TYPOGRAPHY (TOP HEADER AREA):
+TYPOGRAPHY (TOP HEADER AREA — ITALIC CALLIGRAPHIC SERIF):
 - Place a clean, centered editorial text block in the top ~18–20% of the 3:4 canvas with generous margins:
-  - Headline (refined modern editorial serif, deep botanical ink #2E2A27, medium-semibold, crisp legibility): "[HEADLINE]"
-  - Subtitle (clean modern sans-serif, soft ink #6B645D, lighter weight, 1 short line): "[SUBTITLE]"
+  - Headline: Elegant **italic calligraphic / handwriting-inspired editorial serif** (matching Batonela's in-game *Cormorant Garamond Italic* typography—graceful slanted strokes, refined literary bookplate character), deep botanical ink #2E2A27, crisp legibility: "[HEADLINE]"
+  - Subtitle: Matching lighter-weight **italic calligraphic editorial serif** (same graceful slanted serif family as the in-game subtitle/botanical notes), soft ink #6B645D, 1 short line: "[SUBTITLE]"
 - Do NOT add badges, starbursts, fake App Store stars, price tags, or extra clutter.
 ```
 
