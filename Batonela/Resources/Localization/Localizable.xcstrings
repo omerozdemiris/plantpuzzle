@@ -304,7 +304,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Doğa Sesleri (Foreground)"
+            "value" : "Doğa Sesleri"
           }
         }
       }
@@ -338,7 +338,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dokunsal Titreşim (Haptic)"
+            "value" : "Dokunsal Titreşim"
           }
         }
       }

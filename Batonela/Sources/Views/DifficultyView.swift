@@ -31,7 +31,7 @@ struct DifficultyView: View {
                 }
             }
             .background {
-                PaperBackgroundView(showArchivalFrame: true)
+                PaperBackgroundView()
             }
 
             if let pending = pendingDifficulty {

@@ -1,8 +1,8 @@
 import AVFoundation
 import Foundation
 
-/// Real-time string ensemble chord engine powered by `AVAudioEngine` + `AVAudioUnitSampler`.
-/// Plays broken chords (arpeggios) to communicate move correctness without visual toasts or haptics.
+/// Real-time acoustic chamber string ensemble chord engine (`AVAudioEngine` + `AVAudioUnitSampler` + `AVAudioUnitEQ` + `AVAudioUnitReverb`).
+/// Plays warm, natural broken chords (arpeggios) without bright synthetic harshness.
 @MainActor
 final class StringChordEngine: ObservableObject {
     @Published var isSoundEnabled: Bool = true {
@@ -16,14 +16,15 @@ final class StringChordEngine: ObservableObject {
 
     private let engine = AVAudioEngine()
     private let sampler = AVAudioUnitSampler()
+    private let warmthEQ = AVAudioUnitEQ(numberOfBands: 2)
     private let reverb = AVAudioUnitReverb()
     private var isConfigured = false
     private var activeTasks: [Task<Void, Never>] = []
     private var positiveStepIndex = 0
 
-    // Harmonic root palette (warm F major / Lydian / C major centers)
-    private let positiveRoots: [UInt8] = [60, 62, 64, 65, 67, 69, 71, 72] // C4..C5
-    private let negativeRoots: [UInt8] = [50, 52, 53, 55] // D3, E3, F3, G3
+    // Warm mid-register cello/viola/violin voicings
+    private let positiveRoots: [UInt8] = [53, 55, 57, 60, 62, 64, 65, 67] // F3..G4
+    private let negativeRoots: [UInt8] = [48, 50, 52, 53] // C3..F3
 
     init() {
         if UserDefaults.standard.object(forKey: "batonela.soundEnabled") != nil {
@@ -40,16 +41,32 @@ final class StringChordEngine: ObservableObject {
             try session.setCategory(.ambient, mode: .default, options: [.mixWithOthers])
             try session.setActive(true)
         } catch {
-            // Non-fatal in simulator or restricted environments
+            // Non-fatal
         }
 
+        // Band 0: Gentle wooden cello warmth boost at 240 Hz
+        let lowWarmth = warmthEQ.bands[0]
+        lowWarmth.filterType = .parametric
+        lowWarmth.frequency = 240
+        lowWarmth.bandwidth = 1.1
+        lowWarmth.gain = 2.5
+        lowWarmth.bypass = false
+
+        // Band 1: Smooth acoustic air rolloff above 2100 Hz so strings never sound harsh/synth-like
+        let highDamp = warmthEQ.bands[1]
+        highDamp.filterType = .lowPass
+        highDamp.frequency = 2100
+        highDamp.bypass = false
+
         reverb.loadFactoryPreset(.mediumHall)
-        reverb.wetDryMix = 28
+        reverb.wetDryMix = 34
 
         engine.attach(sampler)
+        engine.attach(warmthEQ)
         engine.attach(reverb)
 
-        engine.connect(sampler, to: reverb, format: nil)
+        engine.connect(sampler, to: warmthEQ, format: nil)
+        engine.connect(warmthEQ, to: reverb, format: nil)
         engine.connect(reverb, to: engine.mainMixerNode, format: nil)
 
         if let sf2URL = Bundle.main.url(forResource: "BatonelaStrings", withExtension: "sf2") {
@@ -73,7 +90,7 @@ final class StringChordEngine: ObservableObject {
         }
     }
 
-    /// Plays a bright, uplifting broken chord (Major or Maj7) when pieces snap together correctly.
+    /// Plays a warm, uplifting Major / Maj7 chamber string broken chord on correct placement.
     func playPositiveArpeggio(progressRatio: Double) {
         guard isSoundEnabled else { return }
         ensureRunning()
@@ -82,39 +99,36 @@ final class StringChordEngine: ObservableObject {
         let rootIdx = min(positiveRoots.count - 1, Int(clamped * Double(positiveRoots.count - 1)))
         let root = positiveRoots[rootIdx]
 
-        // Alternate Major and Maj7 for rich, hype-building harmonic lift
         let useMaj7 = (positiveStepIndex % 2 == 1) || clamped > 0.5
         positiveStepIndex += 1
 
         let intervals: [UInt8] = useMaj7 ? [0, 4, 7, 11, 12] : [0, 4, 7, 12]
         let notes = intervals.map { root + $0 }
-        scheduleArpeggio(notes: notes, staggerMs: 65, holdMs: 850, velocity: 78)
+        scheduleArpeggio(notes: notes, staggerMs: 80, holdMs: 980, velocity: 68)
     }
 
-    /// Plays a dark, tense broken chord (Minor or Maj7b5) when an incompatible placement is attempted.
+    /// Plays a dark, gentle Minor / Maj7b5 broken chord on wrong placement.
     func playNegativeArpeggio() {
         guard isSoundEnabled else { return }
         ensureRunning()
 
-        let root = negativeRoots.randomElement() ?? 53
+        let root = negativeRoots.randomElement() ?? 50
         let useMaj7b5 = Bool.random()
-        // Minor: [0, 3, 7, 12], Maj7b5: [0, 4, 6, 11] (half-diminished/Lydian dark tension)
         let intervals: [UInt8] = useMaj7b5 ? [0, 4, 6, 11] : [0, 3, 7, 10]
         let notes = intervals.map { root + $0 }
-        scheduleArpeggio(notes: notes, staggerMs: 85, holdMs: 750, velocity: 64)
+        scheduleArpeggio(notes: notes, staggerMs: 95, holdMs: 860, velocity: 58)
     }
 
-    /// Plays a 4-second lush string cadence when the entire flower puzzle is completed.
+    /// Plays a 4-second warm acoustic string cadence upon completion.
     func playCompletionCadence() {
         guard isSoundEnabled else { return }
         ensureRunning()
         cancelScheduledTasks()
 
-        // 3.8–4.2 second progression: Fmaj7 -> G6 -> Cmaj9
         let chords: [(notes: [UInt8], delayMs: UInt64, holdMs: UInt64, staggerMs: UInt64)] = [
-            ([53, 60, 64, 69, 72], 0, 1250, 70),        // Fmaj7
-            ([55, 62, 64, 67, 71], 1150, 1250, 70),     // G6
-            ([48, 55, 60, 64, 67, 71, 74], 2300, 1850, 75) // Cmaj9 resolution
+            ([48, 57, 60, 64, 69], 0, 1400, 85),          // Fmaj7/C
+            ([50, 59, 62, 67, 71], 1250, 1400, 85),       // G6/D
+            ([48, 55, 60, 64, 67, 71], 2500, 2100, 90)    // Cmaj7 resolution
         ]
 
         for chord in chords {
@@ -127,7 +141,7 @@ final class StringChordEngine: ObservableObject {
                     notes: chord.notes,
                     staggerMs: chord.staggerMs,
                     holdMs: chord.holdMs,
-                    velocity: 84,
+                    velocity: 74,
                     clearExisting: false
                 )
             }

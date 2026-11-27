@@ -3,13 +3,14 @@ import SwiftUI
 enum AppRoute: Equatable {
     case menu
     case collections
-    case playing(FlowerLevel)
+    case collectionDetail(FlowerGroup)
+    case playing(FlowerLevel, returnToGroup: FlowerGroup?)
     case difficulty
     case language
     case settings
 }
 
-/// Root navigation container & Museum Main Menu supporting iPhone and iPad in Portrait & Landscape.
+/// Root navigation container & Artistic Botanical Main Menu.
 struct MainMenuView: View {
     @EnvironmentObject private var progressStore: ProgressStore
     @EnvironmentObject private var audioEngine: StringChordEngine
@@ -28,8 +29,8 @@ struct MainMenuView: View {
 
             case .collections:
                 CollectionsView(
-                    onSelectLevel: { level in
-                        navigate(to: .playing(level), duration: 0.45)
+                    onSelectGroup: { group in
+                        navigate(to: .collectionDetail(group))
                     },
                     onBackToMenu: {
                         navigate(to: .menu)
@@ -37,17 +38,34 @@ struct MainMenuView: View {
                 )
                 .transition(.opacity)
 
-            case .playing(let level):
+            case .collectionDetail(let group):
+                CollectionDetailView(
+                    group: group,
+                    onSelectLevel: { level in
+                        navigate(to: .playing(level, returnToGroup: group), duration: 0.45)
+                    },
+                    onBack: {
+                        navigate(to: .collections)
+                    }
+                )
+                .transition(.opacity)
+
+            case .playing(let level, let returnGroup):
                 PuzzleGameView(
                     level: level,
                     difficulty: progressStore.difficulty,
                     audioEngine: audioEngine,
                     hapticManager: hapticManager,
                     onSelectNextLevel: { next in
-                        navigate(to: .playing(next))
+                        let nextGroup = FlowerCatalog.groups.first(where: { $0.id == next.groupID }) ?? returnGroup
+                        navigate(to: .playing(next, returnToGroup: nextGroup))
                     },
                     onDismiss: {
-                        navigate(to: .collections)
+                        if let returnGroup {
+                            navigate(to: .collectionDetail(returnGroup))
+                        } else {
+                            navigate(to: .collections)
+                        }
                     }
                 )
                 .id("\(level.id)-\(progressStore.difficulty.rawValue)")
@@ -57,7 +75,8 @@ struct MainMenuView: View {
                 DifficultyView(
                     onConfirmAndPlay: { targetLevel in
                         if let targetLevel {
-                            navigate(to: .playing(targetLevel), duration: 0.45)
+                            let group = FlowerCatalog.groups.first(where: { $0.id == targetLevel.groupID })
+                            navigate(to: .playing(targetLevel, returnToGroup: group), duration: 0.45)
                         } else {
                             navigate(to: .menu)
                         }
@@ -82,11 +101,11 @@ struct MainMenuView: View {
             }
         }
         .background {
-            PaperBackgroundView(showArchivalFrame: true)
+            PaperBackgroundView()
         }
     }
 
-    // MARK: - Responsive Main Menu (iPhone & iPad, Portrait & Landscape)
+    // MARK: - Responsive Artistic Main Menu
 
     private var menuBody: some View {
         GeometryReader { geo in
@@ -94,23 +113,23 @@ struct MainMenuView: View {
             let isPad = min(geo.size.width, geo.size.height) >= 680
 
             if isLandscape {
-                HStack(spacing: isPad ? 64 : 36) {
+                HStack(spacing: isPad ? 60 : 36) {
                     Spacer(minLength: 16)
 
                     brandPlaque(
-                        flowerWidth: min(geo.size.height * 0.44, isPad ? 260 : 170),
+                        flowerWidth: min(geo.size.height * 0.42, isPad ? 240 : 160),
                         isCompact: !isPad
                     )
-                    .frame(maxWidth: isPad ? 360 : 260)
+                    .frame(maxWidth: isPad ? 340 : 250)
 
                     BatonelaHairline(thickness: 1)
-                        .frame(width: 1, height: min(geo.size.height * 0.68, 340))
+                        .frame(width: 1, height: min(geo.size.height * 0.64, 310))
 
                     ScrollView(showsIndicators: false) {
-                        menuButtonsStack(buttonWidth: isPad ? 300 : 240)
+                        menuButtonsStack(buttonWidth: isPad ? 300 : 246)
                             .padding(.vertical, 20)
                     }
-                    .frame(maxWidth: isPad ? 340 : 260)
+                    .frame(maxWidth: isPad ? 330 : 260)
 
                     Spacer(minLength: 16)
                 }
@@ -118,15 +137,15 @@ struct MainMenuView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 ScrollView(showsIndicators: false) {
-                    VStack(spacing: isPad ? 40 : 28) {
+                    VStack(spacing: isPad ? 36 : 26) {
                         Spacer(minLength: isPad ? 48 : 20)
 
                         brandPlaque(
-                            flowerWidth: min(geo.size.width * 0.36, isPad ? 240 : 165),
+                            flowerWidth: min(geo.size.width * 0.34, isPad ? 220 : 152),
                             isCompact: false
                         )
 
-                        menuButtonsStack(buttonWidth: isPad ? 300 : 250)
+                        menuButtonsStack(buttonWidth: isPad ? 310 : 262)
 
                         Spacer(minLength: 24)
                     }
@@ -142,7 +161,7 @@ struct MainMenuView: View {
         let completedCount = progressStore.completedLevelIDs.count
         let totalCount = FlowerCatalog.allLevels.count
 
-        return VStack(spacing: isCompact ? 10 : 14) {
+        return VStack(spacing: isCompact ? 8 : 12) {
             Image("SplashFlower")
                 .resizable()
                 .scaledToFit()
@@ -160,7 +179,7 @@ struct MainMenuView: View {
             HStack(spacing: 8) {
                 Rectangle()
                     .fill(BatonelaTheme.sage)
-                    .frame(width: 18, height: 1.5)
+                    .frame(width: 16, height: 1.5)
                 Text("\(completedCount) / \(totalCount)")
                     .font(BatonelaTypography.label)
                     .tracking(0.8)
@@ -168,7 +187,7 @@ struct MainMenuView: View {
                     .monospacedDigit()
                 Rectangle()
                     .fill(BatonelaTheme.sage)
-                    .frame(width: 18, height: 1.5)
+                    .frame(width: 16, height: 1.5)
             }
             .padding(.top, 2)
         }
@@ -177,63 +196,58 @@ struct MainMenuView: View {
     private func menuButtonsStack(buttonWidth: CGFloat) -> some View {
         let hasProgress = !progressStore.completedLevelIDs.isEmpty
 
-        return VStack(spacing: 12) {
-            // Single primary `coral` button per screen (`design.md` §2)
+        return VStack(spacing: 11) {
             Button {
                 if let level = progressStore.currentContinueLevel(purchasedProductIDs: storeKit.purchasedProductIDs) {
-                    navigate(to: .playing(level), duration: 0.45)
+                    let group = FlowerCatalog.groups.first(where: { $0.id == level.groupID })
+                    navigate(to: .playing(level, returnToGroup: group), duration: 0.45)
                 } else {
                     navigate(to: .collections)
                 }
             } label: {
                 Text(progressStore.localized(hasProgress ? "menu_continue" : "menu_play"))
-                    .frame(maxWidth: .infinity)
             }
-            .buttonStyle(BatonelaPrimaryButtonStyle(fullWidth: true))
+            .buttonStyle(BatonelaArtisticMenuButtonStyle(isPrimary: true))
             .frame(width: buttonWidth)
 
             Button {
                 navigate(to: .collections)
             } label: {
                 Text(progressStore.localized("back_to_collections"))
-                    .frame(maxWidth: .infinity)
             }
-            .buttonStyle(BatonelaSecondaryButtonStyle(height: 48))
+            .buttonStyle(BatonelaArtisticMenuButtonStyle())
             .frame(width: buttonWidth)
 
             Button {
                 navigate(to: .difficulty)
             } label: {
-                HStack(spacing: 8) {
+                HStack(spacing: 6) {
                     Text(progressStore.localized("difficulty_title"))
                     Text("· \(progressStore.difficulty.title(for: progressStore.language))")
                         .foregroundStyle(BatonelaTheme.inkSoft)
                 }
-                .frame(maxWidth: .infinity)
             }
-            .buttonStyle(BatonelaSecondaryButtonStyle(height: 48))
+            .buttonStyle(BatonelaArtisticMenuButtonStyle())
             .frame(width: buttonWidth)
 
             Button {
                 navigate(to: .language)
             } label: {
-                HStack(spacing: 8) {
+                HStack(spacing: 6) {
                     Text(progressStore.localized("language_toggle"))
                     Text("· \(progressStore.language.displayName)")
                         .foregroundStyle(BatonelaTheme.inkSoft)
                 }
-                .frame(maxWidth: .infinity)
             }
-            .buttonStyle(BatonelaSecondaryButtonStyle(height: 48))
+            .buttonStyle(BatonelaArtisticMenuButtonStyle())
             .frame(width: buttonWidth)
 
             Button {
                 navigate(to: .settings)
             } label: {
                 Text(progressStore.localized("settings_title"))
-                    .frame(maxWidth: .infinity)
             }
-            .buttonStyle(BatonelaSecondaryButtonStyle(height: 48))
+            .buttonStyle(BatonelaArtisticMenuButtonStyle())
             .frame(width: buttonWidth)
         }
     }

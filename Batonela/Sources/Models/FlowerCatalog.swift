@@ -36,13 +36,13 @@ enum DifficultyMode: String, CaseIterable, Identifiable {
 
     func title(for language: AppLanguage) -> String {
         switch (self, language) {
-        case (.relax, .tr): return "Relax"
+        case (.relax, .tr): return "Rahat"
         case (.relax, .en): return "Relax"
         case (.normal, .tr): return "Normal"
         case (.normal, .en): return "Normal"
-        case (.difficult, .tr): return "Zor (Difficult)"
+        case (.difficult, .tr): return "Zor"
         case (.difficult, .en): return "Difficult"
-        case (.confused, .tr): return "Karmaşık (Confused)"
+        case (.confused, .tr): return "Karmaşık"
         case (.confused, .en): return "Confused"
         }
     }

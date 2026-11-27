@@ -55,7 +55,7 @@ struct LanguageView: View {
             }
         }
         .background {
-            PaperBackgroundView(showArchivalFrame: true)
+            PaperBackgroundView()
         }
         .navigationBarBackButtonHidden(true)
     }

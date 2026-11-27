@@ -30,13 +30,11 @@ enum BatonelaTheme {
     static let cornerRadius: CGFloat = 2
 }
 
-// MARK: - Procedural Watercolor Paper Surface
+// MARK: - Frameless Watercolor Paper Surface
 
-/// Renders a tactile, warm cream watercolor paper background with subtle organic grain
-/// and soft archival edge warmth, keeping performance at 120fps.
+/// Renders a frameless, tactile cotton-watercolor paper background with organic grain and soft warmth.
 struct PaperBackgroundView: View {
     var baseColor: Color = BatonelaTheme.paper
-    var showArchivalFrame: Bool = false
 
     private static let grainImage: UIImage = generatePaperGrainTile()
 
@@ -46,47 +44,44 @@ struct PaperBackgroundView: View {
 
             RadialGradient(
                 colors: [
-                    Color.white.opacity(0.22),
+                    Color.white.opacity(0.18),
                     Color.clear,
-                    BatonelaTheme.paperDeep.opacity(0.45)
+                    BatonelaTheme.paperDeep.opacity(0.42)
                 ],
                 center: .center,
-                startRadius: 80,
-                endRadius: 650
+                startRadius: 60,
+                endRadius: 680
             )
 
             Image(uiImage: Self.grainImage)
                 .resizable(resizingMode: .tile)
-                .opacity(0.24)
+                .opacity(0.32)
                 .blendMode(.multiply)
-
-            if showArchivalFrame {
-                RoundedRectangle(cornerRadius: BatonelaTheme.cornerRadius)
-                    .strokeBorder(BatonelaTheme.hairline.opacity(0.7), lineWidth: 0.75)
-                    .padding(10)
-            }
         }
         .ignoresSafeArea()
         .allowsHitTesting(false)
     }
 
     private static func generatePaperGrainTile() -> UIImage {
-        let size = 160
+        let size = 180
         let colorSpace = CGColorSpace(name: CGColorSpace.sRGB)!
         var pixels = [UInt8](repeating: 255, count: size * size * 4)
 
-        // Deterministic subtle warm paper fiber speckles
         var state: UInt32 = 0x5A17B321
-        for i in 0..<(size * size) {
-            state = state &* 1664525 &+ 1013904223
-            let noise = Int((state >> 24) & 0xFF)
-            // Softly modulate around 244..255 for delicate cotton-paper grain
-            let val = UInt8(243 + (noise % 13))
-            let idx = i * 4
-            pixels[idx] = val
-            pixels[idx + 1] = UInt8(max(0, Int(val) - 2))
-            pixels[idx + 2] = UInt8(max(0, Int(val) - 6))
-            pixels[idx + 3] = 255
+        for y in 0..<size {
+            for x in 0..<size {
+                state = state &* 1664525 &+ 1013904223
+                let fine = Int((state >> 24) & 0xFF)
+                // Soft organic horizontal/vertical cotton paper weave + cold-press granulation
+                let wave = Int(3.5 * sin(Double(x) * 0.21) * cos(Double(y) * 0.19))
+                let raw = 244 + (fine % 11) + wave
+                let val = UInt8(min(255, max(230, raw)))
+                let idx = (y * size + x) * 4
+                pixels[idx] = val
+                pixels[idx + 1] = UInt8(max(0, Int(val) - 2))
+                pixels[idx + 2] = UInt8(max(0, Int(val) - 7))
+                pixels[idx + 3] = 255
+            }
         }
 
         let ctx = CGContext(
@@ -102,39 +97,39 @@ struct PaperBackgroundView: View {
     }
 }
 
-// MARK: - Typography (Cormorant Garamond / New York & Inter / SF Pro)
+// MARK: - Refined Typography (Compact & Balanced)
 
 enum BatonelaTypography {
     static var splashTitle: Font {
-        serifFont(name: "CormorantGaramond-SemiBold", size: 40, weight: .semibold, style: .largeTitle)
+        serifFont(name: "CormorantGaramond-SemiBold", size: 34, weight: .semibold, style: .largeTitle)
     }
 
     static var screenTitle: Font {
-        serifFont(name: "CormorantGaramond-SemiBold", size: 28, weight: .semibold, style: .title)
+        serifFont(name: "CormorantGaramond-SemiBold", size: 23, weight: .semibold, style: .title2)
     }
 
     static var levelTitle: Font {
-        serifItalicFont(size: 22, style: .title2)
+        serifItalicFont(size: 18, style: .title3)
     }
 
     static var gameplayTitle: Font {
-        serifItalicFont(size: 20, style: .title3)
+        serifItalicFont(size: 17, style: .headline)
     }
 
-    static func botanicalCardText(size: CGFloat = 18) -> Font {
+    static func botanicalCardText(size: CGFloat = 15) -> Font {
         serifFont(name: "CormorantGaramond-Regular", size: size, weight: .regular, style: .body)
     }
 
     static var button: Font {
-        sansFont(name: "Inter-Medium", size: 16, weight: .medium, style: .callout)
+        sansFont(name: "Inter-Medium", size: 14, weight: .medium, style: .callout)
     }
 
     static var body: Font {
-        sansFont(name: "Inter-Regular", size: 15, weight: .regular, style: .subheadline)
+        sansFont(name: "Inter-Regular", size: 13.5, weight: .regular, style: .subheadline)
     }
 
     static var label: Font {
-        sansFont(name: "Inter-Medium", size: 12, weight: .medium, style: .caption)
+        sansFont(name: "Inter-Medium", size: 10.5, weight: .medium, style: .caption2)
     }
 
     private static func serifFont(name: String, size: CGFloat, weight: Font.Weight, style: Font.TextStyle) -> Font {
@@ -168,9 +163,9 @@ struct BatonelaPrimaryButtonStyle: ButtonStyle {
         configuration.label
             .font(BatonelaTypography.button)
             .foregroundStyle(BatonelaTheme.paper)
-            .frame(maxWidth: fullWidth ? .infinity : 240)
-            .frame(height: 52)
-            .padding(.horizontal, fullWidth ? 0 : 24)
+            .frame(maxWidth: fullWidth ? .infinity : 230)
+            .frame(height: 46)
+            .padding(.horizontal, fullWidth ? 0 : 20)
             .background(
                 RoundedRectangle(cornerRadius: BatonelaTheme.cornerRadius)
                     .fill(configuration.isPressed ? BatonelaTheme.coralPressed : BatonelaTheme.coral)
@@ -187,7 +182,7 @@ struct BatonelaSecondaryButtonStyle: ButtonStyle {
         configuration.label
             .font(BatonelaTypography.button)
             .foregroundStyle(BatonelaTheme.ink)
-            .padding(.horizontal, 18)
+            .padding(.horizontal, 16)
             .frame(minWidth: 44, minHeight: max(44, height))
             .background(
                 RoundedRectangle(cornerRadius: BatonelaTheme.cornerRadius)
@@ -210,6 +205,49 @@ struct BatonelaTextButtonStyle: ButtonStyle {
             .frame(minWidth: 44, minHeight: 44)
             .contentShape(Rectangle())
             .animation(.easeInOut(duration: 0.12), value: configuration.isPressed)
+    }
+}
+
+/// Artistic botanical folio button for the Main Menu.
+struct BatonelaArtisticMenuButtonStyle: ButtonStyle {
+    var isPrimary: Bool = false
+
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: 12) {
+            // Subtle botanical accent bar
+            Rectangle()
+                .fill(isPrimary ? BatonelaTheme.paper.opacity(0.85) : BatonelaTheme.sage)
+                .frame(width: 2.5, height: 18)
+
+            configuration.label
+                .font(isPrimary ? BatonelaTypography.levelTitle : BatonelaTypography.button)
+                .foregroundStyle(isPrimary ? BatonelaTheme.paper : BatonelaTheme.ink)
+
+            Spacer(minLength: 6)
+
+            Image(systemName: isPrimary ? "leaf.fill" : "chevron.right")
+                .font(.system(size: isPrimary ? 12 : 10, weight: .regular))
+                .foregroundStyle(isPrimary ? BatonelaTheme.paper.opacity(0.85) : BatonelaTheme.inkSoft)
+        }
+        .padding(.horizontal, 18)
+        .frame(height: isPrimary ? 50 : 45)
+        .background(
+            RoundedRectangle(cornerRadius: BatonelaTheme.cornerRadius)
+                .fill(
+                    isPrimary
+                        ? (configuration.isPressed ? BatonelaTheme.coralPressed : BatonelaTheme.coral)
+                        : (configuration.isPressed ? BatonelaTheme.paperDeep : BatonelaTheme.ivory.opacity(0.75))
+                )
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: BatonelaTheme.cornerRadius)
+                .strokeBorder(
+                    isPrimary ? Color.clear : BatonelaTheme.hairline,
+                    lineWidth: 0.85
+                )
+        )
+        .scaleEffect(configuration.isPressed ? 0.985 : 1.0)
+        .animation(.easeInOut(duration: 0.12), value: configuration.isPressed)
     }
 }
 

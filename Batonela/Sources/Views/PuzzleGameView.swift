@@ -43,7 +43,7 @@ struct PuzzleGameView: View {
             let isLandscape = geo.size.width > geo.size.height
 
             ZStack {
-                PaperBackgroundView(baseColor: BatonelaTheme.ivory, showArchivalFrame: true)
+                PaperBackgroundView(baseColor: BatonelaTheme.ivory)
 
                 VStack(spacing: 0) {
                     topStrip

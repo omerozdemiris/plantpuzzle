@@ -123,7 +123,7 @@ struct SettingsView: View {
             }
         }
         .background {
-            PaperBackgroundView(showArchivalFrame: true)
+            PaperBackgroundView()
         }
         .navigationBarBackButtonHidden(true)
         .onAppear {

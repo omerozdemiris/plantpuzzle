@@ -6,6 +6,8 @@ struct PuzzlePiece: Identifiable {
     let id: Int
     let targetRow: Int
     let targetCol: Int
+    var slotRow: Int
+    var slotCol: Int
     var groupID: UUID
     var position: CGPoint // Center point in canvas coordinates
     var zIndex: Double
@@ -34,6 +36,7 @@ final class PuzzleViewModel: ObservableObject {
 
     private let edgeInset: CGFloat = 16
     private var dragStartPositions: [Int: CGPoint] = [:]
+    private var dragStartSlots: [Int: (row: Int, col: Int)] = [:]
     private var topZIndex: Double = 10
     private var hasInitializedLayout = false
 
@@ -87,14 +90,12 @@ final class PuzzleViewModel: ObservableObject {
         let sizeChanged = abs(canvasSize.width - size.width) > 2 || abs(canvasSize.height - size.height) > 2
         guard !hasInitializedLayout || sizeChanged else { return }
 
-        let oldCanvas = canvasSize
         canvasSize = size
 
         let availableW = max(80, size.width - edgeInset * 2)
         let availableH = max(80, size.height - edgeInset * 2)
-        // Leave enough breathing room around the 4:5 board so pieces never overlap or leave the tuval
-        let maxW = availableW * 0.78
-        let maxH = availableH * 0.78
+        let maxW = availableW * 0.84
+        let maxH = availableH * 0.84
         let targetAspect: CGFloat = 4.0 / 5.0
 
         let boardW: CGFloat
@@ -116,20 +117,9 @@ final class PuzzleViewModel: ObservableObject {
         if !hasInitializedLayout {
             hasInitializedLayout = true
             setupShuffledPieces()
-        } else if isCompleted {
-            recenterCompletedBoard()
-        } else if oldCanvas.width > 0, oldCanvas.height > 0 {
-            let scaleX = size.width / oldCanvas.width
-            let scaleY = size.height / oldCanvas.height
-            let scale = min(scaleX, scaleY)
-            let oldCenter = CGPoint(x: oldCanvas.width / 2, y: oldCanvas.height / 2)
-            let newCenter = CGPoint(x: size.width / 2, y: size.height / 2)
-
-            for i in pieces.indices {
-                let dx = (pieces[i].position.x - oldCenter.x) * scale
-                let dy = (pieces[i].position.y - oldCenter.y) * scale
-                pieces[i].position = clampToCanvas(CGPoint(x: newCenter.x + dx, y: newCenter.y + dy))
-            }
+        } else {
+            // Re-align every piece cleanly to its current hidden grid slot on rotation/resize
+            syncAllPositionsToSlots()
         }
     }
 
@@ -141,6 +131,7 @@ final class PuzzleViewModel: ObservableObject {
         usedBackSide = false
         topZIndex = 10
         dragStartPositions.removeAll()
+        dragStartSlots.removeAll()
         setupShuffledPieces()
     }
 
@@ -158,6 +149,23 @@ final class PuzzleViewModel: ObservableObject {
         }
     }
 
+    // MARK: - Hidden Grid Geometry
+
+    private func centerPoint(forSlotRow row: Int, col: Int) -> CGPoint {
+        let originX = canvasSize.width / 2 - boardSize.width / 2 + pieceSize.width / 2
+        let originY = canvasSize.height / 2 - boardSize.height / 2 + pieceSize.height / 2
+        return CGPoint(
+            x: originX + CGFloat(col) * pieceSize.width,
+            y: originY + CGFloat(row) * pieceSize.height
+        )
+    }
+
+    private func syncAllPositionsToSlots() {
+        for i in pieces.indices {
+            pieces[i].position = centerPoint(forSlotRow: pieces[i].slotRow, col: pieces[i].slotCol)
+        }
+    }
+
     private func setupShuffledPieces() {
         let total = activeTotalPieces
         var indices = Array(0..<total)
@@ -165,15 +173,6 @@ final class PuzzleViewModel: ObservableObject {
         repeat {
             indices.shuffle()
         } while indices == Array(0..<total) && total > 1
-
-        let centerX = canvasSize.width / 2
-        let centerY = canvasSize.height / 2
-        let gap: CGFloat = min(8, max(3, 18 / CGFloat(max(activeRows, activeCols))))
-
-        let gridW = boardSize.width + gap * CGFloat(max(0, activeCols - 1))
-        let gridH = boardSize.height + gap * CGFloat(max(0, activeRows - 1))
-        let originX = centerX - gridW / 2 + pieceSize.width / 2
-        let originY = centerY - gridH / 2 + pieceSize.height / 2
 
         var newPieces: [PuzzlePiece] = []
         for slotIdx in 0..<total {
@@ -184,24 +183,25 @@ final class PuzzleViewModel: ObservableObject {
             let slotRow = slotIdx / activeCols
             let slotCol = slotIdx % activeCols
 
-            let rawPos = CGPoint(
-                x: originX + CGFloat(slotCol) * (pieceSize.width + gap),
-                y: originY + CGFloat(slotRow) * (pieceSize.height + gap)
-            )
-
             newPieces.append(
                 PuzzlePiece(
                     id: pieceID,
                     targetRow: targetRow,
                     targetCol: targetCol,
+                    slotRow: slotRow,
+                    slotCol: slotCol,
                     groupID: UUID(),
-                    position: clampToCanvas(rawPos),
+                    position: centerPoint(forSlotRow: slotRow, col: slotCol),
                     zIndex: Double(slotIdx)
                 )
             )
         }
         pieces = newPieces
+        // Merge any pieces that happened to start adjacent in correct relative order
+        _ = mergeMatchingNeighborsInGrid()
     }
+
+    // MARK: - Drag & Auto-Alignment
 
     func beginDrag(pieceID: Int) {
         guard !isCompleted else { return }
@@ -213,6 +213,7 @@ final class PuzzleViewModel: ObservableObject {
             topZIndex += 1
             for i in pieces.indices where pieces[i].groupID == dragged.groupID {
                 dragStartPositions[pieces[i].id] = pieces[i].position
+                dragStartSlots[pieces[i].id] = (pieces[i].slotRow, pieces[i].slotCol)
                 pieces[i].zIndex = topZIndex
             }
         }
@@ -225,12 +226,22 @@ final class PuzzleViewModel: ObservableObject {
         }
         guard let dragged = pieces.first(where: { $0.id == pieceID }) else { return }
 
-        // Strict tuval containment: clamp group delta so NO piece ever leaves the canvas
-        let (dx, dy) = clampedGroupDelta(
-            groupID: dragged.groupID,
-            proposedDX: translation.width,
-            proposedDY: translation.height
-        )
+        // Keep dragged group strictly inside the hidden board/tuval bounds
+        let boardLeft = canvasSize.width / 2 - boardSize.width / 2 + pieceSize.width / 2 - 10
+        let boardRight = canvasSize.width / 2 + boardSize.width / 2 - pieceSize.width / 2 + 10
+        let boardTop = canvasSize.height / 2 - boardSize.height / 2 + pieceSize.height / 2 - 10
+        let boardBottom = canvasSize.height / 2 + boardSize.height / 2 - pieceSize.height / 2 + 10
+
+        var dx = translation.width
+        var dy = translation.height
+
+        for piece in pieces where piece.groupID == dragged.groupID {
+            guard let start = dragStartPositions[piece.id] else { continue }
+            if start.x + dx < boardLeft { dx = boardLeft - start.x }
+            if start.x + dx > boardRight { dx = boardRight - start.x }
+            if start.y + dy < boardTop { dy = boardTop - start.y }
+            if start.y + dy > boardBottom { dy = boardBottom - start.y }
+        }
 
         for i in pieces.indices where pieces[i].groupID == dragged.groupID {
             if let start = dragStartPositions[pieces[i].id] {
@@ -240,240 +251,170 @@ final class PuzzleViewModel: ObservableObject {
     }
 
     func endDrag(pieceID: Int, reduceMotion: Bool) {
-        defer { dragStartPositions.removeAll() }
+        defer {
+            dragStartPositions.removeAll()
+            dragStartSlots.removeAll()
+        }
         guard !isCompleted else { return }
-        guard let dragged = pieces.first(where: { $0.id == pieceID }) else { return }
+        guard let dragged = pieces.first(where: { $0.id == pieceID }),
+              let startPos = dragStartPositions[pieceID] else { return }
 
-        var currentGroupID = dragged.groupID
-        let snapTolerance = min(pieceSize.width, pieceSize.height) * 0.42
-        var didMergeAny = false
+        let groupID = dragged.groupID
+        let rawDX = dragged.position.x - startPos.x
+        let rawDY = dragged.position.y - startPos.y
 
-        var mergedInPass = true
-        while mergedInPass {
-            mergedInPass = false
-            let groupPieces = pieces.filter { $0.groupID == currentGroupID }
-            let otherPieces = pieces.filter { $0.groupID != currentGroupID }
+        // Snap to nearest hidden grid delta (dRow, dCol)
+        var dCol = Int(round(rawDX / max(1, pieceSize.width)))
+        var dRow = Int(round(rawDY / max(1, pieceSize.height)))
 
-            outer: for a in groupPieces {
-                for b in otherPieces {
-                    let dr = a.targetRow - b.targetRow
-                    let dc = a.targetCol - b.targetCol
-                    guard abs(dr) + abs(dc) == 1 else { continue }
+        // Clamp (dRow, dCol) so every piece in the dragged group stays inside [0..<activeRows] x [0..<activeCols]
+        for p in pieces where p.groupID == groupID {
+            guard let s = dragStartSlots[p.id] else { continue }
+            if s.row + dRow < 0 { dRow = -s.row }
+            if s.row + dRow >= activeRows { dRow = (activeRows - 1) - s.row }
+            if s.col + dCol < 0 { dCol = -s.col }
+            if s.col + dCol >= activeCols { dCol = (activeCols - 1) - s.col }
+        }
 
-                    let expectedX = b.position.x + CGFloat(dc) * pieceSize.width
-                    let expectedY = b.position.y + CGFloat(dr) * pieceSize.height
-                    let dist = hypot(a.position.x - expectedX, a.position.y - expectedY)
+        let didMoveSlot = (dRow != 0 || dCol != 0)
+        var placedSuccessfully = false
 
-                    if dist <= snapTolerance {
-                        let offsetX = expectedX - a.position.x
-                        let offsetY = expectedY - a.position.y
-                        let targetGroupID = b.groupID
+        if didMoveSlot {
+            placedSuccessfully = applyGridSwap(groupID: groupID, dRow: dRow, dCol: dCol)
+        }
 
-                        let applyMerge = {
-                            for i in self.pieces.indices where self.pieces[i].groupID == currentGroupID {
-                                self.pieces[i].position.x += offsetX
-                                self.pieces[i].position.y += offsetY
-                                self.pieces[i].groupID = targetGroupID
-                            }
-                            self.keepGroupInsideCanvas(groupID: targetGroupID)
-                        }
+        let applySnapAnimation = {
+            self.syncAllPositionsToSlots()
+        }
 
-                        if reduceMotion {
-                            applyMerge()
-                        } else {
-                            withAnimation(.easeInOut(duration: 0.22)) {
-                                applyMerge()
-                            }
-                        }
-                        currentGroupID = targetGroupID
-                        didMergeAny = true
-                        mergedInPass = true
-                        break outer
-                    }
-                }
+        if reduceMotion {
+            applySnapAnimation()
+        } else {
+            withAnimation(.easeInOut(duration: 0.20)) {
+                applySnapAnimation()
             }
         }
 
-        // Guarantee non-overlapping placement inside the tuval upon release
-        let hadNearConflict = isNearIncompatiblePiece(draggedGroupID: currentGroupID)
-        resolveOverlapIfNeeded(for: currentGroupID, reduceMotion: reduceMotion)
+        guard didMoveSlot && placedSuccessfully else {
+            return
+        }
 
         movesCount += 1
-        hapticManager.pieceDropped(didMerge: didMergeAny)
+        let newlyMerged = mergeMatchingNeighborsInGrid()
+        hapticManager.pieceDropped(didMerge: newlyMerged)
 
-        if didMergeAny {
-            if mergedGroupCount == 1 {
-                completePuzzle(reduceMotion: reduceMotion)
-            } else {
-                audioEngine.playPositiveArpeggio(progressRatio: progressRatio)
-            }
-        } else if hadNearConflict {
+        if isPuzzleSolved() {
+            completePuzzle(reduceMotion: reduceMotion)
+        } else if newlyMerged {
+            audioEngine.playPositiveArpeggio(progressRatio: progressRatio)
+        } else {
             hadMistake = true
             audioEngine.playNegativeArpeggio()
         }
     }
 
-    // MARK: - Overlap Prevention & Strict Tuval Containment
+    /// Moves `groupID` by `(dRow, dCol)` and cleanly swaps any displaced pieces into the vacated slots.
+    private func applyGridSwap(groupID: UUID, dRow: Int, dCol: Int) -> Bool {
+        let groupIndices = pieces.indices.filter { pieces[$0].groupID == groupID }
+        var targetSlots: Set<Int> = []
+        var vacatedSlots: [Int] = []
 
-    private func clampedGroupDelta(groupID: UUID, proposedDX: CGFloat, proposedDY: CGFloat) -> (CGFloat, CGFloat) {
-        var dx = proposedDX
-        var dy = proposedDY
-        let minXAllowed = edgeInset + pieceSize.width / 2
-        let maxXAllowed = max(minXAllowed, canvasSize.width - edgeInset - pieceSize.width / 2)
-        let minYAllowed = edgeInset + pieceSize.height / 2
-        let maxYAllowed = max(minYAllowed, canvasSize.height - edgeInset - pieceSize.height / 2)
-
-        for piece in pieces where piece.groupID == groupID {
-            guard let start = dragStartPositions[piece.id] else { continue }
-            if start.x + dx < minXAllowed { dx = minXAllowed - start.x }
-            if start.x + dx > maxXAllowed { dx = maxXAllowed - start.x }
-            if start.y + dy < minYAllowed { dy = minYAllowed - start.y }
-            if start.y + dy > maxYAllowed { dy = maxYAllowed - start.y }
-        }
-        return (dx, dy)
-    }
-
-    private func keepGroupInsideCanvas(groupID: UUID) {
-        let groupPieces = pieces.filter { $0.groupID == groupID }
-        guard !groupPieces.isEmpty else { return }
-
-        let minXAllowed = edgeInset + pieceSize.width / 2
-        let maxXAllowed = max(minXAllowed, canvasSize.width - edgeInset - pieceSize.width / 2)
-        let minYAllowed = edgeInset + pieceSize.height / 2
-        let maxYAllowed = max(minYAllowed, canvasSize.height - edgeInset - pieceSize.height / 2)
-
-        var shiftX: CGFloat = 0
-        var shiftY: CGFloat = 0
-        for p in groupPieces {
-            if p.position.x + shiftX < minXAllowed { shiftX = minXAllowed - p.position.x }
-            if p.position.x + shiftX > maxXAllowed { shiftX = maxXAllowed - p.position.x }
-            if p.position.y + shiftY < minYAllowed { shiftY = minYAllowed - p.position.y }
-            if p.position.y + shiftY > maxYAllowed { shiftY = maxYAllowed - p.position.y }
+        for idx in groupIndices {
+            let p = pieces[idx]
+            let nr = p.slotRow + dRow
+            let nc = p.slotCol + dCol
+            guard nr >= 0, nr < activeRows, nc >= 0, nc < activeCols else { return false }
+            targetSlots.insert(nr * activeCols + nc)
+            vacatedSlots.append(p.slotRow * activeCols + p.slotCol)
         }
 
-        if shiftX != 0 || shiftY != 0 {
-            for i in pieces.indices where pieces[i].groupID == groupID {
-                pieces[i].position.x += shiftX
-                pieces[i].position.y += shiftY
+        // Find other pieces currently sitting in `targetSlots` that are NOT part of `groupID`
+        let displacedIndices = pieces.indices.filter { idx in
+            pieces[idx].groupID != groupID &&
+            targetSlots.contains(pieces[idx].slotRow * activeCols + pieces[idx].slotCol)
+        }
+
+        // Slots freed by `groupID` that aren't also in `targetSlots`
+        let targetSet = targetSlots
+        let openSlots = vacatedSlots.filter { !targetSet.contains($0) }
+
+        if displacedIndices.count == openSlots.count {
+            // Clean 1-to-1 slot swap (handles singletons and matching displacements)
+            for idx in groupIndices {
+                pieces[idx].slotRow += dRow
+                pieces[idx].slotCol += dCol
             }
-        }
-    }
-
-    private func groupOverlapsOthers(groupID: UUID, offsetX: CGFloat = 0, offsetY: CGFloat = 0) -> Bool {
-        let groupPieces = pieces.filter { $0.groupID == groupID }
-        let otherPieces = pieces.filter { $0.groupID != groupID }
-        let minSepX = pieceSize.width - 2.0
-        let minSepY = pieceSize.height - 2.0
-
-        let minXAllowed = edgeInset + pieceSize.width / 2 - 0.5
-        let maxXAllowed = canvasSize.width - edgeInset - pieceSize.width / 2 + 0.5
-        let minYAllowed = edgeInset + pieceSize.height / 2 - 0.5
-        let maxYAllowed = canvasSize.height - edgeInset - pieceSize.height / 2 + 0.5
-
-        for a in groupPieces {
-            let nx = a.position.x + offsetX
-            let ny = a.position.y + offsetY
-            if nx < minXAllowed || nx > maxXAllowed || ny < minYAllowed || ny > maxYAllowed {
-                return true
+            for (dIdx, slotCode) in zip(displacedIndices, openSlots) {
+                pieces[dIdx].slotRow = slotCode / activeCols
+                pieces[dIdx].slotCol = slotCode % activeCols
             }
-            for b in otherPieces {
-                if abs(nx - b.position.x) < minSepX && abs(ny - b.position.y) < minSepY {
-                    return true
-                }
-            }
+            // Note: displaced pieces that moved independently break from any old non-moved group
+            // unless all members of that displaced group moved together.
+            breakSplitGroupsIfNeeded(displacedIndices: displacedIndices)
+            return true
         }
+
         return false
     }
 
-    private func resolveOverlapIfNeeded(for groupID: UUID, reduceMotion: Bool) {
-        guard groupOverlapsOthers(groupID: groupID) else { return }
+    private func breakSplitGroupsIfNeeded(displacedIndices: [Int]) {
+        for idx in displacedIndices {
+            let p = pieces[idx]
+            let oldGroup = p.groupID
+            // Re-assign a fresh groupID so displaced singletons don't stay falsely linked;
+            // valid adjacent neighbors will immediately re-merge in `mergeMatchingNeighborsInGrid()`.
+            for j in pieces.indices where pieces[j].groupID == oldGroup {
+                pieces[j].groupID = UUID()
+            }
+        }
+    }
 
-        // Spiral search around the drop location for the nearest free non-overlapping spot inside the canvas
-        let stepX = max(12, pieceSize.width * 0.35)
-        let stepY = max(12, pieceSize.height * 0.35)
-        var bestOffset: CGPoint?
-        var bestDist = CGFloat.greatestFiniteMagnitude
+    /// Scans the hidden grid and merges any orthogonal neighbors whose `(slotRow, slotCol)`
+    /// relative offset matches their true `(targetRow, targetCol)` relative offset.
+    @discardableResult
+    private func mergeMatchingNeighborsInGrid() -> Bool {
+        var didMerge = false
+        var changed = true
 
-        for ring in 1...10 {
-            for gx in -ring...ring {
-                for gy in -ring...ring where abs(gx) == ring || abs(gy) == ring {
-                    let ox = CGFloat(gx) * stepX
-                    let oy = CGFloat(gy) * stepY
-                    if !groupOverlapsOthers(groupID: groupID, offsetX: ox, offsetY: oy) {
-                        let d = hypot(ox, oy)
-                        if d < bestDist {
-                            bestDist = d
-                            bestOffset = CGPoint(x: ox, y: oy)
+        while changed {
+            changed = false
+            for i in pieces.indices {
+                for j in pieces.indices where i < j {
+                    let a = pieces[i]
+                    let b = pieces[j]
+                    guard a.groupID != b.groupID else { continue }
+
+                    let tdr = a.targetRow - b.targetRow
+                    let tdc = a.targetCol - b.targetCol
+                    guard abs(tdr) + abs(tdc) == 1 else { continue }
+
+                    let sdr = a.slotRow - b.slotRow
+                    let sdc = a.slotCol - b.slotCol
+
+                    if sdr == tdr && sdc == tdc {
+                        let keepID = a.groupID
+                        let dropID = b.groupID
+                        for k in pieces.indices where pieces[k].groupID == dropID {
+                            pieces[k].groupID = keepID
                         }
-                    }
-                }
-            }
-            if bestOffset != nil { break }
-        }
-
-        let applyAdjustment = {
-            if let offset = bestOffset {
-                for i in self.pieces.indices where self.pieces[i].groupID == groupID {
-                    self.pieces[i].position.x += offset.x
-                    self.pieces[i].position.y += offset.y
-                }
-            } else {
-                // Fallback: return cleanly to drag start positions so pieces never overlap
-                for i in self.pieces.indices where self.pieces[i].groupID == groupID {
-                    if let start = self.dragStartPositions[self.pieces[i].id] {
-                        self.pieces[i].position = start
+                        didMerge = true
+                        changed = true
                     }
                 }
             }
         }
-
-        if reduceMotion {
-            applyAdjustment()
-        } else {
-            withAnimation(.easeInOut(duration: 0.22)) {
-                applyAdjustment()
-            }
-        }
+        return didMerge
     }
 
-    private func isNearIncompatiblePiece(draggedGroupID: UUID) -> Bool {
-        let groupPieces = pieces.filter { $0.groupID == draggedGroupID }
-        let otherPieces = pieces.filter { $0.groupID != draggedGroupID }
-        let nearThresholdX = pieceSize.width * 0.85
-        let nearThresholdY = pieceSize.height * 0.85
-
-        for a in groupPieces {
-            for b in otherPieces {
-                if abs(a.position.x - b.position.x) < nearThresholdX &&
-                   abs(a.position.y - b.position.y) < nearThresholdY {
-                    return true
-                }
-            }
-        }
-        return false
-    }
-
-    private func recenterCompletedBoard() {
-        let centerX = canvasSize.width / 2
-        let centerY = canvasSize.height / 2
-        let originX = centerX - boardSize.width / 2 + pieceSize.width / 2
-        let originY = centerY - boardSize.height / 2 + pieceSize.height / 2
-
-        for i in pieces.indices {
-            let p = pieces[i]
-            pieces[i].position = CGPoint(
-                x: originX + CGFloat(p.targetCol) * pieceSize.width,
-                y: originY + CGFloat(p.targetRow) * pieceSize.height
-            )
-        }
+    private func isPuzzleSolved() -> Bool {
+        pieces.allSatisfy { $0.slotRow == $0.targetRow && $0.slotCol == $0.targetCol }
     }
 
     private func completePuzzle(reduceMotion: Bool) {
         isCompleted = true
         let applyCompletion = {
-            // Always reveal the completed watercolor painting on the front face
             self.isFlipped = false
-            self.recenterCompletedBoard()
+            self.syncAllPositionsToSlots()
         }
 
         if reduceMotion {
@@ -485,16 +426,5 @@ final class PuzzleViewModel: ObservableObject {
         }
 
         audioEngine.playCompletionCadence()
-    }
-
-    private func clampToCanvas(_ point: CGPoint) -> CGPoint {
-        let minX = edgeInset + pieceSize.width / 2
-        let maxX = max(minX, canvasSize.width - edgeInset - pieceSize.width / 2)
-        let minY = edgeInset + pieceSize.height / 2
-        let maxY = max(minY, canvasSize.height - edgeInset - pieceSize.height / 2)
-        return CGPoint(
-            x: min(max(point.x, minX), maxX),
-            y: min(max(point.y, minY), maxY)
-        )
     }
 }
