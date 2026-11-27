@@ -93,19 +93,20 @@ struct FlowerLevel: Identifiable, Hashable, Codable {
             return (rows, cols)
         case .difficult:
             if cols == 1 {
-                return (2, 2)
+                return (max(3, rows), 2)
             }
             return (rows, cols)
         case .confused:
             let baseTotal = rows * cols
+            // Scale ~1.5x while keeping the progressively narrower-height strip ratio
             switch baseTotal {
-            case ...4: return (3, 2)    // 6 pieces (4 * 1.5)
-            case 5...6: return (3, 3)   // 9 pieces (6 * 1.5)
-            case 7...9: return (5, 3)   // 15 pieces (~9 * 1.5)
-            case 10...12: return (6, 3) // 18 pieces (12 * 1.5)
-            case 13...16: return (6, 4) // 24 pieces (16 * 1.5)
-            case 17...20: return (6, 5) // 30 pieces (20 * 1.5)
-            default: return (6, 6)      // 36 pieces (~25 * 1.5)
+            case ...4: return (6, 1)
+            case 5...6: return (5, 2)
+            case 7...10: return (7, 2)
+            case 11...12: return (6, 3)
+            case 13...18: return (9, 3)
+            case 19...24: return (9, 4)
+            default: return (10, 4)
             }
         }
     }
@@ -418,8 +419,8 @@ enum FlowerCatalog {
 
     // MARK: - Automatic Progression Curve
 
-    /// Computes `Normal` mode `(rows, cols)` automatically for any number of folders & artworks.
-    /// `Relax`, `Difficult`, and `Confused (×1.5)` automatically transform these base dimensions!
+    /// Computes `Normal` mode `(rows, cols)` with progressively narrower piece heights
+    /// (`rows` grows faster than `cols`, creating sleek horizontal ribbon slices rather than uniform squares).
     private static func baseGridDimensions(
         globalIndex: Int,
         groupOrder: Int,
@@ -427,17 +428,18 @@ enum FlowerCatalog {
     ) -> (rows: Int, cols: Int) {
         if globalIndex == 1 { return (3, 1) }
         if globalIndex == 2 { return (4, 1) }
-        if globalIndex == 3 { return (2, 2) }
-        if globalIndex <= 5 { return (3, 2) }
+        if globalIndex == 3 { return (5, 1) }
+        if globalIndex <= 5 { return (4, 2) }
 
-        // Smooth progression across albums AND within each album (1 -> N)
         let complexityScore = groupOrder * 2 + (indexInGroup / 3)
         switch complexityScore {
-        case 0...2: return (3, 3)   // 9 pieces
-        case 3...6: return (4, 3)   // 12 pieces
-        case 7...13: return (4, 4)  // 16 pieces
-        case 14...22: return (5, 4) // 20 pieces
-        default: return (5, 5)      // 25 pieces (scales to 6x6 = 36 in Confused!)
+        case 0...2: return (5, 2)    // 10 narrower horizontal strips
+        case 3...5: return (6, 2)    // 12 sleek strips
+        case 6...9: return (6, 3)    // 18 pieces
+        case 10...14: return (7, 3)  // 21 narrower pieces
+        case 15...20: return (8, 3)  // 24 thin ribbon tiles
+        case 21...27: return (8, 4)  // 32 pieces
+        default: return (9, 4)       // 36 sleek narrow-height strips
         }
     }
 

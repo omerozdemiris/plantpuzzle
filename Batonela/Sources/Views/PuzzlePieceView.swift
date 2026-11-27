@@ -43,7 +43,7 @@ struct PuzzlePieceView: View {
     }
 
     private var backFace: some View {
-        let baseFontSize: CGFloat = totalPieces >= 20 ? 13 : (totalPieces >= 12 ? 15 : 18)
+        let baseFontSize: CGFloat = totalPieces >= 28 ? 11.5 : (totalPieces >= 18 ? 13 : (totalPieces >= 10 ? 14 : 15))
         return ZStack {
             Rectangle()
                 .fill(BatonelaTheme.paper)
@@ -51,9 +51,9 @@ struct PuzzlePieceView: View {
                 .font(BatonelaTypography.botanicalCardText(size: baseFontSize))
                 .foregroundStyle(BatonelaTheme.ink)
                 .multilineTextAlignment(.center)
-                .minimumScaleFactor(0.55)
-                .padding(.horizontal, 6)
-                .padding(.vertical, 4)
+                .minimumScaleFactor(0.45)
+                .padding(.horizontal, 5)
+                .padding(.vertical, 2)
         }
     }
 

@@ -313,7 +313,9 @@ final class PuzzleViewModel: ObservableObject {
         }
     }
 
-    /// Moves `groupID` by `(dRow, dCol)` and cleanly swaps any displaced pieces into the vacated slots.
+    /// Moves `groupID` by `(dRow, dCol)` while keeping ALL merged groups 100% atomic & unbreakable.
+    /// Displaced singleton pieces swap cleanly into vacated slots; if a merged group is displaced,
+    /// it only moves as a complete rigid unit into vacated slots—otherwise the drop snaps back cleanly.
     private func applyGridSwap(groupID: UUID, dRow: Int, dCol: Int) -> Bool {
         let groupIndices = pieces.indices.filter { pieces[$0].groupID == groupID }
         var targetSlots: Set<Int> = []
@@ -328,18 +330,23 @@ final class PuzzleViewModel: ObservableObject {
             vacatedSlots.append(p.slotRow * activeCols + p.slotCol)
         }
 
-        // Find other pieces currently sitting in `targetSlots` that are NOT part of `groupID`
-        let displacedIndices = pieces.indices.filter { idx in
-            pieces[idx].groupID != groupID &&
-            targetSlots.contains(pieces[idx].slotRow * activeCols + pieces[idx].slotCol)
+        // Identify every other group that has at least one piece in `targetSlots`
+        let touchedGroupIDs = Set(
+            pieces
+                .filter { $0.groupID != groupID && targetSlots.contains($0.slotRow * activeCols + $0.slotCol) }
+                .map(\.groupID)
+        )
+
+        // Include ALL members of every touched group so no merged group is ever split!
+        let displacedIndices = pieces.indices.filter { touchedGroupIDs.contains(pieces[$0].groupID) }
+        let openSlots = vacatedSlots.filter { !targetSlots.contains($0) }
+
+        // Case 1: Only singletons are displaced (or 1-to-1 rigid swap matches openSlots)
+        let allDisplacedAreSingletons = touchedGroupIDs.allSatisfy { tid in
+            pieces.filter { $0.groupID == tid }.count == 1
         }
 
-        // Slots freed by `groupID` that aren't also in `targetSlots`
-        let targetSet = targetSlots
-        let openSlots = vacatedSlots.filter { !targetSet.contains($0) }
-
-        if displacedIndices.count == openSlots.count {
-            // Clean 1-to-1 slot swap (handles singletons and matching displacements)
+        if allDisplacedAreSingletons && displacedIndices.count == openSlots.count {
             for idx in groupIndices {
                 pieces[idx].slotRow += dRow
                 pieces[idx].slotCol += dCol
@@ -348,25 +355,38 @@ final class PuzzleViewModel: ObservableObject {
                 pieces[dIdx].slotRow = slotCode / activeCols
                 pieces[dIdx].slotCol = slotCode % activeCols
             }
-            // Note: displaced pieces that moved independently break from any old non-moved group
-            // unless all members of that displaced group moved together.
-            breakSplitGroupsIfNeeded(displacedIndices: displacedIndices)
             return true
         }
 
-        return false
-    }
+        // Case 2: At least one displaced group is a merged multi-piece unit.
+        // Try shifting ALL displaced groups rigidly by (-dRow, -dCol) into the slots vacated by `groupID`.
+        let openSlotSet = Set(openSlots)
+        var displacedTargets: [(idx: Int, newRow: Int, newCol: Int)] = []
 
-    private func breakSplitGroupsIfNeeded(displacedIndices: [Int]) {
         for idx in displacedIndices {
             let p = pieces[idx]
-            let oldGroup = p.groupID
-            // Re-assign a fresh groupID so displaced singletons don't stay falsely linked;
-            // valid adjacent neighbors will immediately re-merge in `mergeMatchingNeighborsInGrid()`.
-            for j in pieces.indices where pieces[j].groupID == oldGroup {
-                pieces[j].groupID = UUID()
-            }
+            let nr = p.slotRow - dRow
+            let nc = p.slotCol - dCol
+            guard nr >= 0, nr < activeRows, nc >= 0, nc < activeCols else { return false }
+            let code = nr * activeCols + nc
+            // Must land inside a slot vacated by `groupID` (and not collide with any uninvolved group)
+            guard openSlotSet.contains(code) else { return false }
+            displacedTargets.append((idx, nr, nc))
         }
+
+        // Verify all displaced pieces map to unique slots
+        let uniqueDisplacedCodes = Set(displacedTargets.map { $0.newRow * activeCols + $0.newCol })
+        guard uniqueDisplacedCodes.count == displacedTargets.count else { return false }
+
+        for idx in groupIndices {
+            pieces[idx].slotRow += dRow
+            pieces[idx].slotCol += dCol
+        }
+        for move in displacedTargets {
+            pieces[move.idx].slotRow = move.newRow
+            pieces[move.idx].slotCol = move.newCol
+        }
+        return true
     }
 
     /// Scans the hidden grid and merges any orthogonal neighbors whose `(slotRow, slotCol)`
