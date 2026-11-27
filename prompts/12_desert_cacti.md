@@ -39,7 +39,7 @@ Classical botanical watercolor painting of Bishop's Cap (Astrophytum ornatum) �
 - **Latince:** *Cylindropuntia versicolor*
 
 ```text
-Classical botanical watercolor painting of Staghorn Cholla (Cylindropuntia versicolor) — slenderjointed stems flush violet in winter cold and bloom in bronze, rose, and ochre, painted in rich expressive watercolor brushwork on a clean, uniform warm textured cream watercolor paper background (#FBF8F1). Balanced vertical 4:5 composition with stems, leaves, and botanical details extending gracefully toward all edges of the frame so puzzle slices have clear visual cues. No text, no signature, no frames, no borders, no deckled paper edges.
+Classical botanical watercolor painting of Staghorn Cholla (Cylindropuntia versicolor) — Slenderjointed stems flush violet in winter cold and bloom in bronze, rose, and ochre, painted in rich expressive watercolor brushwork on a clean, uniform warm textured cream watercolor paper background (#FBF8F1). Balanced vertical 4:5 composition with stems, leaves, and botanical details extending gracefully toward all edges of the frame so puzzle slices have clear visual cues. No text, no signature, no frames, no borders, no deckled paper edges.
 ```
 
 ## 118. Gece Kraliçesi / Night-Blooming Cereus (`queen_of_night.png`)

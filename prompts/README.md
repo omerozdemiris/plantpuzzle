@@ -11,12 +11,6 @@ Bu klasör, **20 kategori × 10 eser = 200** bölümlük katalogda henüz üreti
 
 | Dosya | Kategori (TR / EN) | Eksik Adet |
 | :--- | :--- | :-: |
-| [01_simple_petals.md](./01_simple_petals.md) | Sade Çiçekler / Simple Petals | 4 |
-| [02_spring_bulbs.md](./02_spring_bulbs.md) | Bahar Soğanlıları / Spring Bulbs | 8 |
-| [03_meadow_wildflowers.md](./03_meadow_wildflowers.md) | Çayır Çiçekleri / Meadow Wildflowers | 8 |
-| [04_garden_classics.md](./04_garden_classics.md) | Bahçe Klasikleri / Garden Classics | 8 |
-| [05_culinary_herbs.md](./05_culinary_herbs.md) | Mutfak ve Şifa Otları / Culinary Herbs | 8 |
-| [06_citrus_grove.md](./06_citrus_grove.md) | Narenciye Bahçesi / Citrus Grove | 9 |
 | [07_vineyard_berries.md](./07_vineyard_berries.md) | Bağ ve Orman Meyveleri / Vineyard & Berries | 9 |
 | [08_kitchen_garden.md](./08_kitchen_garden.md) | Bostan Bitkileri / Kitchen Garden | 9 |
 | [09_forest_ferns.md](./09_forest_ferns.md) | Orman Eğreltileri / Forest Ferns | 9 |
@@ -32,4 +26,4 @@ Bu klasör, **20 kategori × 10 eser = 200** bölümlük katalogda henüz üreti
 | [19_exotic_orchids.md](./19_exotic_orchids.md) | Egzotik Orkideler / Exotic Orchids | 9 |
 | [20_rare_botanicals.md](./20_rare_botanicals.md) | Nadir ve Karmaşık Botanik / Rare Botanicals | 9 |
 
-**Toplam Eksik Görsel:** 170 / 200 (Hazır olan: 30)
+**Toplam Eksik Görsel:** 125 / 200 (Hazır olan: 75)
