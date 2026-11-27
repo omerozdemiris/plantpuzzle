@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Settings screen with Haptic Touches, Foreground Sounds, Piece Sounds,
-/// 24h Notifications, Unlock All Arts (250 TL / $15), Restore Purchases, and Game Center.
+/// Settings screen with Haptic Touches, Foreground Sounds, Audio Feedback,
+/// 24h Notifications, App Icon Picker, Unlock All Arts (250 TL / $14.99), Restore Purchases, and Game Center.
 struct SettingsView: View {
     @EnvironmentObject private var progressStore: ProgressStore
     @EnvironmentObject private var audioEngine: StringChordEngine
@@ -12,8 +12,29 @@ struct SettingsView: View {
     @EnvironmentObject private var gameCenter: GameCenterService
 
     let onDismiss: () -> Void
+    @State private var showAppIconPicker = false
 
     var body: some View {
+        ZStack {
+            if showAppIconPicker {
+                AppIconPickerView {
+                    withAnimation(.easeInOut(duration: 0.28)) {
+                        showAppIconPicker = false
+                    }
+                }
+                .transition(.opacity)
+            } else {
+                settingsContent
+                    .transition(.opacity)
+            }
+        }
+        .navigationBarBackButtonHidden(true)
+        .onAppear {
+            notificationManager.currentLanguage = progressStore.language
+        }
+    }
+
+    private var settingsContent: some View {
         VStack(spacing: 0) {
             header
 
@@ -70,9 +91,31 @@ struct SettingsView: View {
                         }
 
                         BatonelaHairline(thickness: 1)
+
+                        // App Icon Selector Row
+                        Button {
+                            withAnimation(.easeInOut(duration: 0.28)) {
+                                showAppIconPicker = true
+                            }
+                        } label: {
+                            settingsRow {
+                                Text(progressStore.localized("app_icon_row"))
+                                    .font(BatonelaTypography.body)
+                                    .foregroundStyle(BatonelaTheme.ink)
+                                Spacer()
+                                currentIconMiniPreview
+                                Image(systemName: "chevron.right")
+                                    .font(.system(size: 13, weight: .regular))
+                                    .foregroundStyle(BatonelaTheme.inkSoft)
+                                    .padding(.leading, 6)
+                            }
+                        }
+                        .buttonStyle(.plain)
+
+                        BatonelaHairline(thickness: 1)
                     }
 
-                    // 2. Unlock All Arts Plaque (250 TL / $15)
+                    // 2. Unlock All Arts Plaque (250 TL / $14.99)
                     unlockAllPlaque
 
                     // 3. Auxiliary Actions (Restore & Game Center)
@@ -125,10 +168,33 @@ struct SettingsView: View {
         .background {
             PaperBackgroundView()
         }
-        .navigationBarBackButtonHidden(true)
-        .onAppear {
-            notificationManager.currentLanguage = progressStore.language
+    }
+
+    @ViewBuilder
+    private var currentIconMiniPreview: some View {
+        let alt = UIApplication.shared.alternateIconName
+        let artName = alt?.replacingOccurrences(of: "Icon_", with: "")
+        Group {
+            if let artName, let img = ArtworkLoader.image(named: artName) {
+                Image(uiImage: img)
+                    .resizable()
+                    .scaledToFill()
+            } else {
+                ZStack {
+                    BatonelaTheme.splashCream
+                    Image("SplashFlower")
+                        .resizable()
+                        .scaledToFit()
+                        .padding(3)
+                }
+            }
         }
+        .frame(width: 28, height: 28)
+        .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 6, style: .continuous)
+                .strokeBorder(BatonelaTheme.hairline, lineWidth: 0.75)
+        )
     }
 
     private var unlockAllPlaque: some View {

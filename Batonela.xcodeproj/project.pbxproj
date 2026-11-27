@@ -35,6 +35,7 @@
 		DE6A556884D7197143076F93 /* PuzzleGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C9C2A6C5E144E5C15F185CA /* PuzzleGameView.swift */; };
 		E60224C58651F9BCCE89231C /* ProgressStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 242EA1338870A698A7947E66 /* ProgressStore.swift */; };
 		F89FAA42F5D630AF0394803E /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8345904186E386C149883E0C /* SplashView.swift */; };
+		FF39CB6A7D8F918F39BA56A4 /* AppIconPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CE8F16E625FCB00303EF690 /* AppIconPickerView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -45,12 +46,13 @@
 		2F52866972A843AC04584F22 /* Artworks */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Artworks; path = Batonela/Resources/Artworks; sourceTree = SOURCE_ROOT; };
 		3977FE86A6EEE7443D479965 /* BatonelaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatonelaApp.swift; sourceTree = "<group>"; };
 		43096F4CB8247D1D23D18AEC /* MainMenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainMenuView.swift; sourceTree = "<group>"; };
-		46B4F4D3AEDBC859F9CE9E1E /* Batonela.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Batonela.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		46B4F4D3AEDBC859F9CE9E1E /* Batonela.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Batonela.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		47BB885B01EE24E02825883C /* PuzzlePieceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzlePieceView.swift; sourceTree = "<group>"; };
-		50CEB0DC0786DFEE507F820F /* Batonela.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Batonela.storekit; sourceTree = "<group>"; };
+		50CEB0DC0786DFEE507F820F /* Batonela.storekit */ = {isa = PBXFileReference; path = Batonela.storekit; sourceTree = "<group>"; };
 		5B5D2E2C9E9E641A4BB1B679 /* FlowerCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowerCatalog.swift; sourceTree = "<group>"; };
 		662527113A49DCA18C94D4B3 /* MagazinePageCurlView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagazinePageCurlView.swift; sourceTree = "<group>"; };
 		6D198D99EC89D17C839A84B0 /* StoreKitManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreKitManager.swift; sourceTree = "<group>"; };
+		7CE8F16E625FCB00303EF690 /* AppIconPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIconPickerView.swift; sourceTree = "<group>"; };
 		8345904186E386C149883E0C /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
 		8A72AD2F040906DFDD53A6F4 /* StringChordEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StringChordEngine.swift; sourceTree = "<group>"; };
 		8C9C2A6C5E144E5C15F185CA /* PuzzleGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzleGameView.swift; sourceTree = "<group>"; };
@@ -63,7 +65,7 @@
 		C9D87C755E8F2D4322F4534D /* CollectionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionsView.swift; sourceTree = "<group>"; };
 		CB06DDA6661CA5F33BA2F237 /* BotanicalCatalog.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = BotanicalCatalog.json; sourceTree = "<group>"; };
 		CF4A573DD67E61D1B4A4EC50 /* ForegroundAudioLooper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForegroundAudioLooper.swift; sourceTree = "<group>"; };
-		D487DC6D2A6E85F4024732D8 /* BatonelaStrings.sf2 */ = {isa = PBXFileReference; lastKnownFileType = file; path = BatonelaStrings.sf2; sourceTree = "<group>"; };
+		D487DC6D2A6E85F4024732D8 /* BatonelaStrings.sf2 */ = {isa = PBXFileReference; path = BatonelaStrings.sf2; sourceTree = "<group>"; };
 		D5AE1D637E767104C7ED6100 /* PuzzleViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzleViewModel.swift; sourceTree = "<group>"; };
 		D71C1AA12B87602BECBE6FB8 /* foreground.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = foreground.wav; sourceTree = "<group>"; };
 		E019B9BD447645713D6EE0C0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -191,6 +193,7 @@
 		D7FEF2A91CF0E6D2A885749F /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				7CE8F16E625FCB00303EF690 /* AppIconPickerView.swift */,
 				BDFBD84322202242650365F2 /* ArtworkLoader.swift */,
 				A7588B36F0F0283CFD437012 /* BatonelaDesignSystem.swift */,
 				C9D87C755E8F2D4322F4534D /* CollectionsView.swift */,
@@ -235,6 +238,8 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
 			};
 			buildConfigurationList = C6DD2BF68D19360AAC640B2C /* Build configuration list for PBXProject "Batonela" */;
 			developmentRegion = en;
@@ -278,6 +283,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FF39CB6A7D8F918F39BA56A4 /* AppIconPickerView.swift in Sources */,
 				A4E983501E383371A9A2DFEA /* ArtworkLoader.swift in Sources */,
 				2174095428D2FD0EF541126F /* BatonelaApp.swift in Sources */,
 				5878649F5B0711480FC8D51F /* BatonelaDesignSystem.swift in Sources */,
@@ -428,11 +434,11 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = Batonela/Batonela.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_LANGUAGE = en;
-				DEVELOPMENT_TEAM = 5AT87DN9YR;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Batonela/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Batonela;
@@ -459,11 +465,11 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = Batonela/Batonela.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_LANGUAGE = en;
-				DEVELOPMENT_TEAM = 5AT87DN9YR;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Batonela/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Batonela;
