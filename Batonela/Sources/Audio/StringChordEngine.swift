@@ -62,7 +62,8 @@ final class StringChordEngine: ObservableObject {
         reverb.loadFactoryPreset(.mediumHall)
         reverb.wetDryMix = 24
 
-        sampler.overallGain = 0.0
+        // ~30% softer overall output (-3.1 dB) for a gentle, unobtrusive chamber feel
+        sampler.overallGain = -3.1
 
         engine.attach(sampler)
         engine.attach(warmthEQ)
@@ -118,8 +119,8 @@ final class StringChordEngine: ObservableObject {
         let intervals: [UInt8] = useMaj7 ? [0, 4, 7, 11] : [0, 4, 7, 12]
         let notes = intervals.map { root + $0 }
         // Expressive touch-sensitive crescendo across the broken chord
-        let velocities: [UInt8] = [56, 70, 84, 94]
-        scheduleArpeggio(notes: notes, velocities: velocities, staggerMs: 42, holdMs: 380)
+        let velocities: [UInt8] = [50, 62, 74, 84]
+        scheduleArpeggio(notes: notes, velocities: velocities, staggerMs: 45, holdMs: 880)
     }
 
     /// Plays a brief, delicate Minor / Maj7b5 broken chord on wrong placement.
@@ -131,8 +132,8 @@ final class StringChordEngine: ObservableObject {
         let useMaj7b5 = Bool.random()
         let intervals: [UInt8] = useMaj7b5 ? [0, 4, 6, 11] : [0, 3, 7, 10]
         let notes = intervals.map { root + $0 }
-        let velocities: [UInt8] = [48, 56, 62, 54]
-        scheduleArpeggio(notes: notes, velocities: velocities, staggerMs: 52, holdMs: 320)
+        let velocities: [UInt8] = [42, 50, 56, 48]
+        scheduleArpeggio(notes: notes, velocities: velocities, staggerMs: 55, holdMs: 820)
     }
 
     /// Plays a single warm, luminous resolution chord (Fmaj9) with soft fade-in touch upon level completion.
@@ -142,8 +143,8 @@ final class StringChordEngine: ObservableObject {
 
         // Single warm Cmaj9 / Fmaj9-style symphonic chord
         let notes: [UInt8] = [48, 55, 60, 64, 67, 71]
-        let velocities: [UInt8] = [58, 68, 78, 86, 94, 98]
-        scheduleArpeggio(notes: notes, velocities: velocities, staggerMs: 50, holdMs: 850)
+        let velocities: [UInt8] = [52, 60, 68, 76, 82, 88]
+        scheduleArpeggio(notes: notes, velocities: velocities, staggerMs: 52, holdMs: 1350)
     }
 
     private func scheduleArpeggio(
