@@ -11,7 +11,6 @@ Bu klasör, **20 kategori × 10 eser = 200** bölümlük katalogda henüz üreti
 
 | Dosya | Kategori (TR / EN) | Eksik Adet |
 | :--- | :--- | :-: |
-| [08_kitchen_garden.md](./08_kitchen_garden.md) | Bostan Bitkileri / Kitchen Garden | 4 |
 | [09_forest_ferns.md](./09_forest_ferns.md) | Orman Eğreltileri / Forest Ferns | 9 |
 | [10_alpine_flora.md](./10_alpine_flora.md) | Dağ ve Yayla Bitkileri / Alpine Flora | 10 |
 | [11_succulent_rosettes.md](./11_succulent_rosettes.md) | Sukulent Rozetleri / Succulent Rosettes | 9 |
@@ -25,4 +24,4 @@ Bu klasör, **20 kategori × 10 eser = 200** bölümlük katalogda henüz üreti
 | [19_exotic_orchids.md](./19_exotic_orchids.md) | Egzotik Orkideler / Exotic Orchids | 9 |
 | [20_rare_botanicals.md](./20_rare_botanicals.md) | Nadir ve Karmaşık Botanik / Rare Botanicals | 9 |
 
-**Toplam Eksik Görsel:** 111 / 200 (Hazır olan: 89)
+**Toplam Eksik Görsel:** 107 / 200 (Hazır olan: 93)
