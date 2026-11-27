@@ -2,8 +2,10 @@ import SwiftUI
 import UIKit
 
 /// Hardware-accelerated realistic 3D paper-curl magazine (`UIPageViewController(transitionStyle: .pageCurl)`).
-/// Supports interactive curling in both directions (including left-to-right swipe to return to the previous page)
-/// and displays a subtle 1.6s top-right corner curl hint 1 second after opening.
+/// Hardened against rapid back-and-forth curl crashes by:
+/// 1. Tracking `isTransitioning` via `UIPageViewControllerDelegate` so `setViewControllers` never collides with an active curl.
+/// 2. Coordinating the custom right-swipe recognizer so it yields whenever `UIPageViewController`'s native curl gesture is active.
+/// 3. Caching `IndexedPageHostingController` instances for the open album so rapid flips reuse views cleanly.
 struct MagazinePageCurlView: UIViewControllerRepresentable {
     let group: FlowerGroup
     let initialPageIndex: Int
@@ -32,13 +34,13 @@ struct MagazinePageCurlView: UIViewControllerRepresentable {
         let firstVC = context.coordinator.pageController(at: clampedIndex, showCurlHint: true)
         pageVC.setViewControllers([firstVC], direction: .forward, animated: false)
 
-        // Add explicit left-to-right swipe support so returning to the previous page feels effortless anywhere on the page
         let rightSwipe = UISwipeGestureRecognizer(
             target: context.coordinator,
             action: #selector(Coordinator.handleSwipeToPrevious(_:))
         )
         rightSwipe.direction = .right
         rightSwipe.cancelsTouchesInView = false
+        rightSwipe.delegate = context.coordinator
         pageVC.view.addGestureRecognizer(rightSwipe)
 
         context.coordinator.pageVC = pageVC
@@ -49,15 +51,20 @@ struct MagazinePageCurlView: UIViewControllerRepresentable {
         context.coordinator.parent = self
     }
 
-    final class Coordinator: NSObject, UIPageViewControllerDataSource, UIPageViewControllerDelegate {
+    final class Coordinator: NSObject, UIPageViewControllerDataSource, UIPageViewControllerDelegate, UIGestureRecognizerDelegate {
         var parent: MagazinePageCurlView
         weak var pageVC: UIPageViewController?
+        private var isTransitioning = false
+        private var cachedPages: [Int: IndexedPageHostingController] = [:]
 
         init(_ parent: MagazinePageCurlView) {
             self.parent = parent
         }
 
-        func pageController(at index: Int, showCurlHint: Bool = false) -> UIHostingController<MagazineSpecimenPage> {
+        func pageController(at index: Int, showCurlHint: Bool = false) -> IndexedPageHostingController {
+            if let existing = cachedPages[index] {
+                return existing
+            }
             let level = parent.group.levels[index]
             let view = MagazineSpecimenPage(
                 group: parent.group,
@@ -77,18 +84,52 @@ struct MagazinePageCurlView: UIViewControllerRepresentable {
             )
             let host = IndexedPageHostingController(rootView: view, pageIndex: index)
             host.view.backgroundColor = UIColor(BatonelaTheme.paper)
+            cachedPages[index] = host
             return host
         }
 
+        // MARK: - UIGestureRecognizerDelegate
+
+        func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer) -> Bool {
+            // Do not fire custom right-swipe simultaneously with UIPageViewController's native pan curl
+            return false
+        }
+
+        func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldRequireFailureOf otherGestureRecognizer: UIGestureRecognizer) -> Bool {
+            // Yield to UIPageViewController's built-in pan/curl recognizer if it already claimed the drag
+            return otherGestureRecognizer is UIPanGestureRecognizer
+        }
+
         @objc func handleSwipeToPrevious(_ gesture: UISwipeGestureRecognizer) {
-            guard let pageVC,
+            guard !isTransitioning,
+                  let pageVC,
                   let current = pageVC.viewControllers?.first as? IndexedPageHostingController,
                   current.pageIndex > 0 else {
                 return
             }
+            isTransitioning = true
             let prevVC = pageController(at: current.pageIndex - 1)
-            pageVC.setViewControllers([prevVC], direction: .reverse, animated: true)
+            pageVC.setViewControllers([prevVC], direction: .reverse, animated: true) { [weak self] _ in
+                self?.isTransitioning = false
+            }
         }
+
+        // MARK: - UIPageViewControllerDelegate
+
+        func pageViewController(_ pageViewController: UIPageViewController, willTransitionTo pendingViewControllers: [UIViewController]) {
+            isTransitioning = true
+        }
+
+        func pageViewController(
+            _ pageViewController: UIPageViewController,
+            didFinishAnimating finished: Bool,
+            previousViewControllers: [UIViewController],
+            transitionCompleted completed: Bool
+        ) {
+            isTransitioning = false
+        }
+
+        // MARK: - UIPageViewControllerDataSource
 
         func pageViewController(
             _ pageViewController: UIPageViewController,
@@ -114,7 +155,7 @@ struct MagazinePageCurlView: UIViewControllerRepresentable {
     }
 }
 
-private final class IndexedPageHostingController: UIHostingController<MagazineSpecimenPage> {
+final class IndexedPageHostingController: UIHostingController<MagazineSpecimenPage> {
     let pageIndex: Int
 
     init(rootView: MagazineSpecimenPage, pageIndex: Int) {
@@ -308,7 +349,6 @@ struct MagazineSpecimenPage: View {
                 .padding(.bottom, 16)
             }
 
-            // Realistic Top-Right Corner Page-Peel Hint (appears 1s after opening, lasts ~1.6s)
             if curlProgress > 0.005 {
                 TopRightCornerCurlOverlay(progress: curlProgress)
                     .allowsHitTesting(false)
@@ -316,7 +356,7 @@ struct MagazineSpecimenPage: View {
         }
         .task {
             guard showInitialCurlHint else { return }
-            try? await Task.sleep(nanoseconds: 1_000_000_000) // Wait 1s after opening
+            try? await Task.sleep(nanoseconds: 1_000_000_000)
             guard !Task.isCancelled else { return }
             withAnimation(.easeInOut(duration: 0.75)) {
                 curlProgress = 1.0
@@ -330,7 +370,6 @@ struct MagazineSpecimenPage: View {
     }
 }
 
-/// Renders a realistic curled top-right paper corner with soft shadow & underside paper sheen.
 private struct TopRightCornerCurlOverlay: View {
     let progress: CGFloat
 
@@ -338,7 +377,6 @@ private struct TopRightCornerCurlOverlay: View {
         let foldSize = 54.0 * progress
 
         ZStack(alignment: .topTrailing) {
-            // Revealed underlying next-page shadow triangle
             Path { path in
                 path.move(to: CGPoint(x: 80 - foldSize, y: 0))
                 path.addLine(to: CGPoint(x: 80, y: 0))
@@ -353,7 +391,6 @@ private struct TopRightCornerCurlOverlay: View {
                 )
             )
 
-            // Curled-back paper flap
             Path { path in
                 path.move(to: CGPoint(x: 80 - foldSize, y: 0))
                 path.addLine(to: CGPoint(x: 80, y: foldSize))
