@@ -53,16 +53,16 @@ final class StringChordEngine: ObservableObject {
         lowWarmth.gain = 3.0
         lowWarmth.bypass = false
 
-        // Band 1: Smooth acoustic air rolloff above 2400 Hz so strings stay warm & organic
+        // Band 1: Gentle acoustic air preservation up to 5500 Hz for natural classical strings
         let highDamp = warmthEQ.bands[1]
         highDamp.filterType = .lowPass
-        highDamp.frequency = 2400
+        highDamp.frequency = 5500
         highDamp.bypass = false
 
         reverb.loadFactoryPreset(.mediumHall)
-        reverb.wetDryMix = 30
+        reverb.wetDryMix = 26
 
-        sampler.overallGain = 7.5
+        sampler.overallGain = 0.0
 
         engine.attach(sampler)
         engine.attach(warmthEQ)
