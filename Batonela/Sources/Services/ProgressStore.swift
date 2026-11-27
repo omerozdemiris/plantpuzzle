@@ -14,11 +14,17 @@ final class ProgressStore: ObservableObject {
             UserDefaults.standard.set(difficulty.rawValue, forKey: difficultyKey)
         }
     }
+    @Published var hasCompletedOnboarding: Bool = false {
+        didSet {
+            UserDefaults.standard.set(hasCompletedOnboarding, forKey: onboardingKey)
+        }
+    }
 
     private let completedKey = "batonela.completedLevels"
     private let bestMovesKey = "batonela.bestMoves"
     private let languageKey = "batonela.language"
     private let difficultyKey = "batonela.difficulty"
+    private let onboardingKey = "batonela.hasCompletedOnboarding"
 
     init() {
         if let savedLang = UserDefaults.standard.string(forKey: languageKey),
@@ -35,6 +41,7 @@ final class ProgressStore: ObservableObject {
         if let savedMoves = UserDefaults.standard.dictionary(forKey: bestMovesKey) as? [String: Int] {
             bestMovesByLevel = savedMoves
         }
+        hasCompletedOnboarding = UserDefaults.standard.bool(forKey: onboardingKey)
     }
 
     func markCompleted(level: FlowerLevel, moves: Int) {

@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// Infinite-loop 3D Album Carousel + Modal Magazine Book opener (`CollectionsView`).
-/// Tapping the centered album smoothly lifts it forward into a front-facing modal magazine with real 3D page-curl!
+/// Rock-solid 3D Book Shelf Carousel (`ScrollView(.horizontal)` + `.scrollTargetBehavior(.viewAligned)` + `.visualEffect`)
+/// where 3D hardcover botanical albums stand vertically side by side.
+/// Tapping the centered book lifts it forward out of the shelf into a front-facing Page-Curl Magazine modal.
 struct CollectionsView: View {
     @EnvironmentObject private var progressStore: ProgressStore
     @EnvironmentObject private var storeKit: StoreKitManager
@@ -10,9 +11,7 @@ struct CollectionsView: View {
     let onSelectLevel: (FlowerLevel) -> Void
     let onBackToMenu: () -> Void
 
-    @State private var continuousIndex: Double = 0
-    @State private var dragStartIndex: Double = 0
-    @State private var isDragging = false
+    @State private var centeredGroupID: String?
     @State private var openedGroup: FlowerGroup?
 
     private var groups: [FlowerGroup] { FlowerCatalog.groups }
@@ -25,7 +24,7 @@ struct CollectionsView: View {
                 BatonelaHairline(thickness: 1)
 
                 GeometryReader { geo in
-                    carouselStage(in: geo.size)
+                    shelfStage(in: geo.size)
                 }
             }
             .background {
@@ -33,7 +32,7 @@ struct CollectionsView: View {
             }
             .blur(radius: openedGroup != nil ? 2.5 : 0)
             .scaleEffect(openedGroup != nil ? 0.96 : 1.0)
-            .animation(.easeInOut(duration: 0.32), value: openedGroup != nil)
+            .animation(.easeInOut(duration: 0.30), value: openedGroup != nil)
 
             // Front-facing Modal Magazine Book with real Paper-Curl
             if let group = openedGroup {
@@ -75,7 +74,6 @@ struct CollectionsView: View {
                         RoundedRectangle(cornerRadius: BatonelaTheme.cornerRadius)
                             .strokeBorder(BatonelaTheme.ink.opacity(0.35), lineWidth: 1)
                     )
-                    // Subtle left book-spine shadow
                     .overlay(alignment: .leading) {
                         LinearGradient(
                             colors: [Color.black.opacity(0.14), .clear],
@@ -85,17 +83,19 @@ struct CollectionsView: View {
                         .frame(width: 14)
                         .allowsHitTesting(false)
                     }
-                    .shadow(color: Color.black.opacity(0.20), radius: 18, x: 0, y: 10)
+                    .shadow(color: Color.black.opacity(0.22), radius: 20, x: 0, y: 12)
                     .position(x: geo.size.width / 2, y: geo.size.height / 2)
                 }
                 .transition(.scale(scale: 0.72).combined(with: .opacity))
             }
         }
         .onAppear {
-            // Focus carousel on the user's current active album
-            if let active = progressStore.currentContinueLevel(purchasedProductIDs: storeKit.purchasedProductIDs),
-               let idx = groups.firstIndex(where: { $0.id == active.groupID }) {
-                continuousIndex = Double(idx)
+            if centeredGroupID == nil {
+                if let active = progressStore.currentContinueLevel(purchasedProductIDs: storeKit.purchasedProductIDs) {
+                    centeredGroupID = active.groupID
+                } else {
+                    centeredGroupID = groups.first?.id
+                }
             }
         }
     }
@@ -130,88 +130,71 @@ struct CollectionsView: View {
         .padding(.vertical, 10)
     }
 
-    // MARK: - Infinite 3D Loop Carousel
+    // MARK: - Native 3D Vertical Book Shelf
 
-    private func carouselStage(in size: CGSize) -> some View {
+    private func shelfStage(in size: CGSize) -> some View {
         let isLandscape = size.width > size.height
         let cardW = isLandscape
-            ? min(size.height * 0.62 * (4.0 / 5.0), 250)
-            : min(size.width * 0.62, size.height * 0.56 * (4.0 / 5.0), 290)
+            ? min(size.height * 0.58 * (4.0 / 5.0), 230)
+            : min(size.width * 0.56, size.height * 0.54 * (4.0 / 5.0), 270)
         let cardH = cardW * (5.0 / 4.0)
-        let spacing = cardW * 0.74
-        let count = groups.count
+        let sideMargin = max(24, (size.width - cardW) / 2)
 
-        let activeWrappedIndex: Int = {
-            guard count > 0 else { return 0 }
-            let rounded = Int(round(continuousIndex))
-            return ((rounded % count) + count) % count
-        }()
+        let activeGroup = groups.first(where: { $0.id == centeredGroupID }) ?? groups.first
 
-        return VStack(spacing: 18) {
+        return VStack(spacing: 16) {
             Spacer(minLength: 8)
 
-            ZStack {
-                ForEach(Array(groups.enumerated()), id: \.element.id) { index, group in
-                    let delta = wrappedDelta(for: index, center: continuousIndex, count: count)
-                    if abs(delta) <= 3.2 {
-                        let absD = abs(delta)
-                        let scale = max(0.68, 1.0 - absD * 0.14)
-                        let angle = max(-42.0, min(42.0, -delta * 24.0))
-                        let xOffset = delta * spacing
-                        let opacity = max(0.0, 1.0 - absD * 0.24)
-                        let zOrder = 100.0 - absD * 10.0
+            ScrollViewReader { proxy in
+                ScrollView(.horizontal, showsIndicators: false) {
+                    LazyHStack(spacing: 22) {
+                        ForEach(groups) { group in
+                            let isCentered = (centeredGroupID == group.id)
+                            albumBookCover(group: group, isCentered: isCentered)
+                                .frame(width: cardW, height: cardH)
+                                .id(group.id)
+                                .visualEffect { content, geometry in
+                                    let frame = geometry.frame(in: .scrollView(axis: .horizontal))
+                                    let scrollCenter = size.width / 2
+                                    let distance = frame.midX - scrollCenter
+                                    let normalized = max(-1.5, min(1.5, distance / max(1, cardW + 22)))
+                                    let absN = abs(normalized)
 
-                        albumBookCover(group: group, isCentered: absD < 0.25)
-                            .frame(width: cardW, height: cardH)
-                            .scaleEffect(scale)
-                            .rotation3DEffect(
-                                .degrees(angle),
-                                axis: (x: 0, y: 1, z: 0),
-                                perspective: 0.45
-                            )
-                            .offset(x: xOffset)
-                            .opacity(opacity)
-                            .zIndex(zOrder)
-                            .onTapGesture {
-                                if absD < 0.3 {
-                                    openModal(for: group)
-                                } else {
-                                    withAnimation(.spring(response: 0.42, dampingFraction: 0.84)) {
-                                        continuousIndex += delta
+                                    return content
+                                        .scaleEffect(max(0.78, 1.0 - absN * 0.14))
+                                        .rotation3DEffect(
+                                            .degrees(Double(-normalized * 26.0)),
+                                            axis: (x: 0, y: 1, z: 0),
+                                            perspective: 0.45
+                                        )
+                                        .opacity(max(0.42, 1.0 - absN * 0.28))
+                                }
+                                .onTapGesture {
+                                    if isCentered {
+                                        openModal(for: group)
+                                    } else {
+                                        withAnimation(.easeInOut(duration: 0.36)) {
+                                            centeredGroupID = group.id
+                                            proxy.scrollTo(group.id, anchor: .center)
+                                        }
                                     }
                                 }
-                            }
+                        }
+                    }
+                    .scrollTargetLayout()
+                    .padding(.vertical, 24)
+                }
+                .contentMargins(.horizontal, sideMargin, for: .scrollContent)
+                .scrollTargetBehavior(.viewAligned)
+                .scrollPosition(id: $centeredGroupID)
+                .onAppear {
+                    if let target = centeredGroupID {
+                        proxy.scrollTo(target, anchor: .center)
                     }
                 }
             }
-            .frame(maxWidth: .infinity)
-            .frame(height: cardH + 24)
-            .contentShape(Rectangle())
-            .gesture(
-                DragGesture(minimumDistance: 6)
-                    .onChanged { value in
-                        if !isDragging {
-                            isDragging = true
-                            dragStartIndex = continuousIndex
-                        }
-                        let step = Double(value.translation.width / max(120, spacing))
-                        continuousIndex = dragStartIndex - step
-                    }
-                    .onEnded { value in
-                        isDragging = false
-                        let predictedStep = Double(value.predictedEndTranslation.width / max(120, spacing))
-                        let target = round(dragStartIndex - predictedStep)
-                        // Limit fling jump to +/- 2 albums for smooth control
-                        let clampedTarget = max(round(continuousIndex) - 2, min(round(continuousIndex) + 2, target))
-                        withAnimation(.spring(response: 0.42, dampingFraction: 0.84)) {
-                            continuousIndex = clampedTarget
-                        }
-                    }
-            )
 
-            // Active album caption + Open hint
-            if count > 0 {
-                let activeGroup = groups[activeWrappedIndex]
+            if let activeGroup {
                 VStack(spacing: 6) {
                     Text(activeGroup.subtitle(for: progressStore.language))
                         .font(BatonelaTypography.body)
@@ -261,15 +244,14 @@ struct CollectionsView: View {
             // Book spine edge on left
             HStack(spacing: 0) {
                 LinearGradient(
-                    colors: [Color.black.opacity(0.18), Color.white.opacity(0.12), .clear],
+                    colors: [Color.black.opacity(0.20), Color.white.opacity(0.14), .clear],
                     startPoint: .leading,
                     endPoint: .trailing
                 )
-                .frame(width: 10)
+                .frame(width: 11)
                 Spacer()
             }
 
-            // Museum cover plaque inside framed album
             VStack {
                 HStack {
                     Text(String(format: "%02d", group.order + 1))
@@ -339,16 +321,6 @@ struct CollectionsView: View {
     }
 
     // MARK: - Helpers
-
-    private func wrappedDelta(for index: Int, center: Double, count: Int) -> Double {
-        guard count > 0 else { return 0 }
-        let n = Double(count)
-        var d = Double(index) - center
-        d = d.truncatingRemainder(dividingBy: n)
-        if d > n / 2 { d -= n }
-        if d < -n / 2 { d += n }
-        return d
-    }
 
     private func initialPageIndex(for group: FlowerGroup) -> Int {
         if let firstIncomplete = group.levels.firstIndex(where: { !progressStore.completedLevelIDs.contains($0.id) }) {

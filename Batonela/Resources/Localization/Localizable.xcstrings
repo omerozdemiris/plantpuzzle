@@ -22,12 +22,12 @@
         }
       }
     },
-    "%@ × %@": {
+    "%@ × %@ · %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "new",
-            "value": "%1$@ × %2$@"
+            "value": "%1$@ × %2$@ · %3$@"
           }
         }
       }
@@ -45,6 +45,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seçili"
+          }
+        }
+      }
+    },
+    "albums_title": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Albums"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Albümler"
           }
         }
       }
@@ -373,6 +390,23 @@
         }
       }
     },
+    "magazine_swipe_hint": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Curl page to browse"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sayfayı çevirmek için sürükleyin"
+          }
+        }
+      }
+    },
     "menu_continue": {
       "extractionState": "stale",
       "localizations": {
@@ -437,6 +471,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bildirimler"
+          }
+        }
+      }
+    },
+    "open_album_action": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Album"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Albümü Aç"
           }
         }
       }
@@ -577,50 +628,34 @@
         }
       }
     },
-    "albums_title": {
+    "onboarding_difficulty_title": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Albums"
+            "value": "Choose Your Difficulty"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Albümler"
+            "value": "Seviyeni Seç"
           }
         }
       }
     },
-    "open_album_action": {
+    "onboarding_continue_menu": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Album"
+            "value": "Continue to Menu"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Albümü Aç"
-          }
-        }
-      }
-    },
-    "magazine_swipe_hint": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Curl page to browse"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sayfayı çevirmek için sürükleyin"
+            "value": "Ana Menüye Geç"
           }
         }
       }

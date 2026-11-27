@@ -3,14 +3,15 @@ import SwiftUI
 enum AppRoute: Equatable {
     case menu
     case albums
-    case playing(FlowerLevel, returnToAlbums: Bool)
+    case playing(FlowerLevel, isOnboarding: Bool)
+    case onboardingDifficulty
     case difficulty
     case language
     case settings
 }
 
 /// Root navigation container & Artistic Botanical Main Menu.
-/// Pressing "Play" opens the 3D Loop Album Carousel + Page-Curl Magazine gallery.
+/// On very first launch, asks the player to choose a difficulty, plays Level 1, then transitions to Main Menu.
 struct MainMenuView: View {
     @EnvironmentObject private var progressStore: ProgressStore
     @EnvironmentObject private var audioEngine: StringChordEngine
@@ -19,6 +20,7 @@ struct MainMenuView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @State private var route: AppRoute = .menu
+    @State private var didCheckOnboarding = false
 
     var body: some View {
         ZStack {
@@ -30,7 +32,7 @@ struct MainMenuView: View {
             case .albums:
                 CollectionsView(
                     onSelectLevel: { level in
-                        navigate(to: .playing(level, returnToAlbums: true), duration: 0.42)
+                        navigate(to: .playing(level, isOnboarding: false), duration: 0.42)
                     },
                     onBackToMenu: {
                         navigate(to: .menu)
@@ -38,27 +40,52 @@ struct MainMenuView: View {
                 )
                 .transition(.opacity)
 
-            case .playing(let level, _):
+            case .playing(let level, let isOnboarding):
                 PuzzleGameView(
                     level: level,
                     difficulty: progressStore.difficulty,
+                    isOnboardingFirstLevel: isOnboarding,
                     audioEngine: audioEngine,
                     hapticManager: hapticManager,
                     onSelectNextLevel: { next in
-                        navigate(to: .playing(next, returnToAlbums: true))
+                        navigate(to: .playing(next, isOnboarding: false))
                     },
                     onDismiss: {
-                        navigate(to: .albums)
+                        if isOnboarding {
+                            progressStore.hasCompletedOnboarding = true
+                            navigate(to: .menu)
+                        } else {
+                            navigate(to: .albums)
+                        }
                     }
                 )
                 .id("\(level.id)-\(progressStore.difficulty.rawValue)")
                 .transition(.opacity)
 
+            case .onboardingDifficulty:
+                DifficultyView(
+                    isOnboarding: true,
+                    onConfirmAndPlay: { firstLevel in
+                        if let firstLevel {
+                            navigate(to: .playing(firstLevel, isOnboarding: true), duration: 0.42)
+                        } else {
+                            progressStore.hasCompletedOnboarding = true
+                            navigate(to: .menu)
+                        }
+                    },
+                    onDismiss: {
+                        progressStore.hasCompletedOnboarding = true
+                        navigate(to: .menu)
+                    }
+                )
+                .transition(.opacity)
+
             case .difficulty:
                 DifficultyView(
+                    isOnboarding: false,
                     onConfirmAndPlay: { targetLevel in
                         if let targetLevel {
-                            navigate(to: .playing(targetLevel, returnToAlbums: true), duration: 0.42)
+                            navigate(to: .playing(targetLevel, isOnboarding: false), duration: 0.42)
                         } else {
                             navigate(to: .menu)
                         }
@@ -84,6 +111,13 @@ struct MainMenuView: View {
         }
         .background {
             PaperBackgroundView()
+        }
+        .onAppear {
+            guard !didCheckOnboarding else { return }
+            didCheckOnboarding = true
+            if !progressStore.hasCompletedOnboarding && !FlowerCatalog.allLevels.isEmpty {
+                route = .onboardingDifficulty
+            }
         }
     }
 

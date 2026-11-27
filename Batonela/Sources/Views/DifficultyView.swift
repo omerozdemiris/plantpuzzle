@@ -6,6 +6,7 @@ struct DifficultyView: View {
     @EnvironmentObject private var progressStore: ProgressStore
     @EnvironmentObject private var storeKit: StoreKitManager
 
+    var isOnboarding: Bool = false
     let onConfirmAndPlay: (FlowerLevel?) -> Void
     let onDismiss: () -> Void
 
@@ -44,17 +45,19 @@ struct DifficultyView: View {
 
     private var header: some View {
         HStack {
-            Button(action: onDismiss) {
-                Image(systemName: "arrow.left")
-                    .font(.system(size: 17, weight: .regular))
-                    .foregroundStyle(BatonelaTheme.ink)
-                    .frame(width: 44, height: 44, alignment: .leading)
-                    .contentShape(Rectangle())
+            if !isOnboarding {
+                Button(action: onDismiss) {
+                    Image(systemName: "arrow.left")
+                        .font(.system(size: 17, weight: .regular))
+                        .foregroundStyle(BatonelaTheme.ink)
+                        .frame(width: 44, height: 44, alignment: .leading)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(progressStore.localized("back_button"))
             }
-            .buttonStyle(.plain)
-            .accessibilityLabel(progressStore.localized("back_button"))
 
-            Text(progressStore.localized("difficulty_title"))
+            Text(progressStore.localized(isOnboarding ? "onboarding_difficulty_title" : "difficulty_title"))
                 .font(BatonelaTypography.screenTitle)
                 .foregroundStyle(BatonelaTheme.ink)
 
@@ -67,9 +70,14 @@ struct DifficultyView: View {
     }
 
     private func difficultyCard(for mode: DifficultyMode) -> some View {
-        let isSelected = (progressStore.difficulty == mode)
+        let isSelected = !isOnboarding && (progressStore.difficulty == mode)
 
         return Button {
+            if isOnboarding {
+                progressStore.difficulty = mode
+                onConfirmAndPlay(FlowerCatalog.allLevels.first)
+                return
+            }
             guard mode != progressStore.difficulty else { return }
             withAnimation(.easeInOut(duration: 0.2)) {
                 pendingDifficulty = mode

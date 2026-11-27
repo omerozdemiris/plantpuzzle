@@ -10,6 +10,7 @@ struct PuzzleGameView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     let level: FlowerLevel
+    var isOnboardingFirstLevel: Bool = false
     let onSelectNextLevel: (FlowerLevel) -> Void
     let onDismiss: () -> Void
 
@@ -22,12 +23,14 @@ struct PuzzleGameView: View {
     init(
         level: FlowerLevel,
         difficulty: DifficultyMode,
+        isOnboardingFirstLevel: Bool = false,
         audioEngine: StringChordEngine,
         hapticManager: HapticManager,
         onSelectNextLevel: @escaping (FlowerLevel) -> Void,
         onDismiss: @escaping () -> Void
     ) {
         self.level = level
+        self.isOnboardingFirstLevel = isOnboardingFirstLevel
         self.onSelectNextLevel = onSelectNextLevel
         self.onDismiss = onDismiss
         _viewModel = StateObject(
@@ -334,7 +337,12 @@ struct PuzzleGameView: View {
                     flipSecondaryButton
                 }
 
-                if let next = FlowerCatalog.nextLevel(after: level) {
+                if isOnboardingFirstLevel {
+                    Button(action: onDismiss) {
+                        Text(progressStore.localized("onboarding_continue_menu"))
+                    }
+                    .buttonStyle(BatonelaPrimaryButtonStyle(fullWidth: false))
+                } else if let next = FlowerCatalog.nextLevel(after: level) {
                     Button {
                         onSelectNextLevel(next)
                     } label: {
@@ -385,7 +393,14 @@ struct PuzzleGameView: View {
                         .font(BatonelaTypography.body)
                         .foregroundStyle(BatonelaTheme.inkSoft)
 
-                    if let next = FlowerCatalog.nextLevel(after: level) {
+                    if isOnboardingFirstLevel {
+                        Button(action: onDismiss) {
+                            Text(progressStore.localized("onboarding_continue_menu"))
+                                .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(BatonelaPrimaryButtonStyle(fullWidth: true))
+                        .padding(.top, 6)
+                    } else if let next = FlowerCatalog.nextLevel(after: level) {
                         Button {
                             onSelectNextLevel(next)
                         } label: {

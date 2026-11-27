@@ -2,7 +2,8 @@ import SwiftUI
 import UIKit
 
 /// Hardware-accelerated realistic 3D paper-curl magazine (`UIPageViewController(transitionStyle: .pageCurl)`).
-/// Pages bend, curl around the left book spine, show translucent reverse paper, and cast dynamic shadows.
+/// Supports interactive curling in both directions (including left-to-right swipe to return to the previous page)
+/// and displays a subtle 1.6s top-right corner curl hint 1 second after opening.
 struct MagazinePageCurlView: UIViewControllerRepresentable {
     let group: FlowerGroup
     let initialPageIndex: Int
@@ -28,8 +29,19 @@ struct MagazinePageCurlView: UIViewControllerRepresentable {
         pageVC.isDoubleSided = false
 
         let clampedIndex = max(0, min(group.levels.count - 1, initialPageIndex))
-        let firstVC = context.coordinator.pageController(at: clampedIndex)
+        let firstVC = context.coordinator.pageController(at: clampedIndex, showCurlHint: true)
         pageVC.setViewControllers([firstVC], direction: .forward, animated: false)
+
+        // Add explicit left-to-right swipe support so returning to the previous page feels effortless anywhere on the page
+        let rightSwipe = UISwipeGestureRecognizer(
+            target: context.coordinator,
+            action: #selector(Coordinator.handleSwipeToPrevious(_:))
+        )
+        rightSwipe.direction = .right
+        rightSwipe.cancelsTouchesInView = false
+        pageVC.view.addGestureRecognizer(rightSwipe)
+
+        context.coordinator.pageVC = pageVC
         return pageVC
     }
 
@@ -39,18 +51,20 @@ struct MagazinePageCurlView: UIViewControllerRepresentable {
 
     final class Coordinator: NSObject, UIPageViewControllerDataSource, UIPageViewControllerDelegate {
         var parent: MagazinePageCurlView
+        weak var pageVC: UIPageViewController?
 
         init(_ parent: MagazinePageCurlView) {
             self.parent = parent
         }
 
-        func pageController(at index: Int) -> UIHostingController<MagazineSpecimenPage> {
+        func pageController(at index: Int, showCurlHint: Bool = false) -> UIHostingController<MagazineSpecimenPage> {
             let level = parent.group.levels[index]
             let view = MagazineSpecimenPage(
                 group: parent.group,
                 level: level,
                 pageIndex: index,
                 totalPages: parent.group.levels.count,
+                showInitialCurlHint: showCurlHint,
                 onPlay: { [weak self] in
                     self?.parent.onPlayLevel(level)
                 },
@@ -64,6 +78,16 @@ struct MagazinePageCurlView: UIViewControllerRepresentable {
             let host = IndexedPageHostingController(rootView: view, pageIndex: index)
             host.view.backgroundColor = UIColor(BatonelaTheme.paper)
             return host
+        }
+
+        @objc func handleSwipeToPrevious(_ gesture: UISwipeGestureRecognizer) {
+            guard let pageVC,
+                  let current = pageVC.viewControllers?.first as? IndexedPageHostingController,
+                  current.pageIndex > 0 else {
+                return
+            }
+            let prevVC = pageController(at: current.pageIndex - 1)
+            pageVC.setViewControllers([prevVC], direction: .reverse, animated: true)
         }
 
         func pageViewController(
@@ -103,7 +127,7 @@ private final class IndexedPageHostingController: UIHostingController<MagazineSp
     }
 }
 
-/// Individual botanical catalog magazine page rendered inside the 3D page-curl book.
+/// Individual botanical catalog magazine page with an automatic top-right corner curl hint 1s after opening.
 struct MagazineSpecimenPage: View {
     @EnvironmentObject private var progressStore: ProgressStore
     @EnvironmentObject private var storeKit: StoreKitManager
@@ -112,9 +136,12 @@ struct MagazineSpecimenPage: View {
     let level: FlowerLevel
     let pageIndex: Int
     let totalPages: Int
+    let showInitialCurlHint: Bool
     let onPlay: () -> Void
     let onUnlockAlbum: (String) -> Void
     let onClose: () -> Void
+
+    @State private var curlProgress: CGFloat = 0
 
     var body: some View {
         let groupUnlocked = progressStore.isGroupUnlocked(group, purchasedProductIDs: storeKit.purchasedProductIDs)
@@ -125,7 +152,7 @@ struct MagazineSpecimenPage: View {
         )
         let dims = level.gridDimensions(for: progressStore.difficulty)
 
-        ZStack {
+        ZStack(alignment: .topTrailing) {
             PaperBackgroundView()
 
             VStack(spacing: 0) {
@@ -228,7 +255,7 @@ struct MagazineSpecimenPage: View {
 
                 Spacer(minLength: 12)
 
-                // Page Footer Action: Play button (or Unlock Album / Locked notice)
+                // Page Footer Action
                 VStack(spacing: 6) {
                     if isUnlocked {
                         Button(action: onPlay) {
@@ -262,7 +289,6 @@ struct MagazineSpecimenPage: View {
                         .frame(height: 46)
                     }
 
-                    // Subtle swipe cue for page curl
                     Text(progressStore.localized("magazine_swipe_hint"))
                         .font(BatonelaTypography.label)
                         .foregroundStyle(BatonelaTheme.inkSoft.opacity(0.65))
@@ -270,6 +296,70 @@ struct MagazineSpecimenPage: View {
                 .padding(.horizontal, 24)
                 .padding(.bottom, 16)
             }
+
+            // Realistic Top-Right Corner Page-Peel Hint (appears 1s after opening, lasts ~1.6s)
+            if curlProgress > 0.005 {
+                TopRightCornerCurlOverlay(progress: curlProgress)
+                    .allowsHitTesting(false)
+            }
         }
+        .task {
+            guard showInitialCurlHint else { return }
+            try? await Task.sleep(nanoseconds: 1_000_000_000) // Wait 1s after opening
+            guard !Task.isCancelled else { return }
+            withAnimation(.easeInOut(duration: 0.75)) {
+                curlProgress = 1.0
+            }
+            try? await Task.sleep(nanoseconds: 900_000_000)
+            guard !Task.isCancelled else { return }
+            withAnimation(.easeInOut(duration: 0.75)) {
+                curlProgress = 0.0
+            }
+        }
+    }
+}
+
+/// Renders a realistic curled top-right paper corner with soft shadow & underside paper sheen.
+private struct TopRightCornerCurlOverlay: View {
+    let progress: CGFloat
+
+    var body: some View {
+        let foldSize = 54.0 * progress
+
+        ZStack(alignment: .topTrailing) {
+            // Revealed underlying next-page shadow triangle
+            Path { path in
+                path.move(to: CGPoint(x: 80 - foldSize, y: 0))
+                path.addLine(to: CGPoint(x: 80, y: 0))
+                path.addLine(to: CGPoint(x: 80, y: foldSize))
+                path.closeSubpath()
+            }
+            .fill(
+                LinearGradient(
+                    colors: [BatonelaTheme.paperDeep, BatonelaTheme.ink.opacity(0.18)],
+                    startPoint: .topTrailing,
+                    endPoint: .bottomLeading
+                )
+            )
+
+            // Curled-back paper flap
+            Path { path in
+                path.move(to: CGPoint(x: 80 - foldSize, y: 0))
+                path.addLine(to: CGPoint(x: 80, y: foldSize))
+                path.addQuadCurve(
+                    to: CGPoint(x: 80 - foldSize, y: 0),
+                    control: CGPoint(x: 80 - foldSize * 0.92, y: foldSize * 0.92)
+                )
+            }
+            .fill(
+                LinearGradient(
+                    colors: [BatonelaTheme.ivory, BatonelaTheme.paperDeep],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+            )
+            .shadow(color: Color.black.opacity(0.18 * progress), radius: 5, x: -2, y: 3)
+        }
+        .frame(width: 80, height: 80)
     }
 }
