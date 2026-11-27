@@ -22,7 +22,7 @@
 		6B0E1ED3C518823AF0F74523 /* StoreKitManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D198D99EC89D17C839A84B0 /* StoreKitManager.swift */; };
 		6E9CEA14D54DF5D63DEC9F8C /* StringChordEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A72AD2F040906DFDD53A6F4 /* StringChordEngine.swift */; };
 		7B22A5D5A92EFA8F4AC27071 /* DifficultyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7B0A156401449966575AD67 /* DifficultyView.swift */; };
-		93C018D20BE96C0E1F0B9618 /* CollectionDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 448A5D03DC58F6FDB93C12EC /* CollectionDetailView.swift */; };
+		804038C921A509B584DBF7B2 /* MagazinePageCurlView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 662527113A49DCA18C94D4B3 /* MagazinePageCurlView.swift */; };
 		98A2B83BF262A288E66BCC4F /* LanguageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0330BD4FDED90E958F5D9B0 /* LanguageView.swift */; };
 		9F23D485730FB7CB543D0B11 /* BotanicalCatalog.json in Resources */ = {isa = PBXBuildFile; fileRef = CB06DDA6661CA5F33BA2F237 /* BotanicalCatalog.json */; };
 		A35237895EF3C945B064A1BF /* HapticManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA58609A6D40B71487EA76A9 /* HapticManager.swift */; };
@@ -45,11 +45,11 @@
 		2F52866972A843AC04584F22 /* Artworks */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Artworks; path = Batonela/Resources/Artworks; sourceTree = SOURCE_ROOT; };
 		3977FE86A6EEE7443D479965 /* BatonelaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatonelaApp.swift; sourceTree = "<group>"; };
 		43096F4CB8247D1D23D18AEC /* MainMenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainMenuView.swift; sourceTree = "<group>"; };
-		448A5D03DC58F6FDB93C12EC /* CollectionDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionDetailView.swift; sourceTree = "<group>"; };
 		46B4F4D3AEDBC859F9CE9E1E /* Batonela.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Batonela.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		47BB885B01EE24E02825883C /* PuzzlePieceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzlePieceView.swift; sourceTree = "<group>"; };
 		50CEB0DC0786DFEE507F820F /* Batonela.storekit */ = {isa = PBXFileReference; path = Batonela.storekit; sourceTree = "<group>"; };
 		5B5D2E2C9E9E641A4BB1B679 /* FlowerCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowerCatalog.swift; sourceTree = "<group>"; };
+		662527113A49DCA18C94D4B3 /* MagazinePageCurlView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagazinePageCurlView.swift; sourceTree = "<group>"; };
 		6D198D99EC89D17C839A84B0 /* StoreKitManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreKitManager.swift; sourceTree = "<group>"; };
 		8345904186E386C149883E0C /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
 		8A72AD2F040906DFDD53A6F4 /* StringChordEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StringChordEngine.swift; sourceTree = "<group>"; };
@@ -193,10 +193,10 @@
 			children = (
 				BDFBD84322202242650365F2 /* ArtworkLoader.swift */,
 				A7588B36F0F0283CFD437012 /* BatonelaDesignSystem.swift */,
-				448A5D03DC58F6FDB93C12EC /* CollectionDetailView.swift */,
 				C9D87C755E8F2D4322F4534D /* CollectionsView.swift */,
 				C7B0A156401449966575AD67 /* DifficultyView.swift */,
 				C0330BD4FDED90E958F5D9B0 /* LanguageView.swift */,
+				662527113A49DCA18C94D4B3 /* MagazinePageCurlView.swift */,
 				43096F4CB8247D1D23D18AEC /* MainMenuView.swift */,
 				8C9C2A6C5E144E5C15F185CA /* PuzzleGameView.swift */,
 				47BB885B01EE24E02825883C /* PuzzlePieceView.swift */,
@@ -283,7 +283,6 @@
 				A4E983501E383371A9A2DFEA /* ArtworkLoader.swift in Sources */,
 				2174095428D2FD0EF541126F /* BatonelaApp.swift in Sources */,
 				5878649F5B0711480FC8D51F /* BatonelaDesignSystem.swift in Sources */,
-				93C018D20BE96C0E1F0B9618 /* CollectionDetailView.swift in Sources */,
 				D39BD455C88E5D068DB6ED9F /* CollectionsView.swift in Sources */,
 				7B22A5D5A92EFA8F4AC27071 /* DifficultyView.swift in Sources */,
 				CE8BE0802B214A6EF9EC331A /* FlowerCatalog.swift in Sources */,
@@ -291,6 +290,7 @@
 				B330F78974ABDB931254FBE1 /* GameCenterService.swift in Sources */,
 				A35237895EF3C945B064A1BF /* HapticManager.swift in Sources */,
 				98A2B83BF262A288E66BCC4F /* LanguageView.swift in Sources */,
+				804038C921A509B584DBF7B2 /* MagazinePageCurlView.swift in Sources */,
 				0089389FB52569E6D687BA4B /* MainMenuView.swift in Sources */,
 				AB508E23FD3A8552CB8FF611 /* NotificationManager.swift in Sources */,
 				E60224C58651F9BCCE89231C /* ProgressStore.swift in Sources */,

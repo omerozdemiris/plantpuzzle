@@ -2,15 +2,15 @@ import SwiftUI
 
 enum AppRoute: Equatable {
     case menu
-    case collections
-    case collectionDetail(FlowerGroup)
-    case playing(FlowerLevel, returnToGroup: FlowerGroup?)
+    case albums
+    case playing(FlowerLevel, returnToAlbums: Bool)
     case difficulty
     case language
     case settings
 }
 
 /// Root navigation container & Artistic Botanical Main Menu.
+/// Pressing "Play" opens the 3D Loop Album Carousel + Page-Curl Magazine gallery.
 struct MainMenuView: View {
     @EnvironmentObject private var progressStore: ProgressStore
     @EnvironmentObject private var audioEngine: StringChordEngine
@@ -27,10 +27,10 @@ struct MainMenuView: View {
                 menuBody
                     .transition(.opacity)
 
-            case .collections:
+            case .albums:
                 CollectionsView(
-                    onSelectGroup: { group in
-                        navigate(to: .collectionDetail(group))
+                    onSelectLevel: { level in
+                        navigate(to: .playing(level, returnToAlbums: true), duration: 0.42)
                     },
                     onBackToMenu: {
                         navigate(to: .menu)
@@ -38,34 +38,17 @@ struct MainMenuView: View {
                 )
                 .transition(.opacity)
 
-            case .collectionDetail(let group):
-                CollectionDetailView(
-                    group: group,
-                    onSelectLevel: { level in
-                        navigate(to: .playing(level, returnToGroup: group), duration: 0.45)
-                    },
-                    onBack: {
-                        navigate(to: .collections)
-                    }
-                )
-                .transition(.opacity)
-
-            case .playing(let level, let returnGroup):
+            case .playing(let level, _):
                 PuzzleGameView(
                     level: level,
                     difficulty: progressStore.difficulty,
                     audioEngine: audioEngine,
                     hapticManager: hapticManager,
                     onSelectNextLevel: { next in
-                        let nextGroup = FlowerCatalog.groups.first(where: { $0.id == next.groupID }) ?? returnGroup
-                        navigate(to: .playing(next, returnToGroup: nextGroup))
+                        navigate(to: .playing(next, returnToAlbums: true))
                     },
                     onDismiss: {
-                        if let returnGroup {
-                            navigate(to: .collectionDetail(returnGroup))
-                        } else {
-                            navigate(to: .collections)
-                        }
+                        navigate(to: .albums)
                     }
                 )
                 .id("\(level.id)-\(progressStore.difficulty.rawValue)")
@@ -75,8 +58,7 @@ struct MainMenuView: View {
                 DifficultyView(
                     onConfirmAndPlay: { targetLevel in
                         if let targetLevel {
-                            let group = FlowerCatalog.groups.first(where: { $0.id == targetLevel.groupID })
-                            navigate(to: .playing(targetLevel, returnToGroup: group), duration: 0.45)
+                            navigate(to: .playing(targetLevel, returnToAlbums: true), duration: 0.42)
                         } else {
                             navigate(to: .menu)
                         }
@@ -194,28 +176,13 @@ struct MainMenuView: View {
     }
 
     private func menuButtonsStack(buttonWidth: CGFloat) -> some View {
-        let hasProgress = !progressStore.completedLevelIDs.isEmpty
-
-        return VStack(spacing: 11) {
+        VStack(spacing: 11) {
             Button {
-                if let level = progressStore.currentContinueLevel(purchasedProductIDs: storeKit.purchasedProductIDs) {
-                    let group = FlowerCatalog.groups.first(where: { $0.id == level.groupID })
-                    navigate(to: .playing(level, returnToGroup: group), duration: 0.45)
-                } else {
-                    navigate(to: .collections)
-                }
+                navigate(to: .albums)
             } label: {
-                Text(progressStore.localized(hasProgress ? "menu_continue" : "menu_play"))
+                Text(progressStore.localized("menu_play"))
             }
             .buttonStyle(BatonelaArtisticMenuButtonStyle(isPrimary: true))
-            .frame(width: buttonWidth)
-
-            Button {
-                navigate(to: .collections)
-            } label: {
-                Text(progressStore.localized("back_to_collections"))
-            }
-            .buttonStyle(BatonelaArtisticMenuButtonStyle())
             .frame(width: buttonWidth)
 
             Button {
