@@ -275,19 +275,19 @@ struct MagazineSpecimenPage: View {
                         }
                         .buttonStyle(BatonelaPrimaryButtonStyle(fullWidth: true))
                         .frame(maxWidth: 230)
-                    } else if !groupUnlocked, let productID = group.iapProductID, storeKit.isProductAvailable(productID) {
+                    } else if !groupUnlocked {
                         Button {
-                            onUnlockAlbum(productID)
+                            onUnlockAlbum(StoreKitManager.unlockAllProductID)
                         } label: {
                             HStack(spacing: 8) {
                                 Image(systemName: "lock")
                                     .font(.system(size: 12))
-                                Text("\(progressStore.localized("unlock_now")) · \(storeKit.displayPrice(for: productID, language: progressStore.language))")
+                                Text("\(progressStore.localized("unlock_all_arts_title")) · \(storeKit.displayPrice(for: StoreKitManager.unlockAllProductID, language: progressStore.language))")
                             }
                             .frame(maxWidth: .infinity)
                         }
                         .buttonStyle(BatonelaSecondaryButtonStyle(height: 46))
-                        .frame(maxWidth: 250)
+                        .frame(maxWidth: 260)
                         .disabled(storeKit.isPurchasing)
                     } else {
                         HStack(spacing: 6) {

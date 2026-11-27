@@ -6,7 +6,7 @@ final class StoreKitManager: ObservableObject {
     static let unlockAllProductID = "com.omerozdemir.batonela.unlock_all"
 
     static var productIDs: [String] {
-        [unlockAllProductID] + FlowerCatalog.groups.compactMap(\.iapProductID)
+        [unlockAllProductID]
     }
 
     @Published private(set) var productsByID: [String: Product] = [:]
@@ -102,16 +102,10 @@ final class StoreKitManager: ObservableObject {
     }
 
     func displayPrice(for productID: String, language: AppLanguage) -> String {
-        if productID == Self.unlockAllProductID {
-            if let product = productsByID[productID], language != .tr {
-                return product.displayPrice
-            }
-            return language == .tr ? "250 TL" : (productsByID[productID]?.displayPrice ?? "$15")
-        }
         if let product = productsByID[productID], language != .tr {
             return product.displayPrice
         }
-        return language == .tr ? "29,99 TL" : (productsByID[productID]?.displayPrice ?? "$1.99")
+        return language == .tr ? "250 TL" : (productsByID[productID]?.displayPrice ?? "$14.99")
     }
 
     private func listenForTransactionUpdates() -> Task<Void, Never> {

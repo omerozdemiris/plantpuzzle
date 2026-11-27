@@ -168,11 +168,7 @@ final class PuzzleViewModel: ObservableObject {
 
     private func setupShuffledPieces() {
         let total = activeTotalPieces
-        var indices = Array(0..<total)
-
-        repeat {
-            indices.shuffle()
-        } while indices == Array(0..<total) && total > 1
+        let indices = generateThoroughlyScrambledIndices(total: total, rows: activeRows, cols: activeCols)
 
         var newPieces: [PuzzlePiece] = []
         for slotIdx in 0..<total {
@@ -197,8 +193,64 @@ final class PuzzleViewModel: ObservableObject {
             )
         }
         pieces = newPieces
-        // Merge any pieces that happened to start adjacent in correct relative order
-        _ = mergeMatchingNeighborsInGrid()
+    }
+
+    /// Generates a permutation with 0 pieces in their home slot and 0 pre-adjacent matching neighbors
+    /// (for all grids with >= 4 pieces) so every puzzle starts genuinely scrambled.
+    private func generateThoroughlyScrambledIndices(total: Int, rows: Int, cols: Int) -> [Int] {
+        guard total > 1 else { return [0] }
+        if total == 3 && rows == 3 && cols == 1 {
+            // Best possible 3-strip scrambles with 0 fixed points
+            return Bool.random() ? [1, 2, 0] : [2, 0, 1]
+        }
+
+        var bestIndices = Array(0..<total)
+        var bestScore = Int.max
+
+        for _ in 0..<400 {
+            var candidate = Array(0..<total)
+            candidate.shuffle()
+
+            var fixedPoints = 0
+            var adjacentMatches = 0
+
+            for slotIdx in 0..<total {
+                let pieceID = candidate[slotIdx]
+                if pieceID == slotIdx {
+                    fixedPoints += 1
+                }
+
+                let sr = slotIdx / cols
+                let sc = slotIdx % cols
+                let tr = pieceID / cols
+                let tc = pieceID % cols
+
+                // Check right neighbor
+                if sc + 1 < cols {
+                    let rightPiece = candidate[slotIdx + 1]
+                    if (rightPiece / cols) == tr && (rightPiece % cols) == tc + 1 {
+                        adjacentMatches += 1
+                    }
+                }
+                // Check bottom neighbor
+                if sr + 1 < rows {
+                    let bottomPiece = candidate[slotIdx + cols]
+                    if (bottomPiece / cols) == tr + 1 && (bottomPiece % cols) == tc {
+                        adjacentMatches += 1
+                    }
+                }
+            }
+
+            let score = fixedPoints * 10 + adjacentMatches
+            if score == 0 {
+                return candidate
+            }
+            if score < bestScore {
+                bestScore = score
+                bestIndices = candidate
+            }
+        }
+        return bestIndices
     }
 
     // MARK: - Drag & Auto-Alignment
