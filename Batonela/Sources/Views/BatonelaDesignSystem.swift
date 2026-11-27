@@ -55,7 +55,7 @@ struct PaperBackgroundView: View {
 
             Image(uiImage: Self.grainImage)
                 .resizable(resizingMode: .tile)
-                .opacity(0.32)
+                .opacity(0.48)
                 .blendMode(.multiply)
         }
         .ignoresSafeArea()
@@ -63,7 +63,7 @@ struct PaperBackgroundView: View {
     }
 
     private static func generatePaperGrainTile() -> UIImage {
-        let size = 180
+        let size = 192
         let colorSpace = CGColorSpace(name: CGColorSpace.sRGB)!
         var pixels = [UInt8](repeating: 255, count: size * size * 4)
 
@@ -72,14 +72,15 @@ struct PaperBackgroundView: View {
             for x in 0..<size {
                 state = state &* 1664525 &+ 1013904223
                 let fine = Int((state >> 24) & 0xFF)
-                // Soft organic horizontal/vertical cotton paper weave + cold-press granulation
-                let wave = Int(3.5 * sin(Double(x) * 0.21) * cos(Double(y) * 0.19))
-                let raw = 244 + (fine % 11) + wave
-                let val = UInt8(min(255, max(230, raw)))
+                let micro = Int((state >> 16) & 0xFF)
+                let wave = Int(5.5 * sin(Double(x) * 0.24) * cos(Double(y) * 0.22))
+                let fiber = ((micro % 19 == 0) ? -7 : 0)
+                let raw = 232 + (fine % 22) + wave + fiber
+                let val = UInt8(min(255, max(214, raw)))
                 let idx = (y * size + x) * 4
                 pixels[idx] = val
-                pixels[idx + 1] = UInt8(max(0, Int(val) - 2))
-                pixels[idx + 2] = UInt8(max(0, Int(val) - 7))
+                pixels[idx + 1] = UInt8(max(0, Int(val) - 3))
+                pixels[idx + 2] = UInt8(max(0, Int(val) - 10))
                 pixels[idx + 3] = 255
             }
         }

@@ -4,6 +4,8 @@ import SwiftUI
 /// Shows the unified, framed completed watercolor artwork when finished.
 struct PuzzleGameView: View {
     @EnvironmentObject private var progressStore: ProgressStore
+    @EnvironmentObject private var audioEngine: StringChordEngine
+    @EnvironmentObject private var foregroundAudio: ForegroundAudioLooper
     @EnvironmentObject private var gameCenter: GameCenterService
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -117,10 +119,10 @@ struct PuzzleGameView: View {
     }
 
     private var topStrip: some View {
-        HStack {
+        HStack(spacing: 8) {
             Button(action: onDismiss) {
                 Image(systemName: "arrow.left")
-                    .font(.system(size: 17, weight: .regular))
+                    .font(.system(size: 16, weight: .regular))
                     .foregroundStyle(BatonelaTheme.ink)
                     .frame(width: 44, height: 44, alignment: .leading)
                     .contentShape(Rectangle())
@@ -137,32 +139,70 @@ struct PuzzleGameView: View {
 
             Spacer()
 
-            Text("\(viewModel.settledPiecesCount) / \(viewModel.activeTotalPieces)")
-                .font(BatonelaTypography.label)
-                .tracking(0.8)
-                .foregroundStyle(BatonelaTheme.inkSoft)
-                .monospacedDigit()
-                .frame(minWidth: 44, minHeight: 44, alignment: .trailing)
+            HStack(spacing: 6) {
+                minimalistAudioToggle(
+                    systemName: "leaf",
+                    isEnabled: foregroundAudio.isForegroundEnabled,
+                    accessibilityLabel: progressStore.localized("foreground_sounds_row")
+                ) {
+                    foregroundAudio.isForegroundEnabled.toggle()
+                }
+
+                minimalistAudioToggle(
+                    systemName: "music.note",
+                    isEnabled: audioEngine.isSoundEnabled,
+                    accessibilityLabel: progressStore.localized("piece_sounds_row")
+                ) {
+                    audioEngine.isSoundEnabled.toggle()
+                }
+
+                Text("\(viewModel.settledPiecesCount) / \(viewModel.activeTotalPieces)")
+                    .font(BatonelaTypography.label)
+                    .tracking(0.6)
+                    .foregroundStyle(BatonelaTheme.inkSoft)
+                    .monospacedDigit()
+                    .padding(.leading, 4)
+            }
+            .frame(minHeight: 44)
         }
-        .padding(.horizontal, 24)
+        .padding(.horizontal, 20)
         .frame(height: 52)
+    }
+
+    private func minimalistAudioToggle(
+        systemName: String,
+        isEnabled: Bool,
+        accessibilityLabel: String,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            ZStack {
+                Image(systemName: systemName)
+                    .font(.system(size: 14, weight: .regular))
+                    .foregroundStyle(isEnabled ? BatonelaTheme.ink : BatonelaTheme.inkSoft.opacity(0.5))
+
+                if !isEnabled {
+                    Path { path in
+                        path.move(to: CGPoint(x: 7, y: 27))
+                        path.addLine(to: CGPoint(x: 27, y: 7))
+                    }
+                    .stroke(BatonelaTheme.inkSoft, lineWidth: 1.2)
+                }
+            }
+            .frame(width: 34, height: 34)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(accessibilityLabel)
     }
 
     private var puzzleCanvas: some View {
         GeometryReader { canvasGeo in
             ZStack {
-                // Tuval playable boundary & subtle museum mounting guide
                 RoundedRectangle(cornerRadius: BatonelaTheme.cornerRadius)
                     .strokeBorder(
-                        BatonelaTheme.hairline.opacity(0.65),
-                        lineWidth: 0.75
-                    )
-                    .padding(14)
-
-                RoundedRectangle(cornerRadius: BatonelaTheme.cornerRadius)
-                    .strokeBorder(
-                        viewModel.isCompleted ? BatonelaTheme.sage : BatonelaTheme.hairline.opacity(0.55),
-                        lineWidth: viewModel.isCompleted ? 1.5 : 0.5
+                        viewModel.isCompleted ? BatonelaTheme.sage : BatonelaTheme.inkSoft.opacity(0.22),
+                        lineWidth: viewModel.isCompleted ? 1.5 : 0.75
                     )
                     .frame(width: viewModel.boardSize.width, height: viewModel.boardSize.height)
                     .position(x: canvasGeo.size.width / 2, y: canvasGeo.size.height / 2)

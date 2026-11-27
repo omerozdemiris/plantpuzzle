@@ -80,7 +80,7 @@ struct PuzzlePieceView: View {
                 path.addLine(to: CGPoint(x: w - 0.5, y: h))
             }
 
-            context.stroke(path, with: .color(BatonelaTheme.hairline), lineWidth: 1)
+            context.stroke(path, with: .color(BatonelaTheme.inkSoft.opacity(0.32)), lineWidth: 1.15)
         }
         .allowsHitTesting(false)
     }
