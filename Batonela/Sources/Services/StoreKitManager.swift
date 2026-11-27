@@ -18,6 +18,14 @@ final class StoreKitManager: ObservableObject {
         purchasedProductIDs.contains(Self.unlockAllProductID)
     }
 
+    func isProductAvailable(_ productID: String) -> Bool {
+        // When StoreKit has loaded products, show buy button only if registered in App Store / .storekit
+        if !productsByID.isEmpty {
+            return productsByID[productID] != nil
+        }
+        return true
+    }
+
     private var updatesTask: Task<Void, Never>?
 
     init() {

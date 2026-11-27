@@ -7,6 +7,7 @@ enum ArtworkLoader {
 
     private static func buildPathIndex() -> [String: URL] {
         var index: [String: URL] = [:]
+        let supported: Set<String> = ["png", "jpg", "jpeg", "webp"]
         guard let root = Bundle.main.resourceURL?.appendingPathComponent("Artworks"),
               let enumerator = FileManager.default.enumerator(
                   at: root,
@@ -15,35 +16,40 @@ enum ArtworkLoader {
               ) else {
             return index
         }
-        for case let fileURL as URL in enumerator where fileURL.pathExtension.lowercased() == "png" {
-            let key = fileURL.deletingPathExtension().lastPathComponent
-            index[key] = fileURL
+        for case let fileURL as URL in enumerator where supported.contains(fileURL.pathExtension.lowercased()) {
+            let stem = fileURL.deletingPathExtension().lastPathComponent
+            index[stem] = fileURL
+            // Also index by relative path under Artworks/ (e.g. "01_simple_petals/tulip.png")
+            let relPath = fileURL.path.replacingOccurrences(of: root.path + "/", with: "")
+            index[relPath] = fileURL
         }
         return index
     }
 
-    static func image(named name: String) -> UIImage? {
-        if let cached = cache.object(forKey: name as NSString) {
+    static func image(for level: FlowerLevel) -> UIImage? {
+        if let rel = level.artworkRelativePath, let img = image(named: rel) {
+            return img
+        }
+        return image(named: level.artworkName)
+    }
+
+    static func image(named key: String) -> UIImage? {
+        if let cached = cache.object(forKey: key as NSString) {
             return cached
         }
-        if let url = pathIndex[name], let img = UIImage(contentsOfFile: url.path) {
-            cache.setObject(img, forKey: name as NSString)
+        if let url = pathIndex[key], let img = UIImage(contentsOfFile: url.path) {
+            cache.setObject(img, forKey: key as NSString)
             return img
         }
-        if let url = Bundle.main.url(forResource: name, withExtension: "png", subdirectory: "Artworks"),
-           let img = UIImage(contentsOfFile: url.path) {
-            cache.setObject(img, forKey: name as NSString)
-            return img
-        }
-        if let img = UIImage(named: name) {
-            cache.setObject(img, forKey: name as NSString)
+        if let img = UIImage(named: key) {
+            cache.setObject(img, forKey: key as NSString)
             return img
         }
         return nil
     }
 
-    static func sliceImages(named name: String, rows: Int, cols: Int) -> [UIImage] {
-        guard let full = image(named: name), let cg = full.cgImage else {
+    static func sliceImages(for level: FlowerLevel, rows: Int, cols: Int) -> [UIImage] {
+        guard let full = image(for: level), let cg = full.cgImage else {
             return []
         }
         let width = CGFloat(cg.width)

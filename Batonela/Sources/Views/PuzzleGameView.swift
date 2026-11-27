@@ -75,7 +75,7 @@ struct PuzzleGameView: View {
         .navigationBarBackButtonHidden(true)
         .onAppear {
             sliceImages = ArtworkLoader.sliceImages(
-                named: level.artworkName,
+                for: level,
                 rows: viewModel.activeRows,
                 cols: viewModel.activeCols
             )

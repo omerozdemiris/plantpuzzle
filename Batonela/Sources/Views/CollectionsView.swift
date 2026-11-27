@@ -76,20 +76,26 @@ struct CollectionsView: View {
 
     private func groupExhibitionSection(group: FlowerGroup, columns: [GridItem]) -> some View {
         let groupUnlocked = progressStore.isGroupUnlocked(group, purchasedProductIDs: storeKit.purchasedProductIDs)
+        let purchasableProductID: String? = {
+            guard !groupUnlocked, let pid = group.iapProductID, storeKit.isProductAvailable(pid) else {
+                return nil
+            }
+            return pid
+        }()
 
         return VStack(alignment: .leading, spacing: 20) {
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .bottom, spacing: 16) {
                     groupTitleBlock(group: group)
                     Spacer()
-                    if !groupUnlocked, let productID = group.iapProductID {
+                    if let productID = purchasableProductID {
                         albumUnlockButton(productID: productID)
                     }
                 }
 
                 VStack(alignment: .leading, spacing: 12) {
                     groupTitleBlock(group: group)
-                    if !groupUnlocked, let productID = group.iapProductID {
+                    if let productID = purchasableProductID {
                         albumUnlockButton(productID: productID)
                     }
                 }
@@ -183,7 +189,7 @@ struct CollectionsView: View {
                     RoundedRectangle(cornerRadius: BatonelaTheme.cornerRadius)
                         .fill(BatonelaTheme.paperDeep)
 
-                    if let uiImage = ArtworkLoader.image(named: level.artworkName) {
+                    if let uiImage = ArtworkLoader.image(for: level) {
                         Image(uiImage: uiImage)
                             .resizable()
                             .scaledToFill()
