@@ -96,31 +96,32 @@ struct AppIconPickerView: View {
         } label: {
             VStack(spacing: 6) {
                 ZStack(alignment: .topTrailing) {
-                    Group {
-                        if let previewImage {
-                            Image(uiImage: previewImage)
-                                .resizable()
-                                .scaledToFill()
-                        } else {
-                            ZStack {
-                                BatonelaTheme.splashCream
-                                Image("SplashFlower")
+                    Color.clear
+                        .aspectRatio(1, contentMode: .fit)
+                        .overlay {
+                            if let previewImage {
+                                Image(uiImage: previewImage)
                                     .resizable()
-                                    .scaledToFit()
-                                    .padding(10)
+                                    .scaledToFill()
+                            } else {
+                                ZStack {
+                                    BatonelaTheme.splashCream
+                                    Image("SplashFlower")
+                                        .resizable()
+                                        .scaledToFit()
+                                        .padding(10)
+                                }
                             }
                         }
-                    }
-                    .aspectRatio(1, contentMode: .fit)
-                    .clipShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 15, style: .continuous)
-                            .strokeBorder(
-                                isSelected ? BatonelaTheme.coral : BatonelaTheme.hairline,
-                                lineWidth: isSelected ? 2 : 0.75
-                            )
-                    )
-                    .shadow(color: Color.black.opacity(0.08), radius: 4, x: 0, y: 2)
+                        .clipShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 15, style: .continuous)
+                                .strokeBorder(
+                                    isSelected ? BatonelaTheme.coral : BatonelaTheme.hairline,
+                                    lineWidth: isSelected ? 2 : 0.75
+                                )
+                        )
+                        .shadow(color: Color.black.opacity(0.08), radius: 4, x: 0, y: 2)
 
                     if isSelected {
                         Image(systemName: "checkmark.circle.fill")
