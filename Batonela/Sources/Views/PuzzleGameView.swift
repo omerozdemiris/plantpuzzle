@@ -339,7 +339,7 @@ struct PuzzleGameView: View {
 
                 if isOnboardingFirstLevel {
                     Button(action: onDismiss) {
-                        Text(progressStore.localized("onboarding_continue_menu"))
+                        Text(progressStore.localized("menu_continue"))
                     }
                     .buttonStyle(BatonelaPrimaryButtonStyle(fullWidth: false))
                 } else if let next = FlowerCatalog.nextLevel(after: level) {
@@ -395,7 +395,7 @@ struct PuzzleGameView: View {
 
                     if isOnboardingFirstLevel {
                         Button(action: onDismiss) {
-                            Text(progressStore.localized("onboarding_continue_menu"))
+                            Text(progressStore.localized("menu_continue"))
                                 .frame(maxWidth: .infinity)
                         }
                         .buttonStyle(BatonelaPrimaryButtonStyle(fullWidth: true))
