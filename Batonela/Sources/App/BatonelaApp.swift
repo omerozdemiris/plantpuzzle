@@ -2,8 +2,13 @@ import SwiftUI
 
 @main
 struct BatonelaApp: App {
+    @Environment(\.scenePhase) private var scenePhase
+
     @StateObject private var progressStore = ProgressStore()
     @StateObject private var audioEngine = StringChordEngine()
+    @StateObject private var foregroundAudio = ForegroundAudioLooper()
+    @StateObject private var hapticManager = HapticManager()
+    @StateObject private var notificationManager = NotificationManager()
     @StateObject private var storeKit = StoreKitManager()
     @StateObject private var gameCenter = GameCenterService()
 
@@ -16,9 +21,12 @@ struct BatonelaApp: App {
                     SplashView()
                         .transition(.opacity)
                 } else {
-                    CollectionsView()
+                    MainMenuView()
                         .environmentObject(progressStore)
                         .environmentObject(audioEngine)
+                        .environmentObject(foregroundAudio)
+                        .environmentObject(hapticManager)
+                        .environmentObject(notificationManager)
                         .environmentObject(storeKit)
                         .environmentObject(gameCenter)
                         .transition(.opacity)
@@ -27,9 +35,15 @@ struct BatonelaApp: App {
             .preferredColorScheme(.light)
             .task {
                 gameCenter.authenticate()
-                try? await Task.sleep(nanoseconds: 1_750_000_000) // ~1.75s splash (design.md §10)
+                notificationManager.refreshInactivityTimer(language: progressStore.language)
+                try? await Task.sleep(nanoseconds: 1_750_000_000)
                 withAnimation(.easeInOut(duration: 0.35)) {
                     showSplash = false
+                }
+            }
+            .onChange(of: scenePhase) { _, newPhase in
+                if newPhase == .active || newPhase == .background {
+                    notificationManager.refreshInactivityTimer(language: progressStore.language)
                 }
             }
         }

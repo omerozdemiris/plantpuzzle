@@ -1,16 +1,16 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "about_description" : {
+    "active_badge" : {
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Batonela is a quiet botanical puzzle gallery. Each plant is presented as a watercolor study accompanied by live string harmonies." } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Batonela sakin bir botanik bulmaca galerisidir. Her bitki, yaylı akor eşliğinde bir suluboya etüdü olarak sunulur." } }
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Active" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Seçili" } }
       }
     },
-    "about_row" : {
+    "all_arts_unlocked_badge" : {
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "About" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Hakkında" } }
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "All Albums Unlocked" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Tüm Albümler Açık" } }
       }
     },
     "app_subtitle" : {
@@ -25,10 +25,22 @@
         "tr" : { "stringUnit" : { "state" : "translated", "value" : "Batonela" } }
       }
     },
+    "back_button" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Back" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Geri" } }
+      }
+    },
     "back_to_collections" : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Collections" } },
         "tr" : { "stringUnit" : { "state" : "translated", "value" : "Koleksiyonlar" } }
+      }
+    },
+    "cancel_action" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Cancel" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Vazgeç" } }
       }
     },
     "completed_badge" : {
@@ -43,16 +55,58 @@
         "tr" : { "stringUnit" : { "state" : "translated", "value" : "Tamamlandı." } }
       }
     },
+    "difficulty_continue_current" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Continue From Current Level" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Kaldığım Yerden Devam Et" } }
+      }
+    },
+    "difficulty_modal_message" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Would you like to start from the first artwork with this difficulty, or continue from your current artwork? Purchased albums remain unlocked." } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Seçilen zorluk seviyesiyle en baştan mı başlamak istersiniz, yoksa kaldığınız bölümden devam mı etmek istersiniz? Satın alınan albümler korunur." } }
+      }
+    },
+    "difficulty_modal_title" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Change Difficulty" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Zorluk Değişimi" } }
+      }
+    },
+    "difficulty_restart_from_beginning" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Start From Beginning" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "En Baştan Başla" } }
+      }
+    },
+    "difficulty_title" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Difficulty" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Zorluk" } }
+      }
+    },
     "flip_card" : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Read Notes" } },
         "tr" : { "stringUnit" : { "state" : "translated", "value" : "Kartı Çevir" } }
       }
     },
+    "foreground_sounds_row" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Foreground Sounds" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Doğa Sesleri (Foreground)" } }
+      }
+    },
     "game_center" : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Game Center" } },
         "tr" : { "stringUnit" : { "state" : "translated", "value" : "Game Center" } }
+      }
+    },
+    "haptic_touches_row" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Haptic Touches" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Dokunsal Titreşim (Haptic)" } }
       }
     },
     "language_toggle" : {
@@ -67,10 +121,34 @@
         "tr" : { "stringUnit" : { "state" : "translated", "value" : "Kilitli" } }
       }
     },
+    "menu_continue" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Continue" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Devam Et" } }
+      }
+    },
+    "menu_play" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Play" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Oyna" } }
+      }
+    },
     "next_level" : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Next Artwork" } },
         "tr" : { "stringUnit" : { "state" : "translated", "value" : "Sonraki Eser" } }
+      }
+    },
+    "notifications_row" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Notifications" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Bildirimler" } }
+      }
+    },
+    "piece_sounds_row" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Piece Sounds" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Parça Akor Sesleri" } }
       }
     },
     "pieces_format" : {
@@ -97,16 +175,22 @@
         "tr" : { "stringUnit" : { "state" : "translated", "value" : "Tabloyu Gör" } }
       }
     },
-    "sound_row" : {
+    "unlock_all_arts_description" : {
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sound" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Ses" } }
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Unlock all 20 botanical albums with a single purchase." } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "20 botanik albümün tamamının kilidini tek seferde kaldırın." } }
+      }
+    },
+    "unlock_all_arts_title" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Unlock All Arts" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Tüm Eserleri Aç" } }
       }
     },
     "unlock_now" : {
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Unlock" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Kilidi Aç" } }
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Unlock Album" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Albümü Aç" } }
       }
     }
   },

@@ -1,16 +1,17 @@
 import SwiftUI
 
-/// Settings & auxiliary list screen (`design.md` §9):
-/// - List layout, each row 52pt height with 1pt `hairline` underneath
-/// - Rows: Language, Sound (`coral` toggle), Restore Purchases, Game Center, About
+/// Settings screen with Haptic Touches, Foreground Sounds, Piece Sounds,
+/// 24h Notifications, Unlock All Arts (250 TL / $15), Restore Purchases, and Game Center.
 struct SettingsView: View {
     @EnvironmentObject private var progressStore: ProgressStore
     @EnvironmentObject private var audioEngine: StringChordEngine
+    @EnvironmentObject private var foregroundAudio: ForegroundAudioLooper
+    @EnvironmentObject private var hapticManager: HapticManager
+    @EnvironmentObject private var notificationManager: NotificationManager
     @EnvironmentObject private var storeKit: StoreKitManager
     @EnvironmentObject private var gameCenter: GameCenterService
 
     let onDismiss: () -> Void
-    @State private var showAboutDetails = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -19,110 +20,166 @@ struct SettingsView: View {
             BatonelaHairline(thickness: 1)
 
             ScrollView {
-                VStack(spacing: 0) {
-                    // 1. Language
-                    Button {
-                        progressStore.language = (progressStore.language == .tr) ? .en : .tr
-                    } label: {
+                VStack(alignment: .leading, spacing: 32) {
+                    // 1. Experience Toggles (52pt rows)
+                    VStack(spacing: 0) {
                         settingsRow {
-                            Text(progressStore.localized("language_toggle"))
+                            Text(progressStore.localized("haptic_touches_row"))
                                 .font(BatonelaTypography.body)
                                 .foregroundStyle(BatonelaTheme.ink)
                             Spacer()
-                            Text(progressStore.language == .tr ? "Türkçe" : "English")
-                                .font(BatonelaTypography.body)
-                                .foregroundStyle(BatonelaTheme.inkSoft)
+                            Toggle("", isOn: $hapticManager.isHapticsEnabled)
+                                .labelsHidden()
+                                .tint(BatonelaTheme.coral)
                         }
-                    }
-                    .buttonStyle(.plain)
 
-                    BatonelaHairline(thickness: 1)
+                        BatonelaHairline(thickness: 1)
 
-                    // 2. Sound (iOS Toggle with `coral` tint)
-                    settingsRow {
-                        Text(progressStore.localized("sound_row"))
-                            .font(BatonelaTypography.body)
-                            .foregroundStyle(BatonelaTheme.ink)
-                        Spacer()
-                        Toggle("", isOn: $audioEngine.isSoundEnabled)
-                            .labelsHidden()
-                            .tint(BatonelaTheme.coral)
-                    }
-
-                    BatonelaHairline(thickness: 1)
-
-                    // 3. Restore Purchases
-                    Button {
-                        Task {
-                            await storeKit.restorePurchases()
-                        }
-                    } label: {
                         settingsRow {
-                            Text(progressStore.localized("restore_purchases"))
+                            Text(progressStore.localized("foreground_sounds_row"))
                                 .font(BatonelaTypography.body)
                                 .foregroundStyle(BatonelaTheme.ink)
                             Spacer()
-                            Image(systemName: "arrow.clockwise")
-                                .font(.system(size: 14, weight: .regular))
-                                .foregroundStyle(BatonelaTheme.inkSoft)
+                            Toggle("", isOn: $foregroundAudio.isForegroundEnabled)
+                                .labelsHidden()
+                                .tint(BatonelaTheme.coral)
                         }
-                    }
-                    .buttonStyle(.plain)
 
-                    BatonelaHairline(thickness: 1)
+                        BatonelaHairline(thickness: 1)
 
-                    // 4. Game Center
-                    Button {
-                        gameCenter.showDashboard()
-                    } label: {
                         settingsRow {
-                            Text(progressStore.localized("game_center"))
+                            Text(progressStore.localized("piece_sounds_row"))
                                 .font(BatonelaTypography.body)
                                 .foregroundStyle(BatonelaTheme.ink)
                             Spacer()
-                            Image(systemName: "chevron.right")
-                                .font(.system(size: 13, weight: .regular))
-                                .foregroundStyle(BatonelaTheme.inkSoft)
+                            Toggle("", isOn: $audioEngine.isSoundEnabled)
+                                .labelsHidden()
+                                .tint(BatonelaTheme.coral)
                         }
-                    }
-                    .buttonStyle(.plain)
 
-                    BatonelaHairline(thickness: 1)
+                        BatonelaHairline(thickness: 1)
 
-                    // 5. About
-                    Button {
-                        withAnimation(.easeInOut(duration: 0.25)) {
-                            showAboutDetails.toggle()
-                        }
-                    } label: {
                         settingsRow {
-                            Text(progressStore.localized("about_row"))
+                            Text(progressStore.localized("notifications_row"))
                                 .font(BatonelaTypography.body)
                                 .foregroundStyle(BatonelaTheme.ink)
                             Spacer()
-                            Text("1.0")
-                                .font(BatonelaTypography.body)
-                                .foregroundStyle(BatonelaTheme.inkSoft)
+                            Toggle("", isOn: $notificationManager.isNotificationsEnabled)
+                                .labelsHidden()
+                                .tint(BatonelaTheme.coral)
                         }
+
+                        BatonelaHairline(thickness: 1)
                     }
-                    .buttonStyle(.plain)
 
-                    BatonelaHairline(thickness: 1)
+                    // 2. Unlock All Arts Plaque (250 TL / $15)
+                    unlockAllPlaque
 
-                    if showAboutDetails {
-                        Text(progressStore.localized("about_description"))
-                            .font(BatonelaTypography.body)
-                            .foregroundStyle(BatonelaTheme.inkSoft)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(.vertical, 20)
-                            .transition(.opacity)
+                    // 3. Auxiliary Actions (Restore & Game Center)
+                    VStack(spacing: 0) {
+                        BatonelaHairline(thickness: 1)
+
+                        Button {
+                            Task {
+                                await storeKit.restorePurchases()
+                            }
+                        } label: {
+                            settingsRow {
+                                Text(progressStore.localized("restore_purchases"))
+                                    .font(BatonelaTypography.body)
+                                    .foregroundStyle(BatonelaTheme.ink)
+                                Spacer()
+                                Image(systemName: "arrow.clockwise")
+                                    .font(.system(size: 14, weight: .regular))
+                                    .foregroundStyle(BatonelaTheme.inkSoft)
+                            }
+                        }
+                        .buttonStyle(.plain)
+
+                        BatonelaHairline(thickness: 1)
+
+                        Button {
+                            gameCenter.showDashboard()
+                        } label: {
+                            settingsRow {
+                                Text(progressStore.localized("game_center"))
+                                    .font(BatonelaTypography.body)
+                                    .foregroundStyle(BatonelaTheme.ink)
+                                Spacer()
+                                Image(systemName: "chevron.right")
+                                    .font(.system(size: 13, weight: .regular))
+                                    .foregroundStyle(BatonelaTheme.inkSoft)
+                            }
+                        }
+                        .buttonStyle(.plain)
+
+                        BatonelaHairline(thickness: 1)
                     }
                 }
                 .padding(.horizontal, 24)
+                .padding(.vertical, 24)
+                .frame(maxWidth: 680)
+                .frame(maxWidth: .infinity)
             }
         }
         .background(BatonelaTheme.paper.ignoresSafeArea())
         .navigationBarBackButtonHidden(true)
+        .onAppear {
+            notificationManager.currentLanguage = progressStore.language
+        }
+    }
+
+    private var unlockAllPlaque: some View {
+        let unlockedAll = storeKit.hasUnlockedAllArts
+        let priceText = storeKit.displayPrice(
+            for: StoreKitManager.unlockAllProductID,
+            language: progressStore.language
+        )
+
+        return VStack(alignment: .leading, spacing: 14) {
+            Text(progressStore.localized("unlock_all_arts_title"))
+                .font(BatonelaTypography.levelTitle)
+                .foregroundStyle(BatonelaTheme.ink)
+
+            Text(progressStore.localized("unlock_all_arts_description"))
+                .font(BatonelaTypography.body)
+                .foregroundStyle(BatonelaTheme.inkSoft)
+
+            if unlockedAll {
+                HStack(spacing: 8) {
+                    Rectangle()
+                        .fill(BatonelaTheme.sage)
+                        .frame(width: 22, height: 1.5)
+                    Text(progressStore.localized("all_arts_unlocked_badge"))
+                        .font(BatonelaTypography.label)
+                        .tracking(0.8)
+                        .foregroundStyle(BatonelaTheme.sageDeep)
+                }
+                .padding(.top, 4)
+            } else {
+                Button {
+                    Task {
+                        await storeKit.purchase(productID: StoreKitManager.unlockAllProductID)
+                    }
+                } label: {
+                    Text("\(progressStore.localized("unlock_all_arts_title")) · \(priceText)")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(BatonelaPrimaryButtonStyle(fullWidth: true))
+                .disabled(storeKit.isPurchasing)
+                .padding(.top, 4)
+            }
+        }
+        .padding(20)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            RoundedRectangle(cornerRadius: BatonelaTheme.cornerRadius)
+                .fill(BatonelaTheme.paperDeep)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: BatonelaTheme.cornerRadius)
+                .strokeBorder(BatonelaTheme.hairline, lineWidth: 1)
+        )
     }
 
     private var header: some View {
@@ -135,7 +192,7 @@ struct SettingsView: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(progressStore.localized("back_to_collections"))
+            .accessibilityLabel(progressStore.localized("back_button"))
 
             Text(progressStore.localized("settings_title"))
                 .font(BatonelaTypography.screenTitle)
@@ -145,6 +202,8 @@ struct SettingsView: View {
         }
         .padding(.horizontal, 24)
         .padding(.vertical, 12)
+        .frame(maxWidth: 680)
+        .frame(maxWidth: .infinity)
     }
 
     private func settingsRow<Content: View>(@ViewBuilder content: () -> Content) -> some View {

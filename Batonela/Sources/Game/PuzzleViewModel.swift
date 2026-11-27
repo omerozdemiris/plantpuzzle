@@ -14,7 +14,12 @@ struct PuzzlePiece: Identifiable {
 @MainActor
 final class PuzzleViewModel: ObservableObject {
     let level: FlowerLevel
+    let activeRows: Int
+    let activeCols: Int
+    let activeTotalPieces: Int
+
     private let audioEngine: StringChordEngine
+    private let hapticManager: HapticManager
 
     @Published var pieces: [PuzzlePiece] = []
     @Published var isFlipped: Bool = false
@@ -27,35 +32,42 @@ final class PuzzleViewModel: ObservableObject {
     @Published private(set) var boardSize: CGSize = .zero
     @Published private(set) var pieceSize: CGSize = .zero
 
-    private let edgeInset: CGFloat = 16 // design.md §8: at least 16pt from canvas edges
+    private let edgeInset: CGFloat = 16
     private var dragStartPositions: [Int: CGPoint] = [:]
     private var topZIndex: Double = 10
     private var hasInitializedLayout = false
 
-    init(level: FlowerLevel, audioEngine: StringChordEngine) {
+    init(
+        level: FlowerLevel,
+        difficulty: DifficultyMode,
+        audioEngine: StringChordEngine,
+        hapticManager: HapticManager
+    ) {
         self.level = level
+        let dims = level.gridDimensions(for: difficulty)
+        self.activeRows = dims.rows
+        self.activeCols = dims.cols
+        self.activeTotalPieces = dims.rows * dims.cols
         self.audioEngine = audioEngine
+        self.hapticManager = hapticManager
     }
 
     var mergedGroupCount: Int {
-        guard !pieces.isEmpty else { return level.totalPieces }
+        guard !pieces.isEmpty else { return activeTotalPieces }
         return Set(pieces.map(\.groupID)).count
     }
 
-    /// Progress shown in top-right as e.g. "4 / 9" (`1 / N` at start -> `N / N` when unified)
     var settledPiecesCount: Int {
-        max(1, level.totalPieces - mergedGroupCount + 1)
+        max(1, activeTotalPieces - mergedGroupCount + 1)
     }
 
     var progressRatio: Double {
-        let total = level.totalPieces
+        let total = activeTotalPieces
         guard total > 1 else { return 1.0 }
         let merged = total - mergedGroupCount
         return Double(merged) / Double(total - 1)
     }
 
-    /// Returns which edges of `piece` are already merged with an orthogonal neighbor in the same group,
-    /// so shared `hairline` borders disappear immediately upon merging (`design.md` §8).
     func mergedEdges(for piece: PuzzlePiece) -> Edge.Set {
         if isCompleted { return .all }
         var set: Edge.Set = []
@@ -96,8 +108,8 @@ final class PuzzleViewModel: ObservableObject {
 
         boardSize = CGSize(width: boardW, height: boardH)
         pieceSize = CGSize(
-            width: boardW / CGFloat(level.cols),
-            height: boardH / CGFloat(level.rows)
+            width: boardW / CGFloat(activeCols),
+            height: boardH / CGFloat(activeRows)
         )
 
         if !hasInitializedLayout {
@@ -144,7 +156,7 @@ final class PuzzleViewModel: ObservableObject {
     }
 
     private func setupShuffledPieces() {
-        let total = level.totalPieces
+        let total = activeTotalPieces
         var indices = Array(0..<total)
 
         repeat {
@@ -153,21 +165,21 @@ final class PuzzleViewModel: ObservableObject {
 
         let centerX = canvasSize.width / 2
         let centerY = canvasSize.height / 2
-        let gap: CGFloat = min(8, max(3, 18 / CGFloat(max(level.rows, level.cols))))
+        let gap: CGFloat = min(8, max(2.5, 18 / CGFloat(max(activeRows, activeCols))))
 
-        let gridW = boardSize.width + gap * CGFloat(max(0, level.cols - 1))
-        let gridH = boardSize.height + gap * CGFloat(max(0, level.rows - 1))
+        let gridW = boardSize.width + gap * CGFloat(max(0, activeCols - 1))
+        let gridH = boardSize.height + gap * CGFloat(max(0, activeRows - 1))
         let originX = centerX - gridW / 2 + pieceSize.width / 2
         let originY = centerY - gridH / 2 + pieceSize.height / 2
 
         var newPieces: [PuzzlePiece] = []
         for slotIdx in 0..<total {
             let pieceID = indices[slotIdx]
-            let targetRow = pieceID / level.cols
-            let targetCol = pieceID % level.cols
+            let targetRow = pieceID / activeCols
+            let targetCol = pieceID % activeCols
 
-            let slotRow = slotIdx / level.cols
-            let slotCol = slotIdx % level.cols
+            let slotRow = slotIdx / activeCols
+            let slotCol = slotIdx % activeCols
 
             let rawPos = CGPoint(
                 x: originX + CGFloat(slotCol) * (pieceSize.width + gap),
@@ -193,6 +205,8 @@ final class PuzzleViewModel: ObservableObject {
         guard let dragged = pieces.first(where: { $0.id == pieceID }) else { return }
 
         if dragStartPositions.isEmpty {
+            hapticManager.prepare()
+            hapticManager.piecePickedUp()
             topZIndex += 1
             for i in pieces.indices where pieces[i].groupID == dragged.groupID {
                 dragStartPositions[pieces[i].id] = pieces[i].position
@@ -208,7 +222,6 @@ final class PuzzleViewModel: ObservableObject {
         }
         guard let dragged = pieces.first(where: { $0.id == pieceID }) else { return }
 
-        // Compute clamped group delta so merged pieces stay strictly aligned AND >= 16pt from canvas edges
         var dx = translation.width
         var dy = translation.height
         let minXAllowed = edgeInset + pieceSize.width / 2
@@ -286,6 +299,7 @@ final class PuzzleViewModel: ObservableObject {
         }
 
         movesCount += 1
+        hapticManager.pieceDropped(didMerge: didMergeAny)
 
         if didMergeAny {
             if mergedGroupCount == 1 {

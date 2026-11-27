@@ -1,14 +1,8 @@
 import SwiftUI
 
-/// Gameplay screen ("Sergi Salonu" — `design.md` §8):
-/// - Flat `ivory` (`#FFFEFA`) background
-/// - Top strip: left back arrow, center level name (`20pt` Serif Italic), right progress (`"4 / 9"`)
-/// - Canvas: pieces at least `16pt` from edges, `hairline` edges vanish when merged
-/// - Card flip: bottom-right small secondary button (`1pt` `ink` border, `2pt` corners)
-/// - Completion: quiet museum plaque below canvas (level name + "Tamamlandı.") + single primary button
+/// Gameplay screen ("Sergi Salonu") adaptive across iPhone & iPad in Portrait & Landscape.
 struct PuzzleGameView: View {
     @EnvironmentObject private var progressStore: ProgressStore
-    @EnvironmentObject private var audioEngine: StringChordEngine
     @EnvironmentObject private var gameCenter: GameCenterService
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -23,14 +17,23 @@ struct PuzzleGameView: View {
 
     init(
         level: FlowerLevel,
+        difficulty: DifficultyMode,
         audioEngine: StringChordEngine,
+        hapticManager: HapticManager,
         onSelectNextLevel: @escaping (FlowerLevel) -> Void,
         onDismiss: @escaping () -> Void
     ) {
         self.level = level
         self.onSelectNextLevel = onSelectNextLevel
         self.onDismiss = onDismiss
-        _viewModel = StateObject(wrappedValue: PuzzleViewModel(level: level, audioEngine: audioEngine))
+        _viewModel = StateObject(
+            wrappedValue: PuzzleViewModel(
+                level: level,
+                difficulty: difficulty,
+                audioEngine: audioEngine,
+                hapticManager: hapticManager
+            )
+        )
     }
 
     var body: some View {
@@ -47,7 +50,7 @@ struct PuzzleGameView: View {
                         puzzleCanvas
                         if viewModel.isCompleted || level.allowsFlip {
                             landscapeRightRail
-                                .frame(width: geo.size.width > 900 ? 240 : 196)
+                                .frame(width: geo.size.width > 900 ? 250 : 200)
                         }
                     }
                 } else {
@@ -73,13 +76,19 @@ struct PuzzleGameView: View {
         .onAppear {
             sliceImages = ArtworkLoader.sliceImages(
                 named: level.artworkName,
-                rows: level.rows,
-                cols: level.cols
+                rows: viewModel.activeRows,
+                cols: viewModel.activeCols
             )
-            textChunks = level.textChunks(for: progressStore.language)
+            textChunks = level.textChunks(
+                for: progressStore.language,
+                pieceCount: viewModel.activeTotalPieces
+            )
         }
         .onChange(of: progressStore.language) { _, newLang in
-            textChunks = level.textChunks(for: newLang)
+            textChunks = level.textChunks(
+                for: newLang,
+                pieceCount: viewModel.activeTotalPieces
+            )
         }
         .onChange(of: viewModel.isCompleted) { _, completed in
             guard completed, !didReportCompletion else { return }
@@ -100,8 +109,6 @@ struct PuzzleGameView: View {
             )
         }
     }
-
-    // MARK: - Top Strip (`design.md` §8)
 
     private var topStrip: some View {
         HStack {
@@ -124,7 +131,7 @@ struct PuzzleGameView: View {
 
             Spacer()
 
-            Text("\(viewModel.settledPiecesCount) / \(level.totalPieces)")
+            Text("\(viewModel.settledPiecesCount) / \(viewModel.activeTotalPieces)")
                 .font(BatonelaTypography.label)
                 .tracking(0.8)
                 .foregroundStyle(BatonelaTheme.inkSoft)
@@ -136,12 +143,9 @@ struct PuzzleGameView: View {
         .background(BatonelaTheme.ivory)
     }
 
-    // MARK: - Canvas
-
     private var puzzleCanvas: some View {
         GeometryReader { canvasGeo in
             ZStack {
-                // Subtle museum mounting frame
                 RoundedRectangle(cornerRadius: BatonelaTheme.cornerRadius)
                     .strokeBorder(
                         BatonelaTheme.hairline.opacity(viewModel.isCompleted ? 0.85 : 0.55),
@@ -160,7 +164,7 @@ struct PuzzleGameView: View {
                         size: viewModel.pieceSize,
                         isFlipped: viewModel.isFlipped,
                         mergedEdges: viewModel.mergedEdges(for: piece),
-                        totalPieces: level.totalPieces
+                        totalPieces: viewModel.activeTotalPieces
                     )
                     .position(piece.position)
                     .zIndex(piece.zIndex)
@@ -184,8 +188,6 @@ struct PuzzleGameView: View {
         }
     }
 
-    // MARK: - Card Flip Secondary Button
-
     private var flipSecondaryButton: some View {
         Button {
             viewModel.toggleFlip(reduceMotion: reduceMotion)
@@ -194,8 +196,6 @@ struct PuzzleGameView: View {
         }
         .buttonStyle(BatonelaSecondaryButtonStyle(height: 44))
     }
-
-    // MARK: - Portrait Completion Plaque (`design.md` §8)
 
     private var completionPlaque: some View {
         VStack(spacing: 16) {
@@ -235,8 +235,6 @@ struct PuzzleGameView: View {
         .background(BatonelaTheme.ivory)
         .animation(.easeInOut(duration: 0.35), value: viewModel.isCompleted)
     }
-
-    // MARK: - Landscape Side Rail
 
     private var landscapeRightRail: some View {
         VStack(alignment: .leading, spacing: 20) {

@@ -7,11 +7,13 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0089389FB52569E6D687BA4B /* MainMenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43096F4CB8247D1D23D18AEC /* MainMenuView.swift */; };
 		149794E852D8D243E990D3D1 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD844A491066D201009B0CE8 /* SettingsView.swift */; };
 		19343883780D835B24FF5E6B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E019B9BD447645713D6EE0C0 /* Assets.xcassets */; };
 		1C3E44D816D145C0983E641A /* Batonela.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 50CEB0DC0786DFEE507F820F /* Batonela.storekit */; };
 		1ED9AB5D26B80BA52B6697C3 /* PuzzleViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5AE1D637E767104C7ED6100 /* PuzzleViewModel.swift */; };
 		2174095428D2FD0EF541126F /* BatonelaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3977FE86A6EEE7443D479965 /* BatonelaApp.swift */; };
+		287B8EFD9C08BCFAE3737EB8 /* ForegroundAudioLooper.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF4A573DD67E61D1B4A4EC50 /* ForegroundAudioLooper.swift */; };
 		3A35ECF0D4F818FD190FC1F4 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 079404AC31AFE9BDCE652083 /* Localizable.xcstrings */; };
 		46BA23870AC932D1E20F64F0 /* PuzzlePieceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47BB885B01EE24E02825883C /* PuzzlePieceView.swift */; };
 		5704A00D5FA06F01672C9BC0 /* BatonelaStrings.sf2 in Resources */ = {isa = PBXBuildFile; fileRef = D487DC6D2A6E85F4024732D8 /* BatonelaStrings.sf2 */; };
@@ -19,11 +21,16 @@
 		62199A985AD323E9C388E51E /* Artworks in Resources */ = {isa = PBXBuildFile; fileRef = 2F52866972A843AC04584F22 /* Artworks */; };
 		6B0E1ED3C518823AF0F74523 /* StoreKitManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D198D99EC89D17C839A84B0 /* StoreKitManager.swift */; };
 		6E9CEA14D54DF5D63DEC9F8C /* StringChordEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A72AD2F040906DFDD53A6F4 /* StringChordEngine.swift */; };
+		7B22A5D5A92EFA8F4AC27071 /* DifficultyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7B0A156401449966575AD67 /* DifficultyView.swift */; };
+		98A2B83BF262A288E66BCC4F /* LanguageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0330BD4FDED90E958F5D9B0 /* LanguageView.swift */; };
 		9F23D485730FB7CB543D0B11 /* BotanicalCatalog.json in Resources */ = {isa = PBXBuildFile; fileRef = CB06DDA6661CA5F33BA2F237 /* BotanicalCatalog.json */; };
+		A35237895EF3C945B064A1BF /* HapticManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA58609A6D40B71487EA76A9 /* HapticManager.swift */; };
 		A4E983501E383371A9A2DFEA /* ArtworkLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDFBD84322202242650365F2 /* ArtworkLoader.swift */; };
+		AB508E23FD3A8552CB8FF611 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E7F917C8C2549305DEA940E /* NotificationManager.swift */; };
 		B330F78974ABDB931254FBE1 /* GameCenterService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 172A721B19F015C5D79F2781 /* GameCenterService.swift */; };
 		CE8BE0802B214A6EF9EC331A /* FlowerCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B5D2E2C9E9E641A4BB1B679 /* FlowerCatalog.swift */; };
 		D39BD455C88E5D068DB6ED9F /* CollectionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9D87C755E8F2D4322F4534D /* CollectionsView.swift */; };
+		D7CA47B5D29C8999139C1A02 /* foreground.wav in Resources */ = {isa = PBXBuildFile; fileRef = D71C1AA12B87602BECBE6FB8 /* foreground.wav */; };
 		DE6A556884D7197143076F93 /* PuzzleGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C9C2A6C5E144E5C15F185CA /* PuzzleGameView.swift */; };
 		E60224C58651F9BCCE89231C /* ProgressStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 242EA1338870A698A7947E66 /* ProgressStore.swift */; };
 		F89FAA42F5D630AF0394803E /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8345904186E386C149883E0C /* SplashView.swift */; };
@@ -31,10 +38,12 @@
 
 /* Begin PBXFileReference section */
 		079404AC31AFE9BDCE652083 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		0E7F917C8C2549305DEA940E /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
 		172A721B19F015C5D79F2781 /* GameCenterService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameCenterService.swift; sourceTree = "<group>"; };
 		242EA1338870A698A7947E66 /* ProgressStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressStore.swift; sourceTree = "<group>"; };
 		2F52866972A843AC04584F22 /* Artworks */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Artworks; path = Batonela/Resources/Artworks; sourceTree = SOURCE_ROOT; };
 		3977FE86A6EEE7443D479965 /* BatonelaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatonelaApp.swift; sourceTree = "<group>"; };
+		43096F4CB8247D1D23D18AEC /* MainMenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainMenuView.swift; sourceTree = "<group>"; };
 		46B4F4D3AEDBC859F9CE9E1E /* Batonela.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Batonela.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		47BB885B01EE24E02825883C /* PuzzlePieceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzlePieceView.swift; sourceTree = "<group>"; };
 		50CEB0DC0786DFEE507F820F /* Batonela.storekit */ = {isa = PBXFileReference; path = Batonela.storekit; sourceTree = "<group>"; };
@@ -44,12 +53,17 @@
 		8A72AD2F040906DFDD53A6F4 /* StringChordEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StringChordEngine.swift; sourceTree = "<group>"; };
 		8C9C2A6C5E144E5C15F185CA /* PuzzleGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzleGameView.swift; sourceTree = "<group>"; };
 		A7588B36F0F0283CFD437012 /* BatonelaDesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatonelaDesignSystem.swift; sourceTree = "<group>"; };
+		AA58609A6D40B71487EA76A9 /* HapticManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticManager.swift; sourceTree = "<group>"; };
 		AD844A491066D201009B0CE8 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		BDFBD84322202242650365F2 /* ArtworkLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkLoader.swift; sourceTree = "<group>"; };
+		C0330BD4FDED90E958F5D9B0 /* LanguageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageView.swift; sourceTree = "<group>"; };
+		C7B0A156401449966575AD67 /* DifficultyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DifficultyView.swift; sourceTree = "<group>"; };
 		C9D87C755E8F2D4322F4534D /* CollectionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionsView.swift; sourceTree = "<group>"; };
 		CB06DDA6661CA5F33BA2F237 /* BotanicalCatalog.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = BotanicalCatalog.json; sourceTree = "<group>"; };
+		CF4A573DD67E61D1B4A4EC50 /* ForegroundAudioLooper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForegroundAudioLooper.swift; sourceTree = "<group>"; };
 		D487DC6D2A6E85F4024732D8 /* BatonelaStrings.sf2 */ = {isa = PBXFileReference; path = BatonelaStrings.sf2; sourceTree = "<group>"; };
 		D5AE1D637E767104C7ED6100 /* PuzzleViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzleViewModel.swift; sourceTree = "<group>"; };
+		D71C1AA12B87602BECBE6FB8 /* foreground.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = foreground.wav; sourceTree = "<group>"; };
 		E019B9BD447645713D6EE0C0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -86,6 +100,7 @@
 		30C4BF4AC794DA860B7611E9 /* Audio */ = {
 			isa = PBXGroup;
 			children = (
+				CF4A573DD67E61D1B4A4EC50 /* ForegroundAudioLooper.swift */,
 				8A72AD2F040906DFDD53A6F4 /* StringChordEngine.swift */,
 			);
 			path = Audio;
@@ -103,6 +118,8 @@
 			isa = PBXGroup;
 			children = (
 				172A721B19F015C5D79F2781 /* GameCenterService.swift */,
+				AA58609A6D40B71487EA76A9 /* HapticManager.swift */,
+				0E7F917C8C2549305DEA940E /* NotificationManager.swift */,
 				242EA1338870A698A7947E66 /* ProgressStore.swift */,
 				6D198D99EC89D17C839A84B0 /* StoreKitManager.swift */,
 			);
@@ -132,6 +149,7 @@
 			isa = PBXGroup;
 			children = (
 				D487DC6D2A6E85F4024732D8 /* BatonelaStrings.sf2 */,
+				D71C1AA12B87602BECBE6FB8 /* foreground.wav */,
 			);
 			name = Audio;
 			path = Batonela/Resources/Audio;
@@ -174,6 +192,9 @@
 				BDFBD84322202242650365F2 /* ArtworkLoader.swift */,
 				A7588B36F0F0283CFD437012 /* BatonelaDesignSystem.swift */,
 				C9D87C755E8F2D4322F4534D /* CollectionsView.swift */,
+				C7B0A156401449966575AD67 /* DifficultyView.swift */,
+				C0330BD4FDED90E958F5D9B0 /* LanguageView.swift */,
+				43096F4CB8247D1D23D18AEC /* MainMenuView.swift */,
 				8C9C2A6C5E144E5C15F185CA /* PuzzleGameView.swift */,
 				47BB885B01EE24E02825883C /* PuzzlePieceView.swift */,
 				AD844A491066D201009B0CE8 /* SettingsView.swift */,
@@ -245,6 +266,7 @@
 				5704A00D5FA06F01672C9BC0 /* BatonelaStrings.sf2 in Resources */,
 				9F23D485730FB7CB543D0B11 /* BotanicalCatalog.json in Resources */,
 				3A35ECF0D4F818FD190FC1F4 /* Localizable.xcstrings in Resources */,
+				D7CA47B5D29C8999139C1A02 /* foreground.wav in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -259,8 +281,14 @@
 				2174095428D2FD0EF541126F /* BatonelaApp.swift in Sources */,
 				5878649F5B0711480FC8D51F /* BatonelaDesignSystem.swift in Sources */,
 				D39BD455C88E5D068DB6ED9F /* CollectionsView.swift in Sources */,
+				7B22A5D5A92EFA8F4AC27071 /* DifficultyView.swift in Sources */,
 				CE8BE0802B214A6EF9EC331A /* FlowerCatalog.swift in Sources */,
+				287B8EFD9C08BCFAE3737EB8 /* ForegroundAudioLooper.swift in Sources */,
 				B330F78974ABDB931254FBE1 /* GameCenterService.swift in Sources */,
+				A35237895EF3C945B064A1BF /* HapticManager.swift in Sources */,
+				98A2B83BF262A288E66BCC4F /* LanguageView.swift in Sources */,
+				0089389FB52569E6D687BA4B /* MainMenuView.swift in Sources */,
+				AB508E23FD3A8552CB8FF611 /* NotificationManager.swift in Sources */,
 				E60224C58651F9BCCE89231C /* ProgressStore.swift in Sources */,
 				DE6A556884D7197143076F93 /* PuzzleGameView.swift in Sources */,
 				46BA23870AC932D1E20F64F0 /* PuzzlePieceView.swift in Sources */,
@@ -406,9 +434,6 @@
 				INFOPLIST_FILE = Batonela/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Batonela;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIRequiresFullScreen = NO;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -418,6 +443,10 @@
 				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.omerozdemir.batonela;
 				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_VERSION = 5.9;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -435,9 +464,6 @@
 				INFOPLIST_FILE = Batonela/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Batonela;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIRequiresFullScreen = NO;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -447,6 +473,10 @@
 				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.omerozdemir.batonela;
 				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_VERSION = 5.9;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};

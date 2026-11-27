@@ -3,14 +3,20 @@ import StoreKit
 
 @MainActor
 final class StoreKitManager: ObservableObject {
+    static let unlockAllProductID = "com.omerozdemir.batonela.unlock_all"
+
     static var productIDs: [String] {
-        FlowerCatalog.groups.compactMap(\.iapProductID)
+        [unlockAllProductID] + FlowerCatalog.groups.compactMap(\.iapProductID)
     }
 
     @Published private(set) var productsByID: [String: Product] = [:]
     @Published private(set) var purchasedProductIDs: Set<String> = []
     @Published private(set) var isPurchasing = false
     @Published var errorMessage: String?
+
+    var hasUnlockedAllArts: Bool {
+        purchasedProductIDs.contains(Self.unlockAllProductID)
+    }
 
     private var updatesTask: Task<Void, Never>?
 
@@ -88,10 +94,16 @@ final class StoreKitManager: ObservableObject {
     }
 
     func displayPrice(for productID: String, language: AppLanguage) -> String {
-        if let product = productsByID[productID] {
+        if productID == Self.unlockAllProductID {
+            if let product = productsByID[productID], language != .tr {
+                return product.displayPrice
+            }
+            return language == .tr ? "250 TL" : (productsByID[productID]?.displayPrice ?? "$15")
+        }
+        if let product = productsByID[productID], language != .tr {
             return product.displayPrice
         }
-        return language == .tr ? "100 TL" : "$9.99"
+        return language == .tr ? "29,99 TL" : (productsByID[productID]?.displayPrice ?? "$1.99")
     }
 
     private func listenForTransactionUpdates() -> Task<Void, Never> {
