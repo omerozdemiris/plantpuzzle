@@ -1,8 +1,8 @@
 import AVFoundation
 import Foundation
 
-/// Real-time acoustic chamber string ensemble chord engine (`AVAudioEngine` + `AVAudioUnitSampler` + `AVAudioUnitEQ` + `AVAudioUnitReverb`).
-/// Plays warm, natural broken chords (arpeggios) for positive/negative/completion feedback.
+/// Real-time Classical Orchestra String Ensemble chord engine (`AVAudioEngine` + `AVAudioUnitSampler` + `AVAudioUnitEQ` + `AVAudioUnitReverb`).
+/// Tuned with expressive touch-sensitivity (crescendo velocity curves), tight press durations, and a single warm resolution chord on completion.
 @MainActor
 final class StringChordEngine: ObservableObject {
     @Published var isSoundEnabled: Bool = true {
@@ -50,17 +50,17 @@ final class StringChordEngine: ObservableObject {
         lowWarmth.filterType = .parametric
         lowWarmth.frequency = 240
         lowWarmth.bandwidth = 1.1
-        lowWarmth.gain = 3.0
+        lowWarmth.gain = 2.0
         lowWarmth.bypass = false
 
-        // Band 1: Gentle acoustic air preservation up to 5500 Hz for natural classical strings
+        // Band 1: Smooth acoustic air preservation up to 5200 Hz
         let highDamp = warmthEQ.bands[1]
         highDamp.filterType = .lowPass
-        highDamp.frequency = 5500
+        highDamp.frequency = 5200
         highDamp.bypass = false
 
         reverb.loadFactoryPreset(.mediumHall)
-        reverb.wetDryMix = 26
+        reverb.wetDryMix = 24
 
         sampler.overallGain = 0.0
 
@@ -102,7 +102,8 @@ final class StringChordEngine: ObservableObject {
         }
     }
 
-    /// Plays a warm, uplifting Major / Maj7 chamber string broken chord on correct placement.
+    /// Plays a crisp, uplifting Major / Maj7 broken chord with gentle fade-in velocity touch
+    /// and a short, clean press duration (~380ms) on correct merge.
     func playPositiveArpeggio(progressRatio: Double) {
         guard isSoundEnabled else { return }
         ensureRunning()
@@ -111,15 +112,17 @@ final class StringChordEngine: ObservableObject {
         let rootIdx = min(positiveRoots.count - 1, Int(clamped * Double(positiveRoots.count - 1)))
         let root = positiveRoots[rootIdx]
 
-        let useMaj7 = (positiveStepIndex % 2 == 1) || clamped > 0.5
+        let useMaj7 = (positiveStepIndex % 2 == 1) || clamped > 0.45
         positiveStepIndex += 1
 
-        let intervals: [UInt8] = useMaj7 ? [0, 4, 7, 11, 12] : [0, 4, 7, 12]
+        let intervals: [UInt8] = useMaj7 ? [0, 4, 7, 11] : [0, 4, 7, 12]
         let notes = intervals.map { root + $0 }
-        scheduleArpeggio(notes: notes, staggerMs: 75, holdMs: 980, velocity: 108)
+        // Expressive touch-sensitive crescendo across the broken chord
+        let velocities: [UInt8] = [56, 70, 84, 94]
+        scheduleArpeggio(notes: notes, velocities: velocities, staggerMs: 42, holdMs: 380)
     }
 
-    /// Plays a dark, gentle Minor / Maj7b5 broken chord on wrong placement.
+    /// Plays a brief, delicate Minor / Maj7b5 broken chord on wrong placement.
     func playNegativeArpeggio() {
         guard isSoundEnabled else { return }
         ensureRunning()
@@ -128,58 +131,38 @@ final class StringChordEngine: ObservableObject {
         let useMaj7b5 = Bool.random()
         let intervals: [UInt8] = useMaj7b5 ? [0, 4, 6, 11] : [0, 3, 7, 10]
         let notes = intervals.map { root + $0 }
-        scheduleArpeggio(notes: notes, staggerMs: 90, holdMs: 880, velocity: 98)
+        let velocities: [UInt8] = [48, 56, 62, 54]
+        scheduleArpeggio(notes: notes, velocities: velocities, staggerMs: 52, holdMs: 320)
     }
 
-    /// Plays a 4-second warm acoustic string cadence upon completion.
+    /// Plays a single warm, luminous resolution chord (Fmaj9) with soft fade-in touch upon level completion.
     func playCompletionCadence() {
         guard isSoundEnabled else { return }
         ensureRunning()
-        cancelScheduledTasks()
 
-        let chords: [(notes: [UInt8], delayMs: UInt64, holdMs: UInt64, staggerMs: UInt64)] = [
-            ([48, 57, 60, 64, 69], 0, 1400, 80),          // Fmaj7/C
-            ([50, 59, 62, 67, 71], 1250, 1400, 80),       // G6/D
-            ([48, 55, 60, 64, 67, 71], 2500, 2100, 85)    // Cmaj7 resolution
-        ]
-
-        for chord in chords {
-            let task = Task { @MainActor in
-                if chord.delayMs > 0 {
-                    try? await Task.sleep(nanoseconds: chord.delayMs * 1_000_000)
-                }
-                guard !Task.isCancelled, self.isSoundEnabled else { return }
-                self.scheduleArpeggio(
-                    notes: chord.notes,
-                    staggerMs: chord.staggerMs,
-                    holdMs: chord.holdMs,
-                    velocity: 112,
-                    clearExisting: false
-                )
-            }
-            activeTasks.append(task)
-        }
+        // Single warm Cmaj9 / Fmaj9-style symphonic chord
+        let notes: [UInt8] = [48, 55, 60, 64, 67, 71]
+        let velocities: [UInt8] = [58, 68, 78, 86, 94, 98]
+        scheduleArpeggio(notes: notes, velocities: velocities, staggerMs: 50, holdMs: 850)
     }
 
     private func scheduleArpeggio(
         notes: [UInt8],
+        velocities: [UInt8],
         staggerMs: UInt64,
-        holdMs: UInt64,
-        velocity: UInt8,
-        clearExisting: Bool = true
+        holdMs: UInt64
     ) {
-        if clearExisting {
-            cancelScheduledTasks()
-        }
+        cancelScheduledTasks()
 
         for (idx, note) in notes.enumerated() {
             let startDelay = UInt64(idx) * staggerMs
+            let vel = idx < velocities.count ? velocities[idx] : (velocities.last ?? 80)
             let task = Task { @MainActor in
                 if startDelay > 0 {
                     try? await Task.sleep(nanoseconds: startDelay * 1_000_000)
                 }
                 guard !Task.isCancelled, self.isSoundEnabled else { return }
-                self.sampler.startNote(note, withVelocity: velocity, onChannel: 0)
+                self.sampler.startNote(note, withVelocity: vel, onChannel: 0)
 
                 try? await Task.sleep(nanoseconds: holdMs * 1_000_000)
                 self.sampler.stopNote(note, onChannel: 0)

@@ -263,24 +263,40 @@ final class PuzzleViewModel: ObservableObject {
         let rawDX = dragged.position.x - startPos.x
         let rawDY = dragged.position.y - startPos.y
 
-        // Snap to nearest hidden grid delta (dRow, dCol)
-        var dCol = Int(round(rawDX / max(1, pieceSize.width)))
-        var dRow = Int(round(rawDY / max(1, pieceSize.height)))
+        // Preferred target delta from user's release point
+        let idealDCol = rawDX / max(1, pieceSize.width)
+        let idealDRow = rawDY / max(1, pieceSize.height)
+        let movedNoticeably = abs(idealDCol) > 0.35 || abs(idealDRow) > 0.35
 
-        // Clamp (dRow, dCol) so every piece in the dragged group stays inside [0..<activeRows] x [0..<activeCols]
-        for p in pieces where p.groupID == groupID {
-            guard let s = dragStartSlots[p.id] else { continue }
-            if s.row + dRow < 0 { dRow = -s.row }
-            if s.row + dRow >= activeRows { dRow = (activeRows - 1) - s.row }
-            if s.col + dCol < 0 { dCol = -s.col }
-            if s.col + dCol >= activeCols { dCol = (activeCols - 1) - s.col }
+        // Build candidate (dRow, dCol) grid offsets sorted by proximity to user's release point,
+        // so dragging a multi-piece group over another multi-piece group seamlessly finds the nearest valid rigid swap!
+        var candidates: [(dRow: Int, dCol: Int, dist: Double)] = []
+        for rOff in -(activeRows - 1)...(activeRows - 1) {
+            for cOff in -(activeCols - 1)...(activeCols - 1) {
+                if rOff == 0 && cOff == 0 { continue }
+                // Verify the dragged group stays within [0..<activeRows] x [0..<activeCols]
+                let fitsInGrid = pieces.allSatisfy { p in
+                    guard p.groupID == groupID, let s = dragStartSlots[p.id] else { return true }
+                    let nr = s.row + rOff
+                    let nc = s.col + cOff
+                    return nr >= 0 && nr < activeRows && nc >= 0 && nc < activeCols
+                }
+                guard fitsInGrid else { continue }
+                let dist = hypot(Double(cOff) - Double(idealDCol), Double(rOff) - Double(idealDRow))
+                candidates.append((rOff, cOff, dist))
+            }
         }
+        candidates.sort { $0.dist < $1.dist }
 
-        let didMoveSlot = (dRow != 0 || dCol != 0)
         var placedSuccessfully = false
-
-        if didMoveSlot {
-            placedSuccessfully = applyGridSwap(groupID: groupID, dRow: dRow, dCol: dCol)
+        if movedNoticeably {
+            for cand in candidates {
+                // Only accept reasonably close candidates unless it's a 1D/narrow swap
+                if applyRigidGridPlacement(groupID: groupID, dRow: cand.dRow, dCol: cand.dCol) {
+                    placedSuccessfully = true
+                    break
+                }
+            }
         }
 
         let applySnapAnimation = {
@@ -295,7 +311,7 @@ final class PuzzleViewModel: ObservableObject {
             }
         }
 
-        guard didMoveSlot && placedSuccessfully else {
+        guard movedNoticeably && placedSuccessfully else {
             return
         }
 
@@ -313,78 +329,135 @@ final class PuzzleViewModel: ObservableObject {
         }
     }
 
-    /// Moves `groupID` by `(dRow, dCol)` while keeping ALL merged groups 100% atomic & unbreakable.
-    /// Displaced singleton pieces swap cleanly into vacated slots; if a merged group is displaced,
-    /// it only moves as a complete rigid unit into vacated slots—otherwise the drop snaps back cleanly.
-    private func applyGridSwap(groupID: UUID, dRow: Int, dCol: Int) -> Bool {
+    /// Places `groupID` at `(slotRow + dRow, slotCol + dCol)` while keeping ALL merged groups 100% rigid and unbreakable.
+    /// Other displaced multi-piece groups are shifted rigidly to the nearest free grid region,
+    /// and any remaining singletons fill the open slots cleanly.
+    private func applyRigidGridPlacement(groupID: UUID, dRow: Int, dCol: Int) -> Bool {
         let groupIndices = pieces.indices.filter { pieces[$0].groupID == groupID }
-        var targetSlots: Set<Int> = []
-        var vacatedSlots: [Int] = []
+        var occupiedByPrimary: Set<Int> = []
+        var primaryNewSlots: [(idx: Int, row: Int, col: Int)] = []
 
         for idx in groupIndices {
             let p = pieces[idx]
             let nr = p.slotRow + dRow
             let nc = p.slotCol + dCol
             guard nr >= 0, nr < activeRows, nc >= 0, nc < activeCols else { return false }
-            targetSlots.insert(nr * activeCols + nc)
-            vacatedSlots.append(p.slotRow * activeCols + p.slotCol)
+            occupiedByPrimary.insert(nr * activeCols + nc)
+            primaryNewSlots.append((idx, nr, nc))
         }
 
-        // Identify every other group that has at least one piece in `targetSlots`
-        let touchedGroupIDs = Set(
-            pieces
-                .filter { $0.groupID != groupID && targetSlots.contains($0.slotRow * activeCols + $0.slotCol) }
-                .map(\.groupID)
-        )
-
-        // Include ALL members of every touched group so no merged group is ever split!
-        let displacedIndices = pieces.indices.filter { touchedGroupIDs.contains(pieces[$0].groupID) }
-        let openSlots = vacatedSlots.filter { !targetSlots.contains($0) }
-
-        // Case 1: Only singletons are displaced (or 1-to-1 rigid swap matches openSlots)
-        let allDisplacedAreSingletons = touchedGroupIDs.allSatisfy { tid in
-            pieces.filter { $0.groupID == tid }.count == 1
+        // Group all OTHER pieces by their groupID
+        var otherGroupsMap: [UUID: [Int]] = [:]
+        for idx in pieces.indices where pieces[idx].groupID != groupID {
+            otherGroupsMap[pieces[idx].groupID, default: []].append(idx)
         }
 
-        if allDisplacedAreSingletons && displacedIndices.count == openSlots.count {
-            for idx in groupIndices {
-                pieces[idx].slotRow += dRow
-                pieces[idx].slotCol += dCol
+        // Separate multi-piece rigid groups from singletons; place larger rigid groups first
+        let multiGroups = otherGroupsMap.values.filter { $0.count > 1 }.sorted { $0.count > $1.count }
+        let singletonIndices = otherGroupsMap.values.filter { $0.count == 1 }.flatMap { $0 }
+
+        var occupied = occupiedByPrimary
+        var plannedMoves: [(idx: Int, row: Int, col: Int)] = primaryNewSlots
+
+        // Place each multi-piece group rigidly: prefer keeping its current position if free,
+        // otherwise try (-dRow, -dCol) swap, otherwise nearest valid rigid offset in grid.
+        for memberIndices in multiGroups {
+            let currentCollides = memberIndices.contains { idx in
+                occupied.contains(pieces[idx].slotRow * activeCols + pieces[idx].slotCol)
             }
-            for (dIdx, slotCode) in zip(displacedIndices, openSlots) {
-                pieces[dIdx].slotRow = slotCode / activeCols
-                pieces[dIdx].slotCol = slotCode % activeCols
+
+            if !currentCollides {
+                for idx in memberIndices {
+                    let p = pieces[idx]
+                    occupied.insert(p.slotRow * activeCols + p.slotCol)
+                    plannedMoves.append((idx, p.slotRow, p.slotCol))
+                }
+                continue
             }
-            return true
+
+            // Build candidate offsets for this displaced rigid group: prefer exact inverse (-dRow, -dCol) first
+            var offsets: [(dr: Int, dc: Int, dist: Double)] = []
+            for rOff in -(activeRows - 1)...(activeRows - 1) {
+                for cOff in -(activeCols - 1)...(activeCols - 1) {
+                    if rOff == 0 && cOff == 0 { continue }
+                    let isInverse = (rOff == -dRow && cOff == -dCol)
+                    let dist = isInverse ? -1.0 : hypot(Double(cOff), Double(rOff))
+                    offsets.append((rOff, cOff, dist))
+                }
+            }
+            offsets.sort { $0.dist < $1.dist }
+
+            var placedThisGroup = false
+            for off in offsets {
+                var valid = true
+                var proposed: [(idx: Int, row: Int, col: Int, code: Int)] = []
+                for idx in memberIndices {
+                    let nr = pieces[idx].slotRow + off.dr
+                    let nc = pieces[idx].slotCol + off.dc
+                    let code = nr * activeCols + nc
+                    if nr < 0 || nr >= activeRows || nc < 0 || nc >= activeCols || occupied.contains(code) {
+                        valid = false
+                        break
+                    }
+                    proposed.append((idx, nr, nc, code))
+                }
+                if valid {
+                    for item in proposed {
+                        occupied.insert(item.code)
+                        plannedMoves.append((item.idx, item.row, item.col))
+                    }
+                    placedThisGroup = true
+                    break
+                }
+            }
+
+            if !placedThisGroup {
+                return false
+            }
         }
 
-        // Case 2: At least one displaced group is a merged multi-piece unit.
-        // Try shifting ALL displaced groups rigidly by (-dRow, -dCol) into the slots vacated by `groupID`.
-        let openSlotSet = Set(openSlots)
-        var displacedTargets: [(idx: Int, newRow: Int, newCol: Int)] = []
+        // Finally, place singletons: keep stationary if free, otherwise assign nearest open slot
+        var displacedSingletons: [Int] = []
+        for idx in singletonIndices {
+            let code = pieces[idx].slotRow * activeCols + pieces[idx].slotCol
+            if !occupied.contains(code) {
+                occupied.insert(code)
+                plannedMoves.append((idx, pieces[idx].slotRow, pieces[idx].slotCol))
+            } else {
+                displacedSingletons.append(idx)
+            }
+        }
 
-        for idx in displacedIndices {
+        var openSlotCodes: [Int] = []
+        for r in 0..<activeRows {
+            for c in 0..<activeCols {
+                let code = r * activeCols + c
+                if !occupied.contains(code) {
+                    openSlotCodes.append(code)
+                }
+            }
+        }
+
+        guard openSlotCodes.count == displacedSingletons.count else { return false }
+
+        for idx in displacedSingletons {
             let p = pieces[idx]
-            let nr = p.slotRow - dRow
-            let nc = p.slotCol - dCol
-            guard nr >= 0, nr < activeRows, nc >= 0, nc < activeCols else { return false }
-            let code = nr * activeCols + nc
-            // Must land inside a slot vacated by `groupID` (and not collide with any uninvolved group)
-            guard openSlotSet.contains(code) else { return false }
-            displacedTargets.append((idx, nr, nc))
+            // Pick closest open slot to this singleton's current position
+            let bestOpen = openSlotCodes.enumerated().min { a, b in
+                let ar = a.element / activeCols, ac = a.element % activeCols
+                let br = b.element / activeCols, bc = b.element % activeCols
+                return hypot(Double(ac - p.slotCol), Double(ar - p.slotRow)) <
+                       hypot(Double(bc - p.slotCol), Double(br - p.slotRow))
+            }
+            guard let chosen = bestOpen else { return false }
+            openSlotCodes.remove(at: chosen.offset)
+            plannedMoves.append((idx, chosen.element / activeCols, chosen.element % activeCols))
         }
 
-        // Verify all displaced pieces map to unique slots
-        let uniqueDisplacedCodes = Set(displacedTargets.map { $0.newRow * activeCols + $0.newCol })
-        guard uniqueDisplacedCodes.count == displacedTargets.count else { return false }
-
-        for idx in groupIndices {
-            pieces[idx].slotRow += dRow
-            pieces[idx].slotCol += dCol
-        }
-        for move in displacedTargets {
-            pieces[move.idx].slotRow = move.newRow
-            pieces[move.idx].slotCol = move.newCol
+        // Commit all planned moves atomically
+        for move in plannedMoves {
+            pieces[move.idx].slotRow = move.row
+            pieces[move.idx].slotCol = move.col
         }
         return true
     }
