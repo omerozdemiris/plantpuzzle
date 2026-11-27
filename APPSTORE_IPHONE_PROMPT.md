@@ -1,11 +1,11 @@
 # Batonela — App Store iPhone Mağaza Görseli Promptu (Dynamic Island)
 
-> **Amaç:** Oyundan aldığın her bir iPhone ekran görüntüsünü, App Store'a uygun **Dynamic Island'lı iPhone mockup'ı** ve Batonela'nın **çiçekli, sade, modern ve şık** suluboya kağıt estetiğiyle tek bir mağaza görseline dönüştürmek.
+> **Amaç:** Oyundan aldığın her bir iPhone ekran görüntüsünü, App Store'a uygun **Dynamic Island'lı iPhone mockup'ı** ve Batonela'nın **çiçekli, sade, modern ve şık** suluboya kağıt estetiğiyle tek bir Türkçe mağaza görseline dönüştürmek.
 
 ## Nasıl Kullanılır?
 1. Gemini'ye **tek seferde 1 adet** iPhone oyun ekran görüntüsü yükle (her ekran görüntüsü için ayrı sohbet/üretim açman en temiz sonucu verir).
-2. Aşağıdaki `PROMPT` bloğunu kopyala.
-3. İçindeki `[HEADLINE]` ve `[SUBTITLE]` kısımlarını o ekran görüntüsüne uygun Türkçe veya İngilizce başlıkla değiştir (aşağıda hazır örnekler var).
+2. Aşağıdaki `PROMPT` bloğunu kopyalayıp yapıştır.
+3. İçindeki `[BAŞLIK]` ve `[ALT_BAŞLIK]` kısımlarını o ekran görüntüsüne uygun Türkçe metinle değiştir (örnekler aşağıda; istersen boş bırakıp ekran görüntüsüne göre otomatik Türkçe başlık üretmesini de isteyebilirsin).
 4. Görseli üret; çıktı `9:16` üretilirse bile güvenli kenar boşlukları sayesinde App Store'un **1320 × 2868 px** (6.9") veya **1290 × 2796 px** (6.7") ölçüsüne kırpılmadan tam oturacaktır.
 
 ---
@@ -13,39 +13,39 @@
 ## GEMINI PROMPT (Kopyala & Yapıştır)
 
 ```text
-Create ONE single App Store promotional screenshot image using the attached iPhone gameplay screenshot.
+Ekteki iPhone oyun ekran görüntüsünü kullanarak TEK BİR adet Apple App Store tanıtım mağaza görseli oluştur.
 
-CRITICAL OUTPUT DIMENSIONS & ASPECT RATIO (DO NOT IGNORE):
-- Target format: Apple App Store iPhone 6.9" / 6.7" Portrait Screenshot.
-- Exact aspect ratio: Tall vertical portrait 9:19.5 (target resolution 1320 x 2868 px or 1290 x 2796 px; if constrained to 9:16, keep extra generous top/bottom safe padding so nothing is ever clipped when fitted to 1320x2868).
-- STRICTLY VERTICAL PORTRAIT ONLY. Do NOT generate a square (1:1), 4:5, 3:4 iPad ratio, or landscape image.
-- Produce ONLY ONE standalone App Store slide for this single uploaded screenshot (do NOT create a multi-panel collage or grid).
+KRİTİK ÇIKTI ÖLÇÜLERİ VE EN-BOY ORANI (KESİNLİKLE UYULMALI):
+- Hedef format: Apple App Store iPhone 6.9" / 6.7" Dikey Mağaza Ekran Görüntüsü.
+- En-boy oranı: Uzun dikey portre 9:19.5 (hedef çözünürlük 1320 x 2868 px veya 1290 x 2796 px; eğer model 9:16 üretmeye zorlanıyorsa, 1320x2868 ölçüsüne uyarlanırken hiçbir yazının veya cihazın kesilmemesi için üstten yeterli güvenli boşluk bırak).
+- YALNIZCA DİKEY (PORTRE) ÜRET. Kare (1:1), 4:5, iPad oranı (3:4) veya yatay görsel KESİNLİKLE üretme.
+- Bu tek ekran görüntüsü için YALNIZCA 1 ADET bağımsız mağaza görseli üret (çoklu kolaj, yan yana ekranlar veya ızgara yapma).
 
-DEVICE MOCKUP SPECIFICATION (iPHONE WITH DYNAMIC ISLAND):
-- Place the attached screenshot inside a sleek, modern, photorealistic iPhone 16 Pro / 17 Pro mockup featuring a thin titanium/champagne-silver bezel and the signature pill-shaped **Dynamic Island** cleanly centered at the top of the display.
-- CRITICAL SCREEN FIDELITY: Render the uploaded screenshot inside the iPhone screen 100% faithfully, pixel-for-pixel in layout, colors, artwork, and UI text. Do NOT redraw, invent, translate, crop awkwardly, or hallucinate any UI elements inside the phone screen.
-- CLOSER FRAMING & BOTTOM BLEED (75% VISIBLE): Make the iPhone mockup large and close-up so the in-game UI is super crisp and readable. Anchor it to the bottom edge of the canvas so that approximately the **top 75% of the iPhone mockup is visible** and the bottom ~25% of the phone extends cleanly past the bottom edge of the frame (bottom bleed). Keep the iPhone centered horizontally (upright or with a subtle 2° editorial tilt) with a soft natural paper shadow behind it.
+CİHAZ MOCKUP ÖZELLİKLERİ (DYNAMIC ISLAND'LI iPHONE):
+- Ekteki ekran görüntüsünü ince titanyum/şampanya-gümüş çerçeveli, modern ve fotorealistik bir iPhone 16 Pro / 17 Pro mockup'ının içine yerleştir; ekranın üst ortasında **Dynamic Island** hapı net ve temiz biçimde yer alsın.
+- EKRAN SADAKATİ: Yüklenen ekran görüntüsünü iPhone ekranının içinde düzeni, renkleri, çizimleri ve arayüz metinleriyle %100 birebir koru. Ekranın içindeki arayüzü yeniden çizme, uydurma, değiştirme veya bozma.
+- YAKIN KADRAJ VE ALT KESİM (%75 GÖRÜNÜR): Oyun içi tasarım ve detayların çok net okunması için iPhone mockup'ını büyük ve yakın kadrajla yerleştir. Cihazı tuvalin alt kenarına yasla; iPhone mockup'ının yalnızca **üst %75'lik kısmı** ekranda görünsün, alt ~%25'lik kısmı çerçevenin alt kenarından temizce taşsın. Cihazı yatayda ortala (dik veya çok hafif, şık 2° açıyla) ve kağıt zemine yumuşak, doğal bir gölge düşür.
 
-DESIGN SYSTEM & UNIQUE BOTANICAL SCENE PER SLIDE (BATONELA):
-- Overall mood: Floral, minimalist, modern, refined, calm, and museum-grade editorial elegance.
-- Background: Warm cotton-watercolor paper texture (#F6EFE0 to #FAF4E8) with a gentle warm parchment vignette (#EDE3CE) and ultra-subtle organic paper grain—never sterile pure white, never dark or neon.
-- UNIQUE BACKGROUND COMPOSITION: Generate a **fresh, distinct, one-of-a-kind botanical background scene** for this specific slide so no two App Store screenshots share the same background layout. Harmonize the subtle hand-painted watercolor botanical accents (e.g., delicate sage-green leaves #A9B89B / #6F8064, soft coral-blossom accents #E0605A, pressed wildflowers, citrus/herb sprigs, or fine botanical stems and #D6CCB8 hairline rules) with the mood and flora of the uploaded screenshot, softly framing the outer edges and corners. Keep the center and behind the typography airy and breathable—never clutter or cover the phone screen or text.
+TASARIM ANLAYIŞI VE HER SAHNEYE ÖZGÜN ARKA PLAN (BATONELA):
+- Genel atmosfer: Çiçekli, sade, minimalist, modern, zarif, sakin ve müze kalitesinde editöryal şıklık.
+- Zemin: Sıcak pamuk-suluboya kağıt dokusu (#F6EFE0 ile #FAF4E8 arası), kenarlarda hafif sıcak parşömen geçişi (#EDE3CE) ve çok ince doğal kağıt dokusu — asla soğuk bembeyaz, koyu veya neon olmasın.
+- HER GÖRSEL İÇİN ÖZGÜN ARKA SAHNE: Bu görsel için, yüklenen ekran görüntüsündeki bitki ve atmosfere uyumlu, **daha önceki görsellerle aynı olmayan tamamen yeni ve özgün bir botanik suluboya arka sahne** tasarla. Zarif suluboya botanik detayları (adaçayı yeşili yapraklar #A9B89B / #6F8064, yumuşak mercan çiçek dokunuşları #E0605A, kurutulmuş kır çiçekleri, narenciye/ot dalları veya ince botanik saplar ile #D6CCB8 ince çizgiler) yalnızca kenar ve köşeleri yumuşakça çerçevelesin. Başlıkların arkası ve cihaz çevresi ferah kalsın; yazıyı veya telefonu asla kapatmasın.
 
-TYPOGRAPHY (TOP HEADER AREA — ITALIC CALLIGRAPHIC SERIF):
-- Place a clean, centered editorial text block in the top ~20% of the canvas with generous breathing room above the iPhone:
-  - Headline: Elegant **italic calligraphic / handwriting-inspired editorial serif** (matching Batonela's in-game *Cormorant Garamond Italic* typography—graceful slanted strokes, refined literary bookplate character), deep botanical ink #2E2A27, crisp legibility: "[HEADLINE]"
-  - Subtitle: Matching lighter-weight **italic calligraphic editorial serif** (same graceful slanted serif family as the in-game subtitle/botanical notes), soft ink #6B645D, 1–2 short lines: "[SUBTITLE]"
-- Do NOT add badges, starbursts, fake App Store stars, price tags, or extra clutter.
+TİPOGRAFİ (ÜST ALAN — YATIK EL YAZISI / KALİGRAFİK SERİF):
+- Tuvalin üst ~%20'lik alanında, iPhone'un üzerinde ferah boşluk bırakarak ortalanmış bir başlık ve açıklama bloğu yerleştir (tüm metinler Türkçe karakterlere tam uyumlu ve okunaklı olsun):
+  - Başlık: Oyunun kendi arayüzündeki *Cormorant Garamond Italic* fontuna benzeyen zarif, **yatık (italik) el yazısı hisli kaligrafik serif** yazı tipi, koyu botanik mürekkep rengi (#2E2A27), net ve şık: "[BAŞLIK]"
+  - Alt Başlık / Açıklama: Aynı zarif **yatık kaligrafik serif** ailesinin daha ince/hafif ağırlığı, yumuşak mürekkep rengi (#6B645D), 1–2 kısa satır: "[ALT_BAŞLIK]"
+- Kesinlikle ekstra rozet, yıldız, fiyat etiketi, ok veya gereksiz grafik kalabalığı ekleme.
 ```
 
 ---
 
-## Hazır Başlık Örnekleri (Ekranına Göre Seç)
+## Hazır Türkçe Başlık Örnekleri (Ekranına Göre Seç)
 
-| Ekran | Türkçe (`[HEADLINE]` / `[SUBTITLE]`) | English (`[HEADLINE]` / `[SUBTITLE]`) |
+| Ekran | `[BAŞLIK]` | `[ALT_BAŞLIK]` |
 | :--- | :--- | :--- |
-| **Bulmaca Oynanışı** | `Doğanın Parçalarını Birleştir` / `200 el yapımı suluboya botanik eserini sakinlikle tamamla` | `Piece Together Nature` / `Complete 200 hand-painted botanical watercolors at your own pace` |
-| **Tamamlanan Kart (Ön/Arka)** | `Her Eserin Bir Hikayesi Var` / `Tamamladığın her çiçeğin botanik notlarını keşfet` | `Every Bloom Has a Story` / `Flip each finished artwork to read its botanical notes` |
-| **Albümler / Dergi Görünümü** | `20 Botanik Koleksiyon` / `Bahar çiçeklerinden nadir orkidelere uzanan huzurlu bir arşiv` | `20 Botanical Albums` / `A peaceful archive from spring petals to rare orchids` |
-| **Uygulama Simgesi Seçici** | `Ana Ekranını Kişiselleştir` / `Kilidini açtığın her eseri uygulama simgesi olarak seç` | `Make It Yours` / `Set any unlocked botanical artwork as your Home Screen icon` |
-| **Ana Menü / Başlangıç** | `Günün Sessiz Molası` / `Zamanlayıcı yok, baskı yok — yalnızca kağıt, renk ve huzur` | `A Quiet Daily Ritual` / `No timers, no rush — just paper, watercolor, and calm` |
+| **Bulmaca Oynanışı** | `Doğanın Parçalarını Birleştir` | `200 el yapımı suluboya botanik eserini sakinlikle tamamla` |
+| **Tamamlanan Kart (Ön/Arka)** | `Her Eserin Bir Hikayesi Var` | `Tamamladığın her çiçeğin botanik notlarını keşfet` |
+| **Albümler / Dergi Görünümü** | `20 Botanik Koleksiyon` | `Bahar çiçeklerinden nadir orkidelere uzanan huzurlu bir arşiv` |
+| **Uygulama Simgesi Seçici** | `Ana Ekranını Kişiselleştir` | `Kilidini açtığın her eseri uygulama simgesi olarak seç` |
+| **Ana Menü / Başlangıç** | `Günün Sessiz Molası` | `Zamanlayıcı yok, baskı yok — yalnızca kağıt, renk ve huzur` |
