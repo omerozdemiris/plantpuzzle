@@ -30,7 +30,9 @@ struct DifficultyView: View {
                     .frame(maxWidth: .infinity)
                 }
             }
-            .background(BatonelaTheme.paper.ignoresSafeArea())
+            .background {
+                PaperBackgroundView(showArchivalFrame: true)
+            }
 
             if let pending = pendingDifficulty {
                 confirmationModal(for: pending)

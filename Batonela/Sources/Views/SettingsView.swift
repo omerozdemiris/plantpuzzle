@@ -122,7 +122,9 @@ struct SettingsView: View {
                 .frame(maxWidth: .infinity)
             }
         }
-        .background(BatonelaTheme.paper.ignoresSafeArea())
+        .background {
+            PaperBackgroundView(showArchivalFrame: true)
+        }
         .navigationBarBackButtonHidden(true)
         .onAppear {
             notificationManager.currentLanguage = progressStore.language

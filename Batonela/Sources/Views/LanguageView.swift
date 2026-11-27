@@ -54,7 +54,9 @@ struct LanguageView: View {
                 .frame(maxWidth: .infinity)
             }
         }
-        .background(BatonelaTheme.paper.ignoresSafeArea())
+        .background {
+            PaperBackgroundView(showArchivalFrame: true)
+        }
         .navigationBarBackButtonHidden(true)
     }
 

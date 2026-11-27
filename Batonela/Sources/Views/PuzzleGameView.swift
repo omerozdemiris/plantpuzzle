@@ -1,6 +1,7 @@
 import SwiftUI
 
 /// Gameplay screen ("Sergi Salonu") adaptive across iPhone & iPad in Portrait & Landscape.
+/// Shows the unified, framed completed watercolor artwork when finished.
 struct PuzzleGameView: View {
     @EnvironmentObject private var progressStore: ProgressStore
     @EnvironmentObject private var gameCenter: GameCenterService
@@ -12,6 +13,7 @@ struct PuzzleGameView: View {
 
     @StateObject private var viewModel: PuzzleViewModel
     @State private var sliceImages: [UIImage] = []
+    @State private var fullArtwork: UIImage?
     @State private var textChunks: [String] = []
     @State private var didReportCompletion = false
 
@@ -40,40 +42,44 @@ struct PuzzleGameView: View {
         GeometryReader { geo in
             let isLandscape = geo.size.width > geo.size.height
 
-            VStack(spacing: 0) {
-                topStrip
+            ZStack {
+                PaperBackgroundView(baseColor: BatonelaTheme.ivory, showArchivalFrame: true)
 
-                BatonelaHairline(thickness: 0.5)
+                VStack(spacing: 0) {
+                    topStrip
 
-                if isLandscape {
-                    HStack(spacing: 0) {
-                        puzzleCanvas
-                        if viewModel.isCompleted || level.allowsFlip {
-                            landscapeRightRail
-                                .frame(width: geo.size.width > 900 ? 250 : 200)
+                    BatonelaHairline(thickness: 0.75)
+
+                    if isLandscape {
+                        HStack(spacing: 0) {
+                            puzzleCanvas
+                            if viewModel.isCompleted || level.allowsFlip {
+                                landscapeRightRail
+                                    .frame(width: geo.size.width > 900 ? 250 : 205)
+                            }
                         }
-                    }
-                } else {
-                    ZStack(alignment: .bottomTrailing) {
-                        puzzleCanvas
+                    } else {
+                        ZStack(alignment: .bottomTrailing) {
+                            puzzleCanvas
 
-                        if level.allowsFlip && !viewModel.isCompleted {
-                            flipSecondaryButton
-                                .padding(.trailing, 24)
-                                .padding(.bottom, 20)
+                            if level.allowsFlip && !viewModel.isCompleted {
+                                flipSecondaryButton
+                                    .padding(.trailing, 24)
+                                    .padding(.bottom, 20)
+                            }
                         }
-                    }
 
-                    if viewModel.isCompleted {
-                        completionPlaque
-                            .transition(.opacity)
+                        if viewModel.isCompleted {
+                            completionPlaque
+                                .transition(.opacity)
+                        }
                     }
                 }
             }
-            .background(BatonelaTheme.ivory.ignoresSafeArea())
         }
         .navigationBarBackButtonHidden(true)
         .onAppear {
+            fullArtwork = ArtworkLoader.image(for: level)
             sliceImages = ArtworkLoader.sliceImages(
                 for: level,
                 rows: viewModel.activeRows,
@@ -140,43 +146,55 @@ struct PuzzleGameView: View {
         }
         .padding(.horizontal, 24)
         .frame(height: 52)
-        .background(BatonelaTheme.ivory)
     }
 
     private var puzzleCanvas: some View {
         GeometryReader { canvasGeo in
             ZStack {
+                // Tuval playable boundary & subtle museum mounting guide
                 RoundedRectangle(cornerRadius: BatonelaTheme.cornerRadius)
                     .strokeBorder(
-                        BatonelaTheme.hairline.opacity(viewModel.isCompleted ? 0.85 : 0.55),
-                        lineWidth: 0.5
+                        BatonelaTheme.hairline.opacity(0.65),
+                        lineWidth: 0.75
+                    )
+                    .padding(14)
+
+                RoundedRectangle(cornerRadius: BatonelaTheme.cornerRadius)
+                    .strokeBorder(
+                        viewModel.isCompleted ? BatonelaTheme.sage : BatonelaTheme.hairline.opacity(0.55),
+                        lineWidth: viewModel.isCompleted ? 1.5 : 0.5
                     )
                     .frame(width: viewModel.boardSize.width, height: viewModel.boardSize.height)
                     .position(x: canvasGeo.size.width / 2, y: canvasGeo.size.height / 2)
 
-                ForEach(viewModel.pieces) { piece in
-                    let slice = piece.id < sliceImages.count ? sliceImages[piece.id] : nil
-                    let chunk = piece.id < textChunks.count ? textChunks[piece.id] : ""
+                if viewModel.isCompleted {
+                    completedArtworkDisplay(in: canvasGeo.size)
+                        .transition(.opacity)
+                } else {
+                    ForEach(viewModel.pieces) { piece in
+                        let slice = piece.id < sliceImages.count ? sliceImages[piece.id] : nil
+                        let chunk = piece.id < textChunks.count ? textChunks[piece.id] : ""
 
-                    PuzzlePieceView(
-                        sliceImage: slice,
-                        backTextChunk: chunk,
-                        size: viewModel.pieceSize,
-                        isFlipped: viewModel.isFlipped,
-                        mergedEdges: viewModel.mergedEdges(for: piece),
-                        totalPieces: viewModel.activeTotalPieces
-                    )
-                    .position(piece.position)
-                    .zIndex(piece.zIndex)
-                    .gesture(
-                        DragGesture(minimumDistance: 2)
-                            .onChanged { value in
-                                viewModel.updateDrag(pieceID: piece.id, translation: value.translation)
-                            }
-                            .onEnded { _ in
-                                viewModel.endDrag(pieceID: piece.id, reduceMotion: reduceMotion)
-                            }
-                    )
+                        PuzzlePieceView(
+                            sliceImage: slice,
+                            backTextChunk: chunk,
+                            size: viewModel.pieceSize,
+                            isFlipped: viewModel.isFlipped,
+                            mergedEdges: viewModel.mergedEdges(for: piece),
+                            totalPieces: viewModel.activeTotalPieces
+                        )
+                        .position(piece.position)
+                        .zIndex(piece.zIndex)
+                        .gesture(
+                            DragGesture(minimumDistance: 2)
+                                .onChanged { value in
+                                    viewModel.updateDrag(pieceID: piece.id, translation: value.translation)
+                                }
+                                .onEnded { _ in
+                                    viewModel.endDrag(pieceID: piece.id, reduceMotion: reduceMotion)
+                                }
+                        )
+                    }
                 }
             }
             .onAppear {
@@ -186,6 +204,62 @@ struct PuzzleGameView: View {
                 viewModel.configureCanvas(size: newSize)
             }
         }
+    }
+
+    @ViewBuilder
+    private func completedArtworkDisplay(in canvasSize: CGSize) -> some View {
+        let boardW = max(120, viewModel.boardSize.width)
+        let boardH = max(150, viewModel.boardSize.height)
+
+        ZStack {
+            if viewModel.isFlipped {
+                ZStack {
+                    RoundedRectangle(cornerRadius: BatonelaTheme.cornerRadius)
+                        .fill(BatonelaTheme.paper)
+                    VStack(spacing: 14) {
+                        Text(level.title(for: progressStore.language))
+                            .font(BatonelaTypography.levelTitle)
+                            .foregroundStyle(BatonelaTheme.ink)
+                        Text(level.latinName)
+                            .font(BatonelaTypography.label)
+                            .italic()
+                            .foregroundStyle(BatonelaTheme.inkSoft)
+                        Rectangle()
+                            .fill(BatonelaTheme.sage)
+                            .frame(width: 28, height: 1.5)
+                        Text(level.backText(for: progressStore.language))
+                            .font(BatonelaTypography.botanicalCardText(size: 19))
+                            .foregroundStyle(BatonelaTheme.ink)
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal, 24)
+                    }
+                    .padding(20)
+                }
+                .rotation3DEffect(.degrees(180), axis: (x: 0, y: 1, z: 0))
+            } else if let fullArtwork {
+                Image(uiImage: fullArtwork)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: boardW, height: boardH)
+                    .clipShape(RoundedRectangle(cornerRadius: BatonelaTheme.cornerRadius))
+            } else {
+                // Fallback if artwork image wasn't found: render assembled slices
+                RoundedRectangle(cornerRadius: BatonelaTheme.cornerRadius)
+                    .fill(BatonelaTheme.paperDeep)
+                    .frame(width: boardW, height: boardH)
+            }
+        }
+        .frame(width: boardW, height: boardH)
+        .overlay(
+            RoundedRectangle(cornerRadius: BatonelaTheme.cornerRadius)
+                .strokeBorder(BatonelaTheme.sage, lineWidth: 1.5)
+        )
+        .rotation3DEffect(
+            .degrees(viewModel.isFlipped ? 180 : 0),
+            axis: (x: 0, y: 1, z: 0),
+            perspective: 0.35
+        )
+        .position(x: canvasSize.width / 2, y: canvasSize.height / 2)
     }
 
     private var flipSecondaryButton: some View {
@@ -198,8 +272,8 @@ struct PuzzleGameView: View {
     }
 
     private var completionPlaque: some View {
-        VStack(spacing: 16) {
-            BatonelaHairline(thickness: 0.5)
+        VStack(spacing: 14) {
+            BatonelaHairline(thickness: 0.75)
 
             VStack(spacing: 6) {
                 Rectangle()
@@ -210,29 +284,36 @@ struct PuzzleGameView: View {
                     .font(BatonelaTypography.levelTitle)
                     .foregroundStyle(BatonelaTheme.ink)
 
-                Text(progressStore.localized("completed_period"))
+                Text("\(level.latinName) · \(progressStore.localized("completed_period"))")
                     .font(BatonelaTypography.body)
                     .foregroundStyle(BatonelaTheme.inkSoft)
             }
 
-            if let next = FlowerCatalog.nextLevel(after: level) {
-                Button {
-                    onSelectNextLevel(next)
-                } label: {
-                    Text(progressStore.localized("next_level"))
+            HStack(spacing: 12) {
+                if level.allowsFlip {
+                    flipSecondaryButton
                 }
-                .buttonStyle(BatonelaPrimaryButtonStyle(fullWidth: false))
-            } else {
-                Button(action: onDismiss) {
-                    Text(progressStore.localized("back_to_collections"))
+
+                if let next = FlowerCatalog.nextLevel(after: level) {
+                    Button {
+                        onSelectNextLevel(next)
+                    } label: {
+                        Text(progressStore.localized("next_level"))
+                    }
+                    .buttonStyle(BatonelaPrimaryButtonStyle(fullWidth: false))
+                } else {
+                    Button(action: onDismiss) {
+                        Text(progressStore.localized("back_to_collections"))
+                    }
+                    .buttonStyle(BatonelaPrimaryButtonStyle(fullWidth: false))
                 }
-                .buttonStyle(BatonelaPrimaryButtonStyle(fullWidth: false))
             }
         }
         .padding(.horizontal, 24)
-        .padding(.bottom, 24)
+        .padding(.top, 12)
+        .padding(.bottom, 22)
         .frame(maxWidth: .infinity)
-        .background(BatonelaTheme.ivory)
+        .background(BatonelaTheme.paper.opacity(0.92))
         .animation(.easeInOut(duration: 0.35), value: viewModel.isCompleted)
     }
 
@@ -279,9 +360,9 @@ struct PuzzleGameView: View {
         }
         .padding(24)
         .frame(maxHeight: .infinity)
-        .background(BatonelaTheme.paper)
+        .background(BatonelaTheme.paper.opacity(0.85))
         .overlay(alignment: .leading) {
-            Rectangle().fill(BatonelaTheme.hairline).frame(width: 0.5)
+            Rectangle().fill(BatonelaTheme.hairline).frame(width: 0.75)
         }
     }
 }

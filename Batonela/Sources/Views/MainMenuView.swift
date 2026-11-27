@@ -81,7 +81,9 @@ struct MainMenuView: View {
                 .transition(.opacity)
             }
         }
-        .background(BatonelaTheme.paper.ignoresSafeArea())
+        .background {
+            PaperBackgroundView(showArchivalFrame: true)
+        }
     }
 
     // MARK: - Responsive Main Menu (iPhone & iPad, Portrait & Landscape)
@@ -137,7 +139,10 @@ struct MainMenuView: View {
     }
 
     private func brandPlaque(flowerWidth: CGFloat, isCompact: Bool) -> some View {
-        VStack(spacing: isCompact ? 10 : 14) {
+        let completedCount = progressStore.completedLevelIDs.count
+        let totalCount = FlowerCatalog.allLevels.count
+
+        return VStack(spacing: isCompact ? 10 : 14) {
             Image("SplashFlower")
                 .resizable()
                 .scaledToFit()
@@ -151,6 +156,21 @@ struct MainMenuView: View {
                 .font(BatonelaTypography.body)
                 .foregroundStyle(BatonelaTheme.inkSoft)
                 .multilineTextAlignment(.center)
+
+            HStack(spacing: 8) {
+                Rectangle()
+                    .fill(BatonelaTheme.sage)
+                    .frame(width: 18, height: 1.5)
+                Text("\(completedCount) / \(totalCount)")
+                    .font(BatonelaTypography.label)
+                    .tracking(0.8)
+                    .foregroundStyle(BatonelaTheme.inkSoft)
+                    .monospacedDigit()
+                Rectangle()
+                    .fill(BatonelaTheme.sage)
+                    .frame(width: 18, height: 1.5)
+            }
+            .padding(.top, 2)
         }
     }
 

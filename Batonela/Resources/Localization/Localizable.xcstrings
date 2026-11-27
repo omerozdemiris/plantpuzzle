@@ -1,196 +1,584 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "active_badge" : {
+    "· %@" : {
+
+    },
+    "%@ · %@" : {
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Active" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Seçili" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "%@ / %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ / %2$@"
+          }
+        }
+      }
+    },
+    "%@ × %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ × %2$@"
+          }
+        }
+      }
+    },
+    "active_badge" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Active"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seçili"
+          }
+        }
       }
     },
     "all_arts_unlocked_badge" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "All Albums Unlocked" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Tüm Albümler Açık" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All Albums Unlocked"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tüm Albümler Açık"
+          }
+        }
       }
     },
     "app_subtitle" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Botanical Watercolor Puzzles" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Suluboya Botanik Bulmacalar" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Botanical Watercolor Puzzles"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suluboya Botanik Bulmacalar"
+          }
+        }
       }
     },
     "app_title" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Batonela" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Batonela" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Batonela"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Batonela"
+          }
+        }
       }
     },
     "back_button" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Back" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Geri" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geri"
+          }
+        }
       }
     },
     "back_to_collections" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Collections" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Koleksiyonlar" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collections"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koleksiyonlar"
+          }
+        }
       }
     },
+    "Batonela" : {
+
+    },
     "cancel_action" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Cancel" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Vazgeç" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vazgeç"
+          }
+        }
       }
     },
     "completed_badge" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Completed" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Tamamlandı" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Completed"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamamlandı"
+          }
+        }
       }
     },
     "completed_period" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Completed." } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Tamamlandı." } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Completed."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamamlandı."
+          }
+        }
       }
     },
     "difficulty_continue_current" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Continue From Current Level" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Kaldığım Yerden Devam Et" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue From Current Level"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaldığım Yerden Devam Et"
+          }
+        }
       }
     },
     "difficulty_modal_message" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Would you like to start from the first artwork with this difficulty, or continue from your current artwork? Purchased albums remain unlocked." } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Seçilen zorluk seviyesiyle en baştan mı başlamak istersiniz, yoksa kaldığınız bölümden devam mı etmek istersiniz? Satın alınan albümler korunur." } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Would you like to start from the first artwork with this difficulty, or continue from your current artwork? Purchased albums remain unlocked."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seçilen zorluk seviyesiyle en baştan mı başlamak istersiniz, yoksa kaldığınız bölümden devam mı etmek istersiniz? Satın alınan albümler korunur."
+          }
+        }
       }
     },
     "difficulty_modal_title" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Change Difficulty" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Zorluk Değişimi" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change Difficulty"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zorluk Değişimi"
+          }
+        }
       }
     },
     "difficulty_restart_from_beginning" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Start From Beginning" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "En Baştan Başla" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start From Beginning"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En Baştan Başla"
+          }
+        }
       }
     },
     "difficulty_title" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Difficulty" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Zorluk" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Difficulty"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zorluk"
+          }
+        }
       }
     },
     "flip_card" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Read Notes" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Kartı Çevir" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read Notes"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kartı Çevir"
+          }
+        }
       }
     },
     "foreground_sounds_row" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Foreground Sounds" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Doğa Sesleri (Foreground)" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foreground Sounds"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doğa Sesleri (Foreground)"
+          }
+        }
       }
     },
     "game_center" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Game Center" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Game Center" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Center"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Center"
+          }
+        }
       }
     },
     "haptic_touches_row" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Haptic Touches" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Dokunsal Titreşim (Haptic)" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haptic Touches"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dokunsal Titreşim (Haptic)"
+          }
+        }
       }
     },
     "language_toggle" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Language" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Dil" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Language"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dil"
+          }
+        }
       }
     },
     "locked_badge" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Locked" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Kilitli" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Locked"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kilitli"
+          }
+        }
       }
     },
     "menu_continue" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Continue" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Devam Et" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Devam Et"
+          }
+        }
       }
     },
     "menu_play" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Play" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Oyna" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oyna"
+          }
+        }
       }
     },
     "next_level" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Next Artwork" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Sonraki Eser" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next Artwork"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonraki Eser"
+          }
+        }
       }
     },
     "notifications_row" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Notifications" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Bildirimler" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifications"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bildirimler"
+          }
+        }
       }
     },
     "piece_sounds_row" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Piece Sounds" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Parça Akor Sesleri" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Piece Sounds"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parça Akor Sesleri"
+          }
+        }
       }
     },
     "pieces_format" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "%lld pieces" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "%lld parça" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld pieces"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld parça"
+          }
+        }
       }
     },
     "restore_purchases" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Restore Purchases" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Satın Alımları Geri Yükle" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore Purchases"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Satın Alımları Geri Yükle"
+          }
+        }
       }
     },
     "settings_title" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Settings" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Ayarlar" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayarlar"
+          }
+        }
       }
     },
     "show_painting" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Show Painting" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Tabloyu Gör" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Painting"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabloyu Gör"
+          }
+        }
       }
     },
     "unlock_all_arts_description" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Unlock all 20 botanical albums with a single purchase." } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "20 botanik albümün tamamının kilidini tek seferde kaldırın." } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlock all 20 botanical albums with a single purchase."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "20 botanik albümün tamamının kilidini tek seferde kaldırın."
+          }
+        }
       }
     },
     "unlock_all_arts_title" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Unlock All Arts" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Tüm Eserleri Aç" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlock All Arts"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tüm Eserleri Aç"
+          }
+        }
       }
     },
     "unlock_now" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Unlock Album" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Albümü Aç" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlock Album"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Albümü Aç"
+          }
+        }
       }
     }
   },
