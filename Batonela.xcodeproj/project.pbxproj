@@ -19,6 +19,7 @@
 		62199A985AD323E9C388E51E /* Artworks in Resources */ = {isa = PBXBuildFile; fileRef = 2F52866972A843AC04584F22 /* Artworks */; };
 		6B0E1ED3C518823AF0F74523 /* StoreKitManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D198D99EC89D17C839A84B0 /* StoreKitManager.swift */; };
 		6E9CEA14D54DF5D63DEC9F8C /* StringChordEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A72AD2F040906DFDD53A6F4 /* StringChordEngine.swift */; };
+		9F23D485730FB7CB543D0B11 /* BotanicalCatalog.json in Resources */ = {isa = PBXBuildFile; fileRef = CB06DDA6661CA5F33BA2F237 /* BotanicalCatalog.json */; };
 		A4E983501E383371A9A2DFEA /* ArtworkLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDFBD84322202242650365F2 /* ArtworkLoader.swift */; };
 		B330F78974ABDB931254FBE1 /* GameCenterService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 172A721B19F015C5D79F2781 /* GameCenterService.swift */; };
 		CE8BE0802B214A6EF9EC331A /* FlowerCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B5D2E2C9E9E641A4BB1B679 /* FlowerCatalog.swift */; };
@@ -46,6 +47,7 @@
 		AD844A491066D201009B0CE8 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		BDFBD84322202242650365F2 /* ArtworkLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkLoader.swift; sourceTree = "<group>"; };
 		C9D87C755E8F2D4322F4534D /* CollectionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionsView.swift; sourceTree = "<group>"; };
+		CB06DDA6661CA5F33BA2F237 /* BotanicalCatalog.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = BotanicalCatalog.json; sourceTree = "<group>"; };
 		D487DC6D2A6E85F4024732D8 /* BatonelaStrings.sf2 */ = {isa = PBXFileReference; path = BatonelaStrings.sf2; sourceTree = "<group>"; };
 		D5AE1D637E767104C7ED6100 /* PuzzleViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzleViewModel.swift; sourceTree = "<group>"; };
 		E019B9BD447645713D6EE0C0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -57,6 +59,7 @@
 			children = (
 				2F52866972A843AC04584F22 /* Artworks */,
 				A653BA4763DF9A312C251223 /* Audio */,
+				C1666F40537BEF6689C02AEB /* Catalog */,
 				8425361FAACECEC04A83B2FC /* Localization */,
 				6CB919FC7EEC72528601D7FD /* Resources */,
 				B271CCC4073029B122E02966 /* Sources */,
@@ -156,6 +159,15 @@
 			path = Batonela/Sources;
 			sourceTree = "<group>";
 		};
+		C1666F40537BEF6689C02AEB /* Catalog */ = {
+			isa = PBXGroup;
+			children = (
+				CB06DDA6661CA5F33BA2F237 /* BotanicalCatalog.json */,
+			);
+			name = Catalog;
+			path = Batonela/Resources/Catalog;
+			sourceTree = "<group>";
+		};
 		D7FEF2A91CF0E6D2A885749F /* Views */ = {
 			isa = PBXGroup;
 			children = (
@@ -231,6 +243,7 @@
 				19343883780D835B24FF5E6B /* Assets.xcassets in Resources */,
 				1C3E44D816D145C0983E641A /* Batonela.storekit in Resources */,
 				5704A00D5FA06F01672C9BC0 /* BatonelaStrings.sf2 in Resources */,
+				9F23D485730FB7CB543D0B11 /* BotanicalCatalog.json in Resources */,
 				3A35ECF0D4F818FD190FC1F4 /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

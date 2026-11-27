@@ -3,10 +3,9 @@ import StoreKit
 
 @MainActor
 final class StoreKitManager: ObservableObject {
-    static let productIDs = [
-        "com.omerozdemir.batonela.pack.wildflowers",
-        "com.omerozdemir.batonela.pack.tropical"
-    ]
+    static var productIDs: [String] {
+        FlowerCatalog.groups.compactMap(\.iapProductID)
+    }
 
     @Published private(set) var productsByID: [String: Product] = [:]
     @Published private(set) var purchasedProductIDs: Set<String> = []

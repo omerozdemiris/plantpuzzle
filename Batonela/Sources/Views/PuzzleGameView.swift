@@ -86,7 +86,7 @@ struct PuzzleGameView: View {
             didReportCompletion = true
             progressStore.markCompleted(level: level, moves: viewModel.movesCount)
 
-            let springCompleted = FlowerCatalog.groups.first(where: { $0.id == "spring" })
+            let springCompleted = FlowerCatalog.groups.first
                 .map { progressStore.isGroupCompleted($0) } ?? false
             let allCompleted = progressStore.completedLevelIDs.count >= FlowerCatalog.allLevels.count
 

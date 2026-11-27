@@ -14,6 +14,7 @@ targets:
       - path: Batonela/Sources
       - path: Batonela/Resources/Assets.xcassets
       - path: Batonela/Resources/Audio
+      - path: Batonela/Resources/Catalog
       - path: Batonela/Resources/Artworks
         type: folder
       - path: Batonela/Resources/Localization
