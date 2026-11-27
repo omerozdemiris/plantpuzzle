@@ -191,7 +191,7 @@ struct MagazineSpecimenPage: View {
                 Spacer(minLength: 10)
 
                 // 4:5 Watercolor Specimen Plate
-                ZStack {
+                ZStack(alignment: .topLeading) {
                     RoundedRectangle(cornerRadius: BatonelaTheme.cornerRadius)
                         .fill(BatonelaTheme.paperDeep)
 
@@ -209,6 +209,17 @@ struct MagazineSpecimenPage: View {
                             .scaledToFit()
                             .padding(32)
                             .opacity(isUnlocked ? 0.45 : 0.18)
+                    }
+
+                    if isCompleted {
+                        Text(progressStore.localized("completed_badge"))
+                            .font(BatonelaTypography.label)
+                            .tracking(0.6)
+                            .foregroundStyle(BatonelaTheme.paper)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 5)
+                            .background(BatonelaTheme.sageDeep)
+                            .padding(.top, 12)
                     }
                 }
                 .aspectRatio(4.0 / 5.0, contentMode: .fit)

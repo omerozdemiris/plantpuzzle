@@ -187,11 +187,6 @@ struct MainMenuView: View {
                 .font(BatonelaTypography.splashTitle)
                 .foregroundStyle(BatonelaTheme.ink)
 
-            Text(progressStore.localized("app_subtitle"))
-                .font(BatonelaTypography.body)
-                .foregroundStyle(BatonelaTheme.inkSoft)
-                .multilineTextAlignment(.center)
-
             HStack(spacing: 8) {
                 Rectangle()
                     .fill(BatonelaTheme.sage)

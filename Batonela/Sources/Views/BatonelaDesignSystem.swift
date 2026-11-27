@@ -86,48 +86,17 @@ struct PaperBackgroundView: View {
                     cg.saveGState()
                     cg.translateBy(x: ox, y: oy)
 
-                    // 1. Flowing S-curve climbing vine stem
-                    cg.setLineWidth(1.25)
-                    let vine = UIBezierPath()
-                    vine.move(to: CGPoint(x: 40, y: 0))
-                    vine.addCurve(
-                        to: CGPoint(x: 210, y: 140),
-                        controlPoint1: CGPoint(x: 110, y: 55),
-                        controlPoint2: CGPoint(x: 230, y: 75)
-                    )
-                    vine.addCurve(
-                        to: CGPoint(x: 40, y: 280),
-                        controlPoint1: CGPoint(x: 190, y: 205),
-                        controlPoint2: CGPoint(x: 15, y: 225)
-                    )
-                    cg.addPath(vine.cgPath)
-                    cg.strokePath()
-
-                    // Secondary delicate vine branch
-                    cg.setLineWidth(0.95)
-                    let branch = UIBezierPath()
-                    branch.move(to: CGPoint(x: 162, y: 84))
-                    branch.addQuadCurve(to: CGPoint(x: 258, y: 42), controlPoint: CGPoint(x: 208, y: 48))
-                    branch.move(to: CGPoint(x: 146, y: 192))
-                    branch.addQuadCurve(to: CGPoint(x: 244, y: 236), controlPoint: CGPoint(x: 195, y: 226))
-                    cg.addPath(branch.cgPath)
-                    cg.strokePath()
-
-                    // 2. Botanical roses at balanced nodes
+                    // Scattered monochrome botanical roses & leaves (no long curved vine lines)
                     drawRose(in: cg, center: CGPoint(x: 82, y: 44), radius: 22)
                     drawRose(in: cg, center: CGPoint(x: 210, y: 140), radius: 26)
                     drawRose(in: cg, center: CGPoint(x: 108, y: 224), radius: 19)
 
-                    // 3. Pointed botanical leaves & curling tendrils
                     drawLeaf(in: cg, base: CGPoint(x: 118, y: 60), angle: -0.65, length: 34)
                     drawLeaf(in: cg, base: CGPoint(x: 175, y: 102), angle: 0.45, length: 30)
                     drawLeaf(in: cg, base: CGPoint(x: 228, y: 168), angle: 0.72, length: 32)
                     drawLeaf(in: cg, base: CGPoint(x: 158, y: 204), angle: -2.25, length: 28)
                     drawLeaf(in: cg, base: CGPoint(x: 244, y: 236), angle: 0.35, length: 26)
                     drawLeaf(in: cg, base: CGPoint(x: 48, y: 156), angle: -1.15, length: 30)
-
-                    drawTendril(in: cg, start: CGPoint(x: 256, y: 42), scale: 1.0)
-                    drawTendril(in: cg, start: CGPoint(x: 68, y: 196), scale: -0.9)
 
                     cg.restoreGState()
                 }
