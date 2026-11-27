@@ -102,10 +102,10 @@ final class StoreKitManager: ObservableObject {
     }
 
     func displayPrice(for productID: String, language: AppLanguage) -> String {
-        if let product = productsByID[productID], language != .tr {
+        if let product = productsByID[productID] {
             return product.displayPrice
         }
-        return language == .tr ? "250 TL" : (productsByID[productID]?.displayPrice ?? "$14.99")
+        return language == .tr ? "250 TL" : "$14.99"
     }
 
     private func listenForTransactionUpdates() -> Task<Void, Never> {

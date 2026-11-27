@@ -91,6 +91,12 @@ final class ProgressStore: ObservableObject {
         guard isGroupUnlocked(group, purchasedProductIDs: purchasedProductIDs) else {
             return false
         }
+        if purchasedProductIDs.contains(StoreKitManager.unlockAllProductID) {
+            return true
+        }
+        if let productID = group.iapProductID, purchasedProductIDs.contains(productID) {
+            return true
+        }
         // Within an unlocked album, artworks unlock sequentially 1 -> 10
         if let idx = group.levels.firstIndex(where: { $0.id == level.id }), idx > 0 {
             let prev = group.levels[idx - 1]
